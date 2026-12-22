@@ -265,6 +265,11 @@ without its extension (e.g. lgo_Thalya_gearReady).
   one report (not a sum across reports). The report shows item names only,
   but the underlying duplicate-aware accounting is unchanged.
 
+  `scrap-gear` counts by item name and cannot tell which physical copy a build
+  used. For example, if Blaze and Ioreth each use a different copy of the same
+  item, reports for both builds may still show that only one copy is needed.
+  Check the copies' `builds` tags before scrapping either one.
+
   Empty-slot placeholders, `(2-handed item)` off-hand lines, and `NO ITEMS`
   placeholders are never counted as items.
 

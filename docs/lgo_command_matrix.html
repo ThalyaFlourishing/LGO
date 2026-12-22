@@ -147,13 +147,13 @@
       <td><code>--build</code></td>
       <td>—</td>
       <td>A saved-build name</td>
-      <td>Runs one of your saved builds by name. Cannot be combined with stat goals on the same line — the saved goals are used instead.</td>
+      <td>Loads and runs one of your saved builds by name. Does not accept positional stat goals and cannot be used together with <code>--save-build</code>.</td>
     </tr>
     <tr>
       <td><code>--save-build</code></td>
       <td>—</td>
       <td>A saved-build name</td>
-      <td>After the run finishes, saves the stat goals under this name so you can re-run them later. If the name already exists, it is overwritten. Requires at least one stat goal (or <code>--build</code>).</td>
+      <td>Saves the explicitly supplied stat goals under this name so you can re-run them later. If the name already exists, it is overwritten. Requires at least one stat goal and cannot be used together with <code>--build</code>.</td>
     </tr>
     <tr>
       <td><code>--to-file</code></td>
