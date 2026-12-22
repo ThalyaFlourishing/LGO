@@ -205,10 +205,12 @@ OutgoingHealing = 20
 [[item]]
 slot = "Head"
 name = "Tank Hat"
+builds = ["tAnK"]
 TacticalMitigation = 20
 "#,
     )
     .expect("write gear file");
+    fs::write(&builds, "[builds.Tank]\ngoals = [\"tt:10\"]\n").expect("write saved tank build");
 
     let gear_arg = gear.to_str().expect("utf-8 gear path");
     let builds_arg = builds.to_str().expect("utf-8 builds path");
@@ -221,7 +223,7 @@ TacticalMitigation = 20
             "--builds-file",
             builds_arg,
             "--save-build",
-            "healer",
+            "Healer",
             "oh:10",
         ],
         &dir,
@@ -232,9 +234,10 @@ TacticalMitigation = 20
         String::from_utf8_lossy(&save_output.stdout),
         String::from_utf8_lossy(&save_output.stderr)
     );
+    assert!(save_output.stderr.is_empty());
 
     let builds_text = fs::read_to_string(&builds).expect("explicit builds file must exist");
-    assert!(builds_text.contains(r#"[builds.healer]"#));
+    assert!(builds_text.contains(r#"[builds.Healer]"#));
 
     let build_output = run_lgo(
         &[
@@ -245,8 +248,6 @@ TacticalMitigation = 20
             builds_arg,
             "--build",
             "healer",
-            "--save-build",
-            "copy",
         ],
         &dir,
     );
@@ -256,11 +257,135 @@ TacticalMitigation = 20
         String::from_utf8_lossy(&build_output.stdout),
         String::from_utf8_lossy(&build_output.stderr)
     );
-    let rebuilt_text =
-        fs::read_to_string(&builds).expect("explicit builds file must remain readable");
-    assert!(rebuilt_text.contains(r#"[builds.healer]"#));
-    assert!(rebuilt_text.contains(r#"[builds.copy]"#));
+    assert!(build_output.stderr.is_empty());
+    let text = String::from_utf8_lossy(&build_output.stdout);
+    assert!(text.contains("Build Name: Healer\n"));
+    assert!(text.contains("Excluded  : 1 item(s) tagged for other builds\n"));
+    assert!(text.contains("Healing Hat"));
+    assert!(!text.contains("Tank Hat"));
+    assert_eq!(fs::read_to_string(&builds).unwrap(), builds_text);
 
+    fs::remove_dir_all(&dir).expect("cleanup");
+}
+
+#[test]
+fn named_optimize_filters_items_and_projects_only_eligible_copies() {
+    let dir = make_test_dir("build_exclusions");
+    seed_install(&dir);
+    let gear = dir.join("lgo_Thalya_gearReady.toml");
+    fs::write(
+        &gear,
+        r#"
+character = "Thalya"
+class = "Lore-master"
+
+[[item]]
+slot = "Head"
+name = "Twin Helm"
+builds = ["Iorteh"]
+CriticalRating = 100
+Fate = 99999
+
+[[item]]
+slot = "Head"
+name = "Twin Helm"
+builds = ["bLaZe", "iOrTeH"]
+CriticalRating = 100
+Fate = 123
+
+[[item]]
+slot = "Feet"
+name = "Restricted Boots"
+builds = ["IORTEH"]
+CriticalRating = 50
+
+[[item]]
+slot = "Main-hand"
+name = "Restricted Greatsword"
+two_handed = true
+builds = ["Iorteh"]
+CriticalRating = 1000
+
+[[item]]
+slot = "Off-hand"
+name = "Versatile Blade"
+either_hand = true
+CriticalRating = 20
+
+[[item]]
+slot = "Off-hand"
+name = "Open Shield"
+builds = []
+CriticalRating = 10
+
+[[item]]
+slot = "Unknown"
+name = "Unresolved Item"
+builds = ["UnresolvedTag"]
+"#,
+    )
+    .expect("write gear file");
+
+    let gear_arg = gear.to_str().expect("utf-8 gear path");
+    let plain = run_lgo(&["optimize", "--file", gear_arg, "cr:0"], &dir);
+    assert!(plain.status.success(), "{:?}", plain);
+    assert!(plain.stderr.is_empty());
+    let plain_text = String::from_utf8_lossy(&plain.stdout);
+    assert!(!plain_text.contains("Excluded  :"));
+    assert!(plain_text.contains("Restricted Boots"));
+    assert!(plain_text.contains("Restricted Greatsword"));
+    assert!(plain_text.contains("(2-handed item)"));
+
+    let named = run_lgo(
+        &[
+            "optimize",
+            "--file",
+            gear_arg,
+            "--save-build",
+            "Blaze",
+            "--to-file",
+            "cr:0",
+        ],
+        &dir,
+    );
+    assert!(named.status.success(), "{:?}", named);
+    let warnings = String::from_utf8_lossy(&named.stderr);
+    let warning_lines: Vec<_> = warnings.lines().collect();
+    assert_eq!(warning_lines.len(), 2, "{warnings}");
+    assert!(warning_lines.iter().any(|line| line.contains("\"Iorteh\"")));
+    assert!(warning_lines
+        .iter()
+        .any(|line| line.contains("\"UnresolvedTag\"")));
+
+    let reports = dir.join("Thalya_Gear").join("Thalya_Reports");
+    let text = fs::read_to_string(reports.join("lgo_Thalya_Blaze.txt")).unwrap();
+    assert!(text.contains("  Build Name: Blaze\n  Excluded  : 3 item(s) tagged for other builds\n"));
+    for (slot, item) in [
+        ("Head", "Twin Helm"),
+        ("Feet", "NO ITEMS"),
+        ("Main-hand", "Versatile Blade"),
+        ("Off-hand", "Open Shield"),
+    ] {
+        assert!(
+            text.lines().any(|line| {
+                line.trim_start()
+                    .strip_prefix(slot)
+                    .is_some_and(|value| value.trim() == item)
+            }),
+            "{slot} should contain {item}:\n{text}"
+        );
+    }
+    let fate = text
+        .lines()
+        .find(|line| line.trim_start().starts_with("Fate "))
+        .unwrap();
+    assert_eq!(fate.split_whitespace().last(), Some("123"), "{text}");
+
+    let html = fs::read_to_string(reports.join("lgo_Thalya_Blaze.html")).unwrap();
+    assert!(html.contains(concat!(
+        "  <p class=\"meta\"><strong>Build Name:</strong> Blaze</p>\n",
+        "  <p class=\"meta\"><strong>Excluded:</strong> 3 item(s) tagged for other builds</p>\n",
+    )));
     fs::remove_dir_all(&dir).expect("cleanup");
 }
 

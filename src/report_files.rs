@@ -35,7 +35,7 @@ pub fn write_optimize_report_files(
     write_report_pair(reports_dir, &stem, text_report, html_report)
 }
 
-/// Write the optimize `.txt`/`.html` pair for a saved build as
+/// Write the optimize `.txt`/`.html` pair for a named build run as
 /// `lgo_<character>_<build>.{txt,html}`. The latest run silently replaces
 /// either or both existing files; the names are validated before any write.
 pub fn write_named_optimize_report_files(
@@ -713,6 +713,7 @@ mod tests {
         ReportHeader {
             character: "Thalya",
             build_name,
+            excluded_items: 0,
             class: "Lore-master",
             gear_list: "lgo_Thalya_gearReady.toml",
             timestamp: "2026-08-31 08:00:00 +00:00",

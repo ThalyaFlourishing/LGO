@@ -218,11 +218,23 @@ without its extension (e.g. lgo_Thalya_gearReady).
 
   lgo optimize --build <name>
     Load the named build's saved goals from `lgo_<character>_builds.toml` and
-    run optimization with them. No positional goals may be supplied when
-    `--build` is used, but it may be combined with `--save-build <newname>` to
-    save the loaded goals under a different name. Goal strings in the builds
+    run optimization with them. `--build` and `--save-build` are mutually
+    exclusive. `--build` also does not accept positional goals. To save a copy,
+    run `--save-build <newname>` and supply the goals explicitly. Goal strings in the builds
     file use the same existing `<stat:min>` parser as the CLI: full names and
     two-letter abbreviations are both accepted.
+
+  Build Exclusions
+    In gearReady.toml, set an item's allow-list with `builds = ["Blaze", "Ioreth"]`.
+    When using `--build` or `--save-build`, only items with no tags or a tag
+    matching the run's build name are eligible (ASCII case-insensitive).
+    With no build name, these lists are ignored.
+
+    On a named run, LGO warns once per tag that matches neither the run name
+    nor any profile in the saved builds file (or `--builds-file` override).
+    A missing file contributes no saved names. Both the text and HTML
+    report headers include `Excluded: <N> item(s) tagged for other builds`
+    immediately after `Build Name` on named runs.
 
 
 ./lgo optimize --build MaxBurn -f "Thalya_Gear/lgo_Thalya_gearReady - Red.toml" --to-file

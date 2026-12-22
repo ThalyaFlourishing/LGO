@@ -714,6 +714,7 @@ mod tests {
                 either_hand: false,
                 stats: map(&[(Stat::TacticalMastery, tm), (Stat::OutgoingHealing, 5)]),
             },
+            builds: Vec::new(),
             base_stats: HashMap::new(),
         };
         let mut doc = GearDoc {
@@ -723,6 +724,7 @@ mod tests {
             innate_stats: map(&[(Stat::TacticalMastery, 9275)]),
             innate_base_stats: HashMap::new(),
             items: vec![make_item("A", 100), make_item("B", 0)],
+            skipped_build_tags: Vec::new(),
         };
         link_doc(&mut doc);
         assert_eq!(doc.innate_stats.get(&Stat::OutgoingHealing), Some(&9275));

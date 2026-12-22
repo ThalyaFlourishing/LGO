@@ -24,6 +24,7 @@ TacticalMastery    = 8109
 [[item]]
 slot = "Head"
 name               = "Blighted Mask of the Herbalist"
+builds = []
 CriticalRating     = 0
 Finesse            = 12571
 PhysicalMastery    = 0
@@ -67,6 +68,7 @@ Armour             = 0
 [[item]]
 slot = "Head"
 name               = "Veteran Sage's Hooded Helm"
+builds = []
 CriticalRating     = 26090
 Finesse            = 0
 PhysicalMastery    = 0
@@ -110,6 +112,7 @@ Armour             = 0
 [[item]]
 slot = "Head"
 name               = "Blighted Mask of the Keeper"
+builds = []
 CriticalRating     = 13310
 Finesse            = 0
 PhysicalMastery    = 0
@@ -153,6 +156,7 @@ Armour             = 0
 [[item]]
 slot = "Head"
 name               = "Umbari Veteran's Circlet"
+builds = []
 CriticalRating     = 15195
 Finesse            = 25143
 PhysicalMastery    = 0
@@ -198,6 +202,7 @@ Armour             = 0
 [[item]]
 slot = "Chest"
 name               = "Blighted Shirt of the Herbalist"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -241,6 +246,7 @@ Armour             = 0
 [[item]]
 slot = "Chest"
 name               = "Forgotten Elvish Healer's Robe"
+builds = []
 CriticalRating     = 9303
 Finesse            = 0
 PhysicalMastery    = 0
@@ -284,6 +290,7 @@ Armour             = 0
 [[item]]
 slot = "Chest"
 name               = "Ordâkhai Merchant's Coat"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -327,6 +334,7 @@ Armour             = 0
 [[item]]
 slot = "Chest"
 name               = "Veteran Sage's Coat"
+builds = []
 CriticalRating     = 18645
 Finesse            = 0
 PhysicalMastery    = 0
@@ -370,6 +378,7 @@ Armour             = 0
 [[item]]
 slot = "Chest"
 name               = "Blighted Shirt of the Tempest"
+builds = []
 CriticalRating     = 22739
 Finesse            = 0
 PhysicalMastery    = 0
@@ -413,6 +422,7 @@ Armour             = 0
 [[item]]
 slot = "Chest"
 name               = "Blighted Shirt of the Keeper"
+builds = []
 CriticalRating     = 7580
 Finesse            = 0
 PhysicalMastery    = 0
@@ -456,6 +466,7 @@ Armour             = 0
 [[item]]
 slot = "Chest"
 name               = "Grove-tender's Robe"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -501,6 +512,7 @@ Armour             = 0
 [[item]]
 slot = "Legs"
 name               = "Umbari Veteran's Cloth Leggings"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -544,6 +556,7 @@ Armour             = 0
 [[item]]
 slot = "Legs"
 name               = "Forgotten Elvish Healer's Leggings"
+builds = []
 CriticalRating     = 16465
 Finesse            = 0
 PhysicalMastery    = 0
@@ -587,6 +600,7 @@ Armour             = 0
 [[item]]
 slot = "Legs"
 name               = "Blighted Leggings of the Tempest"
+builds = []
 CriticalRating     = 7445
 Finesse            = 0
 PhysicalMastery    = 0
@@ -630,6 +644,7 @@ Armour             = 0
 [[item]]
 slot = "Legs"
 name               = "Blighted Leggings of the Herbalist"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -673,6 +688,7 @@ Armour             = 0
 [[item]]
 slot = "Legs"
 name               = "Veteran Sage's Leggings"
+builds = []
 CriticalRating     = 15159
 Finesse            = 0
 PhysicalMastery    = 0
@@ -718,6 +734,7 @@ Armour             = 0
 [[item]]
 slot = "Hands"
 name               = "Blighted Gloves of the Herbalist"
+builds = []
 CriticalRating     = 0
 Finesse            = 21861
 PhysicalMastery    = 0
@@ -761,6 +778,7 @@ Armour             = 0
 [[item]]
 slot = "Hands"
 name               = "Forgotten Elvish Healer's Cuffs"
+builds = []
 CriticalRating     = 3756
 Finesse            = 0
 PhysicalMastery    = 0
@@ -804,6 +822,7 @@ Armour             = 0
 [[item]]
 slot = "Hands"
 name               = "Blighted Gloves of the Tempest"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -847,6 +866,7 @@ Armour             = 0
 [[item]]
 slot = "Hands"
 name               = "Veteran Sage's Bracers"
+builds = []
 CriticalRating     = 22537
 Finesse            = 9966
 PhysicalMastery    = 0
@@ -890,6 +910,7 @@ Armour             = 0
 [[item]]
 slot = "Hands"
 name               = "Blighted Gloves of the Keeper"
+builds = []
 CriticalRating     = 18310
 Finesse            = 0
 PhysicalMastery    = 0
@@ -933,6 +954,7 @@ Armour             = 0
 [[item]]
 slot = "Hands"
 name               = "Faded Watcher's Bracers"
+builds = []
 CriticalRating     = 0
 Finesse            = 6583
 PhysicalMastery    = 0
@@ -978,6 +1000,7 @@ Armour             = 0
 [[item]]
 slot               = "Feet"
 name               = "Blighted Boots of the Keeper"
+builds = []
 CriticalRating     = 12845
 Finesse            = 16988
 PhysicalMastery    = 0
@@ -1021,6 +1044,7 @@ Armour             = 0
 [[item]]
 slot = "Feet"
 name               = "Blighted Shoes of the Herbalist"
+builds = []
 CriticalRating     = 0
 Finesse            = 4846
 PhysicalMastery    = 0
@@ -1064,6 +1088,7 @@ Armour             = 0
 [[item]]
 slot = "Feet"
 name               = "Reinforced Soothing Shoes of the Traveller"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1107,6 +1132,7 @@ Armour             = 0
 [[item]]
 slot = "Feet"
 name               = "Blighted Shoes of the Tempest"
+builds = []
 CriticalRating     = 0
 Finesse            = 29102
 PhysicalMastery    = 0
@@ -1150,6 +1176,7 @@ Armour             = 0
 [[item]]
 slot = "Feet"
 name               = "Veteran Sage's Shoes"
+builds = []
 CriticalRating     = 0
 Finesse            = 7474
 PhysicalMastery    = 0
@@ -1193,6 +1220,7 @@ Armour             = 0
 [[item]]
 slot = "Feet"
 name               = "Ordâkhai Explorer's Boots"
+builds = []
 CriticalRating     = 14890
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1238,6 +1266,7 @@ Armour             = 0
 [[item]]
 slot = "Shoulders"
 name               = "Blighted Shoulder-guards of the Herbalist"
+builds = []
 CriticalRating     = 7310
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1281,6 +1310,7 @@ Armour             = 0
 [[item]]
 slot = "Shoulders"
 name               = "Blighted Shoulder-guards of the Keeper"
+builds = []
 CriticalRating     = 0
 Finesse            = 5029
 PhysicalMastery    = 0
@@ -1324,6 +1354,7 @@ Armour             = 0
 [[item]]
 slot = "Shoulders"
 name               = "Blighted Shoulder-guards of the Tempest"
+builds = []
 CriticalRating     = 15159
 Finesse            = 5029
 PhysicalMastery    = 0
@@ -1367,6 +1398,7 @@ Armour             = 0
 [[item]]
 slot = "Shoulders"
 name               = "Veteran Sage's Shoulder-guard"
+builds = []
 CriticalRating     = 17371
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1412,6 +1444,7 @@ Armour             = 0
 [[item]]
 slot = "Back"
 name               = "Merchant's Thick Cloak"
+builds = []
 CriticalRating     = 7580
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1455,6 +1488,7 @@ Armour             = 0
 [[item]]
 slot = "Back"
 name               = "The Blighted Marsh-worm Hide"
+builds = []
 CriticalRating     = 12845
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1498,6 +1532,7 @@ Armour             = 0
 [[item]]
 slot = "Back"
 name               = "Game Hunter's Cloak"
+builds = []
 CriticalRating     = 9134
 Finesse            = 9691
 PhysicalMastery    = 0
@@ -1541,6 +1576,7 @@ Armour             = 0
 [[item]]
 slot = "Back"
 name               = "Zajâni Scholar's Cloak"
+builds = []
 CriticalRating     = 9219
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1586,6 +1622,7 @@ Armour             = 0
 [[item]]
 slot = "Wrist"
 name               = "Delicate Gold Armlet of the Adventurer"
+builds = []
 CriticalRating     = 0
 Finesse            = 9600
 PhysicalMastery    = 0
@@ -1629,6 +1666,7 @@ Armour             = 0
 [[item]]
 slot = "Wrist"
 name               = "Wilful Bracer of the Bear in Winter"
+builds = []
 CriticalRating     = 8713
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1672,6 +1710,7 @@ Armour             = 0
 [[item]]
 slot = "Wrist"
 name               = "Ensorceled Bracelet - Will"
+builds = []
 CriticalRating     = 19147
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1715,6 +1754,7 @@ Armour             = 0
 [[item]]
 slot = "Wrist"
 name               = "Ensorceled Bracelet - Agility"
+builds = []
 CriticalRating     = 18980
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1758,6 +1798,7 @@ Armour             = 0
 [[item]]
 slot = "Wrist"
 name               = "Brass Alchemist's Bracelet"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1801,6 +1842,7 @@ Armour             = 0
 [[item]]
 slot = "Wrist"
 name               = "Slender Topaz Wristlet"
+builds = []
 CriticalRating     = 0
 Finesse            = 19424
 PhysicalMastery    = 0
@@ -1844,6 +1886,7 @@ Armour             = 0
 [[item]]
 slot = "Wrist"
 name               = "Ornate Ordâkhai Bracelet"
+builds = []
 CriticalRating     = 9387
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1887,6 +1930,7 @@ Armour             = 0
 [[item]]
 slot = "Wrist"
 name               = "Keen Ordâkhai Bracelet"
+builds = []
 CriticalRating     = 18310
 Finesse            = 0
 PhysicalMastery    = 0
@@ -1930,6 +1974,7 @@ Armour             = 0
 [[item]]
 slot = "Wrist"
 name               = "Subtle Ordâkhai Bracelet"
+builds = []
 CriticalRating     = 0
 Finesse            = 19788
 PhysicalMastery    = 0
@@ -1975,6 +2020,7 @@ Armour             = 0
 [[item]]
 slot = "Neck"
 name               = "Ornate Ordâkhai Necklace"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2018,6 +2064,7 @@ Armour             = 0
 [[item]]
 slot = "Neck"
 name               = "Hunter's Spare Herb Pouch"
+builds = []
 CriticalRating     = 9134
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2061,6 +2108,7 @@ Armour             = 0
 [[item]]
 slot = "Neck"
 name               = "Keen Flame-licked Necklace"
+builds = []
 CriticalRating     = 12707
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2104,6 +2152,7 @@ Armour             = 0
 [[item]]
 slot = "Neck"
 name               = "Hunter's Necklace of Lamentation"
+builds = []
 CriticalRating     = 18310
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2149,6 +2198,7 @@ Armour             = 0
 [[item]]
 slot = "Finger"
 name               = "Ornate Ordâkhai Ring"
+builds = []
 CriticalRating     = 3722
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2192,6 +2242,7 @@ Armour             = 0
 [[item]]
 slot = "Finger"
 name               = "Candinglos Reforged"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2235,6 +2286,7 @@ Armour             = 0
 [[item]]
 slot = "Finger"
 name               = "Refined Carved Jade Ring of the Traveller"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2278,6 +2330,7 @@ Armour             = 0
 [[item]]
 slot = "Finger"
 name               = "Tri-colour Gemstone Ring"
+builds = []
 CriticalRating     = 11161
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2321,6 +2374,7 @@ Armour             = 0
 [[item]]
 slot = "Finger"
 name               = "Subtle Ordâkhai Ring"
+builds = []
 CriticalRating     = 0
 Finesse            = 12114
 PhysicalMastery    = 0
@@ -2364,6 +2418,7 @@ Armour             = 0
 [[item]]
 slot = "Finger"
 name               = "Heavy Ordâkhai Ring"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2407,6 +2462,7 @@ Armour             = 0
 [[item]]
 slot = "Finger"
 name               = "Keen Pristine Madáshi Ring"
+builds = []
 CriticalRating     = 14351
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2450,6 +2506,7 @@ Armour             = 0
 [[item]]
 slot = "Finger"
 name               = "Keen Pristine Madáshi Ring"
+builds = []
 CriticalRating     = 14351
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2495,6 +2552,7 @@ Armour             = 0
 [[item]]
 slot               = "Ear"
 name               = "Were-wolf Hunter's Earring"
+builds = []
 CriticalRating     = 12000
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2538,6 +2596,7 @@ Armour             = 0
 [[item]]
 slot = "Ear"
 name               = "Ornate Conscript's Earring"
+builds = []
 CriticalRating     = 9303
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2581,6 +2640,7 @@ Armour             = 0
 [[item]]
 slot = "Ear"
 name               = "Blighted Brass Earring - Finesse"
+builds = []
 CriticalRating     = 0
 Finesse            = 24686
 PhysicalMastery    = 0
@@ -2624,6 +2684,7 @@ Armour             = 0
 [[item]]
 slot = "Ear"
 name               = "Blighted Brass Earring - TactMit"
+builds = []
 CriticalRating     = 0
 Finesse            = 24229
 PhysicalMastery    = 0
@@ -2667,6 +2728,7 @@ Armour             = 0
 [[item]]
 slot = "Ear"
 name               = "Gold Teardrop Earring"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2710,6 +2772,7 @@ Armour             = 0
 [[item]]
 slot = "Ear"
 name               = "Keen Pristine Madáshi Earring"
+builds = []
 CriticalRating     = 14351
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2753,6 +2816,7 @@ Armour             = 0
 [[item]]
 slot = "Ear"
 name               = "Keen Pristine Madáshi Earring"
+builds = []
 CriticalRating     = 14351
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2798,6 +2862,7 @@ Armour             = 0
 [[item]]
 slot = "Pocket"
 name               = "Token of the Emerald Wood"
+builds = []
 CriticalRating     = 21931
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2841,6 +2906,7 @@ Armour             = 0
 [[item]]
 slot = "Pocket"
 name               = "Lash Fragment Reforged"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2884,6 +2950,7 @@ Armour             = 0
 [[item]]
 slot = "Pocket"
 name               = "Golden Scroll Case"
+builds = []
 CriticalRating     = 14620
 Finesse            = 7269
 PhysicalMastery    = 0
@@ -2927,6 +2994,7 @@ Armour             = 0
 [[item]]
 slot = "Pocket"
 name               = "Strong Ordâkhai Bauble"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -2970,6 +3038,7 @@ Armour             = 0
 [[item]]
 slot = "Pocket"
 name               = "Keen Ordâkhai Bauble"
+builds = []
 CriticalRating     = 0
 Finesse            = 12114
 PhysicalMastery    = 0
@@ -3015,6 +3084,7 @@ Armour             = 0
 [[item]]
 slot = "Main-hand"
 name               = "Lore-master's Staff - Red"
+builds = []
 CriticalRating     = [7310, 7310]
 Finesse            = 9691
 PhysicalMastery    = 6059
@@ -3058,6 +3128,7 @@ Armour             = 0
 [[item]]
 slot = "Main-hand"
 name               = "Legendary Lore-keeper's Staff - Yellow"
+builds = []
 CriticalRating     = 7310
 Finesse            = [9691, 10903, 10903]
 PhysicalMastery    = 6059
@@ -3101,6 +3172,7 @@ Armour             = 0
 [[item]]
 slot = "Main-hand"
 name               = "Lore-master's Staff of Legends - Blue"
+builds = []
 CriticalRating     = 7310
 Finesse            = [9692, 9691]
 PhysicalMastery    = 0
@@ -3147,6 +3219,7 @@ Armour             = 0
 slot = "Off-hand"
 name               = "Kinta Sword of the Herbalist"
 either_hand = true
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -3191,6 +3264,7 @@ Armour             = 0
 slot = "Off-hand"
 name               = "Elegant Blade of the Adventurer"
 either_hand = true
+builds = []
 CriticalRating     = 10655
 Finesse            = 0
 PhysicalMastery    = 0
@@ -3237,6 +3311,7 @@ Armour             = 0
 slot = "Ranged"
 # AUTO-PICKED highest-item-level variant: Item:Pristine Mûrai Stickpin of Nature's Glory (Item Level 564)
 name               = "Pristine Mûrai Stickpin of Nature's Glory"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -3280,6 +3355,7 @@ Armour             = 0
 [[item]]
 slot = "Ranged"
 name               = "Pristine Mûrai Stickpin of Ancient Wisdom"
+builds = []
 CriticalRating     = 0
 Finesse            = 0
 PhysicalMastery    = 0
@@ -3323,6 +3399,7 @@ Armour             = 0
 [[item]]
 slot = "Ranged"
 name               = "Pristine Mûrai Stickpin of Bestial Strength"
+builds = []
 CriticalRating     = 0
 Finesse            = 4800
 PhysicalMastery    = 0
@@ -3368,6 +3445,7 @@ Armour             = 0
 [[item]]
 slot = "Class Item"
 name               = "Lore-master's Book - Red"
+builds = []
 CriticalRating     = [7310, 7310, 9134, 9134]
 Finesse            = 0
 PhysicalMastery    = [6059, 6059]
@@ -3411,6 +3489,7 @@ Armour             = 0
 [[item]]
 slot = "Class Item"
 name               = "Lore-master's Book - Yellow"
+builds = []
 CriticalRating     = [7310, 7310]
 Finesse            = [9691, 9691]
 PhysicalMastery    = 0
@@ -3454,6 +3533,7 @@ Armour             = 0
 [[item]]
 slot = "Class Item"
 name               = "Lore-master's Book - Blue"
+builds = []
 CriticalRating     = 7310
 Finesse            = 9691
 PhysicalMastery    = [6059, 5305]

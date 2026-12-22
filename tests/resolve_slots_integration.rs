@@ -164,6 +164,11 @@ fn assert_outcome_comment_is_before_stat_block(block: &str, comment: &str) {
         comment_pos < first_stat_pos,
         "outcome comment must be in the header before the stat block:\n{block}"
     );
+    let builds_pos = block.find("\nbuilds").expect("item header contains builds");
+    assert!(
+        comment_pos < builds_pos && builds_pos < first_stat_pos,
+        "builds must be between the outcome comment and stats:\n{block}"
+    );
     assert!(
         stat_positions.iter().all(|pos| comment_pos < *pos),
         "outcome comment must not remain attached to a later stat line:\n{block}"
@@ -611,6 +616,11 @@ fn file_level_merge_first_run_creates_canonical_file() {
 
     let canonical_text = std::fs::read_to_string(&canonical).expect("read canonical");
     let emitted_items = item_table_count(&canonical_text);
+    with_item_tables(&canonical_text, |tables| {
+        for item in tables.iter() {
+            assert!(item["builds"].as_array().expect("builds array").is_empty());
+        }
+    });
 
     assert!(
         emitted_items > 0,
@@ -1804,10 +1814,9 @@ fn has_assignment_line_for_key(src: &str, key: &str) -> bool {
 /// Strip the volatile `# gearReady.toml updated: ...` line so successive
 /// runs can be compared for idempotency modulo the generated timestamp.
 fn strip_generated_timestamp_line(src: &str) -> String {
-    src.lines()
+    src.split_inclusive('\n')
         .filter(|line| !line.starts_with("# gearReady.toml updated:"))
-        .collect::<Vec<_>>()
-        .join("\n")
+        .collect()
 }
 
 /// Issue 1 tripwire: a hand-written comment inside `[item.EssenceTotals]`
@@ -2275,7 +2284,7 @@ CriticalRating = 200
 /// survive repeat `resolve_stats_file` runs byte-identically (modulo the
 /// generated timestamp) with every array intact.
 #[test]
-fn file_level_array_stat_values_survive_reruns_byte_identically() {
+fn file_level_array_stats_and_build_tags_survive_reruns_byte_identically() {
     let dir = make_temp_dir("array_values");
     let character = "TestChar";
     let bookmarklet = lgo::slot_resolver::bookmarklet_stats_path(&dir, character);
@@ -2287,6 +2296,11 @@ fn file_level_array_stat_values_survive_reruns_byte_identically() {
                 "name": "Test Helm",
                 "slot": "Head",
                 "stats": {}
+            },
+            "Test Greatsword": {
+                "name": "Test Greatsword",
+                "slot": "Main-hand",
+                "two_handed": true
             }
         }"#,
         Path::new("<test-fixture>"),
@@ -2298,6 +2312,12 @@ fn file_level_array_stat_values_survive_reruns_byte_identically() {
 slot = \"Unknown\"
 name = \"Test Helm\"
 CriticalRating = 200
+
+[[item]]
+slot = \"Unknown\"
+name = \"Test Greatsword\"
+# UNRESOLVED: check the sword stats
+CriticalRating = 10
 ";
     std::fs::write(&bookmarklet, export).expect("write bookmarklet export");
     let _ = lgo::slot_resolver::resolve_stats_file(
@@ -2310,10 +2330,16 @@ CriticalRating = 200
     .expect("first resolve must succeed");
 
     // Hand-edit the canonical file: turn the base-block value into a
-    // per-socket breakdown summing to the same total, and enter essence
-    // stats as an array with a comment.
+    // per-socket breakdown, enter essence stats and tags, and place a
+    // bookmarklet comment where TOML will attach it to the builds key.
     let first = std::fs::read_to_string(&canonical).expect("read canonical");
+    let tags = "builds = [\n    \"Blaze\",  # preferred\n  'Ioreth',\n]  # handwritten builds";
     let edited = first
+        .replacen(
+            "builds = []",
+            &format!("# AUTO-PICKED highest-item-level variant: Item:Test_Helm\n{tags}"),
+            1,
+        )
         .replacen(
             "CriticalRating     = 200",
             "CriticalRating     = [150, 50]",
@@ -2328,7 +2354,7 @@ CriticalRating = 200
     std::fs::write(&canonical, &edited).expect("write edited canonical");
 
     let mut previous = String::new();
-    for run in 2..=3 {
+    for run in 1..=3 {
         std::fs::write(&bookmarklet, export).expect("write bookmarklet export");
         let _ = lgo::slot_resolver::resolve_stats_file(
             &dir,
@@ -2352,7 +2378,26 @@ CriticalRating = 200
             run,
             out
         );
-        if run > 2 {
+        let helm = item_block_for_name(&out, "Test Helm");
+        assert!(helm.contains(tags), "run {run}: tags must survive verbatim");
+        assert_outcome_comment_is_before_stat_block(&helm, AUTO_PICKED_COMMENT_PREFIX);
+        assert_outcome_comment_is_attached_to_header_not_stats(
+            &out,
+            "Test Helm",
+            "name",
+            AUTO_PICKED_COMMENT_PREFIX,
+        );
+        assert!(
+            helm.find("\nname").unwrap() < helm.find("\nbuilds").unwrap()
+                && helm.find("\nbuilds").unwrap() < helm.find("\nCriticalRating").unwrap(),
+            "run {run}: builds must follow all header keys and precede the stats"
+        );
+        let sword = item_block_for_name(&out, "Test Greatsword");
+        assert!(sword.contains("builds = []"), "run {run}: untagged sword");
+        assert!(sword.find("\ntwo_handed").unwrap() < sword.find("\nbuilds").unwrap());
+        assert_outcome_comment_is_before_stat_block(&sword, UNRESOLVED_COMMENT_PREFIX);
+        assert_stat_assignments_align_to_column_20(&out);
+        if run > 1 {
             assert_eq!(
                 strip_generated_timestamp_line(&previous),
                 strip_generated_timestamp_line(&out),

@@ -23,11 +23,12 @@ use std::io::{BufRead, IsTerminal, Write};
 use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
-use toml_edit::{value, ArrayOfTables, Decor, DocumentMut, Item, Table};
+use toml_edit::{value, Array, ArrayOfTables, Decor, DocumentMut, Item, Table};
 use unicode_normalization::{is_nfc, UnicodeNormalization};
 
 use crate::base_stats::DerivationError;
 use crate::gear::{parse_slot_display, Slot};
+use crate::gearstats::{validate_build_tag, BUILDS_ARRAY_REQUIRED, BUILDS_KEY};
 use crate::stat::{Stat, BASE_STATS, INNATE_BASE_STATS, TRACKED_STATS};
 use crate::virtues::{VIRTUE_INNATE_DEFAULT, VIRTUE_INNATE_FIELDS, VIRTUE_INNATE_TABLE_KEY};
 
@@ -339,6 +340,10 @@ pub enum ResolveError {
         context: String,
         key: String,
     },
+    InvalidBuildTags {
+        item: String,
+        reason: &'static str,
+    },
     /// A canonical stat key holds a value that is neither an integer nor a
     /// non-empty array of integers (or an array where only integers are
     /// allowed). Silently reading such a value as zero would destroy the
@@ -387,6 +392,9 @@ impl std::fmt::Display for ResolveError {
             }
             ResolveError::UnknownKey { context, key } => {
                 write!(f, "Unknown key `{}` in {}", key, context)
+            }
+            ResolveError::InvalidBuildTags { item, reason } => {
+                write!(f, "Key `{BUILDS_KEY}` for {item} {reason}.")
             }
             ResolveError::InvalidStatValue { item, key, found } => {
                 write!(
@@ -898,6 +906,11 @@ fn canonicalize_item_stats(table: &mut Table, outcome_comments: &str) -> Result<
         .unwrap_or_default();
     let old_items = remove_canonical_stat_items(table);
     table.remove(ESSENCE_TOTALS_KEY);
+    if let Some((key, item)) = table.remove_entry(BUILDS_KEY) {
+        table.insert_formatted(&key, item);
+    } else {
+        table.insert(BUILDS_KEY, value(Array::new()));
+    }
     insert_canonical_stats(table, &explicit, &old_items);
     attach_outcome_comments_to_header(table, outcome_comments);
     insert_essence_totals(table, &essence, essence_decor, &old_essence_items);
@@ -935,7 +948,7 @@ fn take_outcome_comments_from_item(table: &mut Table) -> String {
 
 fn take_outcome_comments_from_header_decor(table: &mut Table) -> String {
     let mut header_comments = String::new();
-    for key in ["slot", "name", "two_handed", "either_hand"] {
+    for key in ["slot", "name", "two_handed", "either_hand", BUILDS_KEY] {
         if let Some((mut key_mut, _)) = table.get_key_value_mut(key) {
             let prefix = key_mut
                 .leaf_decor()
@@ -1029,6 +1042,7 @@ fn attach_outcome_comments_to_header(table: &mut Table, outcome_comments: &str) 
     if outcome_comments.is_empty() {
         return;
     }
+    // Keep outcome comments above the user-maintained builds assignment.
     let target_key = ["two_handed", "either_hand", "name", "slot"]
         .into_iter()
         .find(|key| table.contains_key(key));
@@ -1406,9 +1420,26 @@ fn validate_document_keys(doc: &DocumentMut) -> Result<(), ResolveError> {
             validate_keys(table, &item_error_label(&name), |key| {
                 matches!(
                     key,
-                    "name" | "slot" | "two_handed" | "either_hand" | "EssenceTotals"
+                    "name"
+                        | "slot"
+                        | "two_handed"
+                        | "either_hand"
+                        | BUILDS_KEY
+                        | ESSENCE_TOTALS_KEY
                 ) || canonical_stat_entries().any(|(_, name)| *name == key)
             })?;
+            if let Some(builds) = table.get(BUILDS_KEY) {
+                let error = |reason| ResolveError::InvalidBuildTags {
+                    item: item_error_label(&name),
+                    reason,
+                };
+                let builds = builds
+                    .as_array()
+                    .ok_or_else(|| error(BUILDS_ARRAY_REQUIRED))?;
+                for tag in builds.iter() {
+                    validate_build_tag(tag.as_str()).map_err(error)?;
+                }
+            }
             if let Some(essence) = table.get(ESSENCE_TOTALS_KEY).and_then(Item::as_table_like) {
                 validate_keys(essence, &essence_error_label(&name), |key| {
                     canonical_stat_entries().any(|(_, name)| *name == key)
@@ -1775,7 +1806,7 @@ pub fn merge_into_canonical(
 
     let mut merged_tables: Vec<Table> = Vec::new();
 
-    for prev in prev_tables {
+    for mut prev in prev_tables {
         let Some(name) = table_name(&prev) else {
             // No `name` field — preserve the table in place; the item
             // can't participate in the merge. (This shouldn't happen in
@@ -1784,7 +1815,7 @@ pub fn merge_into_canonical(
             continue;
         };
 
-        if let Some(incoming) = take_matching_incoming(&prev, &name, &mut incoming_by_name) {
+        if let Some(mut incoming) = take_matching_incoming(&prev, &name, &mut incoming_by_name) {
             match &mut force {
                 ForceMode::NoForce => {
                     outcome.preserved.push(name);
@@ -1802,12 +1833,12 @@ pub fn merge_into_canonical(
                             prompter.prompt(PromptCategory::Overwrite, &name)
                         };
                         match answer {
-                            PromptAnswer::YesToAll => {
-                                yes_all_overwrite = true;
-                                outcome.overwritten.push(name);
-                                merged_tables.push(incoming);
-                            }
-                            PromptAnswer::Yes => {
+                            PromptAnswer::Yes | PromptAnswer::YesToAll => {
+                                yes_all_overwrite |= answer == PromptAnswer::YesToAll;
+                                incoming.remove(BUILDS_KEY);
+                                if let Some((key, item)) = prev.remove_entry(BUILDS_KEY) {
+                                    incoming.insert_formatted(&key, item);
+                                }
                                 outcome.overwritten.push(name);
                                 merged_tables.push(incoming);
                             }
@@ -2212,7 +2243,8 @@ fn collect_unknown_slot_names(src: &str) -> Result<Vec<String>, ResolveError> {
 /// `two_handed` is deliberately *not* compared: it is generated metadata
 /// that the merge refreshes from the DB unconditionally, so a flag-only
 /// difference must not trigger an overwrite prompt under `--force`. The same
-/// reasoning applies to `either_hand`.
+/// reasoning applies to `either_hand`. User-maintained `builds` is also excluded:
+/// tags neither change duplicate pairing nor count as an incoming data change.
 fn item_data_equal(a: &Table, b: &Table) -> bool {
     item_data_distance(a, b) == 0
 }
@@ -4357,11 +4389,13 @@ Might = 9\n";
 slot = \"Wrist\"\n\
 name = \"Test Bracelet\"\n\
 # user note that must not affect identity\n\
+builds = [\"Blaze\"]\n\
 Armour = 100\n\
 \n\
 [[item]]\n\
 slot = \"Wrist\"\n\
 name = \"Test Bracelet\"\n\
+builds = [ \"Flame\",  \"Ioreth\" ] # preserve these tags even when overwriting\n\
 Armour = 900\n";
         let incoming = make_doc(&[
             ("Test Bracelet", "Wrist", &[("Armour", 200)]),
@@ -4381,6 +4415,24 @@ Armour = 900\n";
         assert!(has_assignment_line(&outcome.merged_text, "Armour", 200));
         assert!(!has_assignment_line(&outcome.merged_text, "Armour", 900));
         assert_eq!(count_item_name(&outcome.merged_text, "Test Bracelet"), 2);
+        let doc: DocumentMut = outcome.merged_text.parse().unwrap();
+        let items = doc["item"].as_array_of_tables().unwrap();
+        for (item, (armour, tags)) in items
+            .iter()
+            .zip([(100, &["Blaze"][..]), (200, &["Flame", "Ioreth"][..])])
+        {
+            assert_eq!(item["Armour"].as_integer(), Some(armour));
+            let actual: Vec<_> = item[BUILDS_KEY]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|tag| tag.as_str().unwrap())
+                .collect();
+            assert_eq!(actual, tags);
+        }
+        assert!(outcome.merged_text.contains(
+            "builds = [ \"Flame\",  \"Ioreth\" ] # preserve these tags even when overwriting"
+        ));
     }
 
     #[test]
@@ -4405,7 +4457,8 @@ Armour = 100\n";
 
     #[test]
     fn merge_count_increase_adds_only_new_duplicate_instances() {
-        let prev = make_doc(&[("Test Bracelet", "Wrist", &[("Armour", 100)])]);
+        let prev = make_doc(&[("Test Bracelet", "Wrist", &[("Armour", 100)])])
+            .replace("Armour = 100", "builds = [\"Blaze\"]\nArmour = 100");
         let incoming = make_doc(&[
             ("Test Bracelet", "Wrist", &[("Armour", 100)]),
             ("Test Bracelet", "Wrist", &[("Armour", 200)]),
@@ -4417,6 +4470,12 @@ Armour = 100\n";
         assert_eq!(outcome.added, vec!["Test Bracelet"]);
         assert!(outcome.removed.is_empty());
         assert_eq!(count_item_name(&outcome.merged_text, "Test Bracelet"), 2);
+        let doc: DocumentMut = outcome.merged_text.parse().unwrap();
+        let items = doc["item"].as_array_of_tables().unwrap();
+        let new_item = items
+            .iter()
+            .find(|item| item["Armour"].as_integer() == Some(200));
+        assert!(new_item.unwrap()[BUILDS_KEY].as_array().unwrap().is_empty());
     }
 
     #[test]
@@ -4564,10 +4623,11 @@ Armour = 100\n";
     }
 
     #[test]
-    fn merge_force_identical_data_never_prompts() {
+    fn merge_force_build_tags_alone_never_prompt() {
         let db = fixture_db();
         let prev_in = make_doc(&[("Test Helm", "Unknown", &[("Armour", 100)])]);
         let (prev, _) = resolve_toml_str(&prev_in, &db).expect("resolve prev");
+        let prev = prev.replacen("builds = []", "builds = [\"Blaze\"]", 1);
         let inc_in = make_doc(&[("Test Helm", "Unknown", &[("Armour", 100)])]);
         let (incoming, _) = resolve_toml_str(&inc_in, &db).expect("resolve incoming");
 
@@ -4576,6 +4636,33 @@ Armour = 100\n";
             .expect("must merge with no prompts");
         assert_eq!(outcome.preserved, vec!["Test Helm"]);
         assert!(outcome.overwritten.is_empty());
+        assert!(outcome.merged_text.contains("builds = [\"Blaze\"]"));
+    }
+
+    #[test]
+    fn merge_rejects_invalid_previous_build_tags_before_force_prompts() {
+        let db = fixture_db();
+        let incoming = make_doc(&[("Test Helm", "Head", &[("Armour", 100)])]);
+        for fields in [
+            "builds = \"Blaze\"",
+            "builds = [1]",
+            "builds = [\" \"]",
+            "[item.EssenceTotals]\nbuilds = []",
+        ] {
+            let previous = format!(
+                "[[item]]\nslot = \"Head\"\nname = \"Test Helm\"\nArmour = 200\n{fields}\n"
+            );
+            let err = merge_into_canonical(Some(&previous), &incoming, &db, force_with(vec![]))
+                .unwrap_err()
+                .to_string();
+            assert!(
+                err.contains("`builds`") && err.contains("`Test Helm`"),
+                "{err}"
+            );
+            if fields.starts_with("[item.EssenceTotals]") {
+                assert!(err.contains("`EssenceTotals`"), "{err}");
+            }
+        }
     }
 
     #[test]
@@ -4988,8 +5075,10 @@ Armour = 100\n";
         let input = make_doc(&[("Test Greatsword", "Unknown", &[("Armour", 100)])]);
         let (out, _) = resolve_toml_str(&input, &db).expect("must resolve");
         assert!(
-            out.contains("name = \"Test Greatsword\"\ntwo_handed = true\nCriticalRating"),
-            "two_handed must sit after name and before the stat block:\n{}",
+            out.contains(
+                "name = \"Test Greatsword\"\ntwo_handed = true\nbuilds = []\nCriticalRating"
+            ),
+            "two_handed must sit between name and builds:\n{}",
             out
         );
     }
@@ -5162,8 +5251,10 @@ Armour = 555\n";
         let input = make_doc(&[("Test Rune-stone", "Unknown", &[("Armour", 100)])]);
         let (out, _) = resolve_toml_str(&input, &db).expect("must resolve");
         assert!(
-            out.contains("name = \"Test Rune-stone\"\neither_hand = true\nCriticalRating"),
-            "either_hand must sit after name and before the stat block:\n{}",
+            out.contains(
+                "name = \"Test Rune-stone\"\neither_hand = true\nbuilds = []\nCriticalRating"
+            ),
+            "either_hand must sit between name and builds:\n{}",
             out
         );
         // Resolves to the canonical Off-hand slot; the flag is what makes it

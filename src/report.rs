@@ -51,6 +51,8 @@ pub struct ReportHeader<'a> {
     pub character: &'a str,
     /// `None` renders as `-`.
     pub build_name: Option<&'a str>,
+    /// Number of items removed by build filtering; shown only for a named run.
+    pub excluded_items: usize,
     pub class: &'a str,
     /// The gear file's stem (no folders, no extension).
     pub gear_list: &'a str,
@@ -193,6 +195,14 @@ pub fn format_optimize_report_html(
         html_escape(header.build_name.unwrap_or("-")),
     )
     .unwrap();
+    if header.build_name.is_some() {
+        writeln!(
+            w,
+            "  <p class=\"meta\"><strong>Excluded:</strong> {} item(s) tagged for other builds</p>",
+            header.excluded_items,
+        )
+        .unwrap();
+    }
     writeln!(
         w,
         "  <p class=\"meta\"><strong>Gear List:</strong> <code>{}</code></p>",
@@ -568,6 +578,14 @@ fn write_header_text(w: &mut String, header: ReportHeader<'_>) {
     writeln!(w, "  {}", REPORT_TITLE).unwrap();
     writeln!(w, "  Character : {} ({})", header.character, header.class).unwrap();
     writeln!(w, "  Build Name: {}", header.build_name.unwrap_or("-")).unwrap();
+    if header.build_name.is_some() {
+        writeln!(
+            w,
+            "  Excluded  : {} item(s) tagged for other builds",
+            header.excluded_items,
+        )
+        .unwrap();
+    }
     writeln!(w, "  Gear List : {}", header.gear_list).unwrap();
     writeln!(w, "  Run time  : {}", header.timestamp).unwrap();
     writeln!(w, "  {}", divider).unwrap();
@@ -1303,8 +1321,11 @@ mod tests {
 
         let character = report.find("Character :").expect("character line");
         let build = report.find("Build Name: BeastLord!").expect("build line");
+        let excluded = report
+            .find("Excluded  : 0 item(s) tagged for other builds")
+            .expect("excluded line");
         let gear = report.find("Gear List :").expect("gear list line");
-        assert!(character < build && build < gear);
+        assert!(character < build && build < excluded && excluded < gear);
     }
 
     #[test]
@@ -1320,6 +1341,7 @@ mod tests {
         let build = report.find("Build Name: -\n").expect("dash build line");
         let gear = report.find("Gear List :").expect("gear list line");
         assert!(character < build && build < gear);
+        assert!(!report.contains("Excluded  :"));
     }
 
     #[test]
@@ -1337,10 +1359,13 @@ mod tests {
         let build = report
             .find("<strong>Build Name:</strong> Bob &amp; &lt;Co&gt;</p>")
             .expect("escaped build line");
+        let excluded = report
+            .find("<strong>Excluded:</strong> 0 item(s) tagged for other builds</p>")
+            .expect("excluded line");
         let gear = report
             .find("<strong>Gear List:</strong>")
             .expect("gear list");
-        assert!(character < build && build < gear);
+        assert!(character < build && build < excluded && excluded < gear);
     }
 
     #[test]
@@ -1353,6 +1378,7 @@ mod tests {
         );
 
         assert!(report.contains("<strong>Build Name:</strong> -</p>"));
+        assert!(!report.contains("<strong>Excluded:</strong>"));
     }
 
     #[test]
@@ -1632,6 +1658,7 @@ mod tests {
         ReportHeader {
             character: "Thalya",
             build_name,
+            excluded_items: 0,
             class: "Lore-master",
             gear_list: "lgo_Thalya_gearReady.toml",
             timestamp: "2026-08-31 08:00:00 +00:00",

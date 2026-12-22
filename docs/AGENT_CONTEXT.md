@@ -55,8 +55,8 @@ root-saved file is moved into the character folder by `resolve-slots`.
 - User invokes 'lgo resolve-slots' to merge that list into a file named:
 lgo_`<character>`_gearReady.toml, in the same `<CharacterName>_Gear\` folder (created if missing).
 - This step generates/regenerates `level` from the plugindata; do not hand-edit it.
-- User hand-edits persistent corrections, including `[VirtueInnateStats]` and
-  per-item essence totals, in `gearReady.toml` only. The user does **not**
+- User hand-edits persistent corrections, including `[VirtueInnateStats]`,
+  per-item `builds` tags and essence totals, in `gearReady.toml` only. The user does **not**
   pick Virtues; the optimizer does.
 - User may optionally save named build-goal profiles in the sibling file
   `lgo_<character>_builds.toml` via `lgo optimize --save-build <name> ...`,
@@ -106,7 +106,8 @@ warning, and report-character resolution for out-of-tree `--file` TOMLs.
 - `src/plugindata.rs` — hand-written recursive-descent Lua parser; produces `PluginExport {
 character, class, base_stats, level }` from the plugin export.
 - `src/gearstats.rs` — TOML reader (`read_stats_file`) + `find_latest_stats_file`; reads Base stats,
-13 tracked stats, and virtue-passive masteries (`[VirtueInnateStats]`), and rejects unknown keys (a
+13 tracked stats, virtue-passive masteries (`[VirtueInnateStats]`), and per-item `builds`
+allow-lists, and rejects unknown keys (a
 `[Virtues]` block is an unknown key). `gear::parse_slot_display` enforces the canonical 19-string
 slot allow-list. `read_stats_file` **skips** items with non-canonical slots rather than erroring:
 silently for `slot = "Unknown"`, with a stderr warning for any other unrecognised value (Bridle,
@@ -163,6 +164,8 @@ from `data/lgo_items.json`.
 flags) index; no stats (those come from the bookmarklet). Handles both paired-tag `<item>...</item>`
 and self-closing `<item/>` XML forms. Run via `cargo run --release -- build-db` (dev) or `lgo
 build-db` (user). Always overwrites the output file.
+- `src/slot_resolver.rs` — resolves item slots and hand flags from `data/lgo_items.json` and
+  merges canonical `gearReady.toml`, retaining user-maintained data such as per-item `builds`.
 - `TestData/` — committed test fixtures, all for character Thalya:
   - `lgo_<character-name>_gearNames_<timestamp>.plugindata` — fresh in-game plugin export (input for
 the bookmarklet).
@@ -282,6 +285,7 @@ After that, the format per item is:
 [[item]]
 slot               = "Head"
 name               = "Forgotten Elvish Healer's Hood"
+builds             = []
 CriticalRating     = 12345
 # ...all 13 tracked stats, canonical order...
 TacticalMitigation = 0
@@ -418,6 +422,21 @@ either_hand = true
 If any slot's candidate pool is empty, the optimizer does not halt; the report
 shows a `NO ITEMS` placeholder for that slot (a safety net for bad input).
 
+### `builds` user metadata (Build Exclusions)
+
+Set `builds = ["Blaze", "Ioreth"]` in the item header, after any hand flags
+and before the stats. With `--build` or `--save-build`, an item is eligible
+if its list is empty or contains the run's build name (ASCII case-insensitive).
+Missing and `[]` both mean unrestricted. An unnamed run ignores the list.
+Names must be non-blank quoted strings; duplicates are allowed. The key
+is not allowed under `[item.EssenceTotals]`.
+
+The items DB and bookmarklet never supply this field. `resolve-slots` writes
+`builds = []` for new items and carries the previous node through a normal
+merge or an accepted `--force` overwrite, including array whitespace and
+trailing comments. `item_data_distance` ignores tags for both duplicate
+pairing and deciding whether to prompt for an overwrite.
+
 ### Outcome-typed comments emitted by the bookmarklet
 
 The bookmarklet annotates each `[[item]]` with an outcome-typed comment when resolution wasn't a
@@ -507,6 +526,8 @@ the same activation requirement. Verified empirically; don't try to "auto-save" 
 reconstructing from inference. Reconstruction from inference is what produced the speculative
 "Cloakroom of Dol Amroth" episode in earlier sessions; the user's tolerance for it is low and
 rightly so.
+- `optimize --build` and `--save-build` are mutually exclusive. The loaded profile's stored name
+  or the name being saved is used for both Build Exclusions and report naming.
 - **`toml_edit` serializes top-level tables by internal `position` index, not map insertion order.**
 `doc.remove(key)` + `doc.insert(key, ...)` does NOT move a table in the rendered output. To relocate
 a table you must call `set_position()` on it *and* renumber its sibling tables consistently (see

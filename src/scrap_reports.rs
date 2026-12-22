@@ -254,6 +254,20 @@ mod tests {
     }
 
     #[test]
+    fn parses_build_name_and_gear_with_excluded_header_line() {
+        let text = sample_report("healer", &[("Head", "Simple Helm")]).replace(
+            "  Build Name: healer\n",
+            "  Build Name: healer\n  Excluded  : 3 item(s) tagged for other builds\n",
+        );
+        let parsed = parse_optimize_report(&text).expect("report must parse");
+        assert_eq!(parsed.build_name.as_deref(), Some("healer"));
+        assert_eq!(
+            parsed.item_counts,
+            HashMap::from([("Simple Helm".into(), 1)])
+        );
+    }
+
+    #[test]
     fn paired_family_produces_count_of_two() {
         let text = sample_report(
             "-",

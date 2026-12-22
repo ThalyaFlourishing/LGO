@@ -9,6 +9,9 @@ use crate::stat::{Stat, BASE_STATS, INNATE_BASE_STATS, TRACKED_STATS};
 use crate::virtues::{VIRTUE_INNATE_FIELDS, VIRTUE_INNATE_TABLE_KEY};
 
 const ESSENCE_TOTALS_KEY: &str = "EssenceTotals";
+pub(crate) const BUILDS_KEY: &str = "builds";
+pub(crate) const BUILDS_ARRAY_REQUIRED: &str = "must be an array of quoted build names";
+
 /// The parsed contents of a gear stats TOML file, including any top-level
 /// metadata and the list of items.
 #[derive(Debug)]
@@ -33,6 +36,8 @@ pub struct GearDoc {
     pub innate_base_stats: HashMap<Stat, i64>,
     /// Parsed gear items from `[[item]]` entries.
     pub items: Vec<DocItem>,
+    /// Tags from unsupported slots, which still count for unknown-tag warnings.
+    pub skipped_build_tags: Vec<String>,
 }
 
 /// One `[[item]]` entry as read from the TOML: the optimizer-facing item plus
@@ -42,6 +47,8 @@ pub struct GearDoc {
 pub struct DocItem {
     /// The optimizer-facing item (tracked stats only).
     pub item: GearItem,
+    /// User-maintained allow-list for named builds; empty means unrestricted.
+    pub builds: Vec<String>,
     /// Raw Base-stat values from the item block, with `[item.EssenceTotals]`
     /// base values merged in — derivation inputs for the optimize pre-pass.
     pub base_stats: HashMap<Stat, i64>,
@@ -84,6 +91,7 @@ pub fn read_stats_file(path: &Path) -> Result<GearDoc, String> {
         .ok_or_else(|| format!("No [[item]] entries found in {}", path.display()))?;
 
     let mut items = Vec::new();
+    let mut skipped_build_tags = Vec::new();
 
     for (idx, entry) in items_arr.iter().enumerate() {
         let entry_table = entry
@@ -101,6 +109,7 @@ pub fn read_stats_file(path: &Path) -> Result<GearDoc, String> {
             .to_string();
 
         validate_item_keys(entry_table, &name)?;
+        let builds = read_build_tags(entry_table, &name)?;
 
         let two_handed = match entry_table.get("two_handed") {
             None => false,
@@ -144,6 +153,7 @@ pub fn read_stats_file(path: &Path) -> Result<GearDoc, String> {
                         name, slot_str
                     );
                 }
+                skipped_build_tags.extend(builds);
                 continue;
             }
         };
@@ -180,6 +190,7 @@ pub fn read_stats_file(path: &Path) -> Result<GearDoc, String> {
                 either_hand,
                 stats,
             },
+            builds,
             base_stats,
         });
     }
@@ -222,7 +233,33 @@ pub fn read_stats_file(path: &Path) -> Result<GearDoc, String> {
         innate_stats,
         innate_base_stats,
         items,
+        skipped_build_tags,
     })
+}
+
+fn read_build_tags(table: &toml::value::Table, item_name: &str) -> Result<Vec<String>, String> {
+    let Some(value) = table.get(BUILDS_KEY) else {
+        return Ok(Vec::new());
+    };
+    let error = |reason| format!("Key `{BUILDS_KEY}` for item `{item_name}` {reason}.");
+    value
+        .as_array()
+        .ok_or_else(|| error(BUILDS_ARRAY_REQUIRED))?
+        .iter()
+        .map(|tag| {
+            validate_build_tag(tag.as_str())
+                .map(String::from)
+                .map_err(error)
+        })
+        .collect()
+}
+
+pub(crate) fn validate_build_tag(tag: Option<&str>) -> Result<&str, &'static str> {
+    let tag = tag.ok_or("must contain only strings")?;
+    if tag.trim().is_empty() {
+        return Err("must not contain empty or whitespace-only build names");
+    }
+    Ok(tag)
 }
 
 /// Read the generated top-level `level` value. Absent ⇒ `None`; present but
@@ -358,6 +395,7 @@ fn validate_item_keys(table: &toml::value::Table, item_name: &str) -> Result<(),
             || key == "name"
             || key == "two_handed"
             || key == "either_hand"
+            || key == BUILDS_KEY
             || key == ESSENCE_TOTALS_KEY
             || is_allowed_stat_key(key)
         {
@@ -1061,6 +1099,81 @@ Wisdom = 42
     }
 
     // ── two_handed parsing ─────────────────────────────────────────────────────
+
+    #[test]
+    fn read_stats_file_accepts_empty_missing_and_duplicate_build_tags() {
+        let dir = make_test_dir();
+        let path = dir.join("test.toml");
+        fs::write(
+            &path,
+            r#"
+[[item]]
+name = "Missing"
+slot = "Head"
+
+[[item]]
+name = "Empty"
+slot = "Head"
+builds = []
+
+[[item]]
+name = "Tagged"
+slot = "Head"
+builds = ["Blaze", "bLaZe", "Flame Build"]
+
+[[item]]
+name = "Unresolved"
+slot = "Unknown"
+builds = ["Ioreth"]
+"#,
+        )
+        .unwrap();
+        let doc = read_stats_file(&path).unwrap();
+        assert_eq!(doc.items.len(), 3);
+        assert!(doc.items[0].builds.is_empty());
+        assert!(doc.items[1].builds.is_empty());
+        assert_eq!(doc.items[2].builds, ["Blaze", "bLaZe", "Flame Build"]);
+        assert_eq!(doc.skipped_build_tags, ["Ioreth"]);
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn read_stats_file_rejects_invalid_build_tags_with_item_name() {
+        let dir = make_test_dir();
+        let path = dir.join("test.toml");
+        for (fields, reason) in [
+            (r#"builds = "Blaze""#, "must be an array"),
+            (r#"builds = ["Blaze", 1]"#, "only strings"),
+            (r#"builds = [""]"#, "whitespace-only"),
+            (r#"builds = ["  "]"#, "whitespace-only"),
+            ("[item.EssenceTotals]\nbuilds = []", "`EssenceTotals`"),
+        ] {
+            fs::write(
+                &path,
+                format!("[[item]]\nname = \"Test Helm\"\nslot = \"Unknown\"\n{fields}\n"),
+            )
+            .unwrap();
+            let err = read_stats_file(&path).unwrap_err();
+            assert!(
+                err.contains("`builds`") && err.contains("`Test Helm`"),
+                "{err}"
+            );
+            assert!(err.contains(reason), "{err}");
+        }
+
+        fs::write(
+            &path,
+            "[[item]]\nname = \"Test Helm\"\nslot = \"Head\"\nbuilds = [Blaze, Flame]\n",
+        )
+        .unwrap();
+        let src = fs::read_to_string(&path).unwrap();
+        let diagnostic = src.parse::<toml::Value>().unwrap_err();
+        assert_eq!(
+            read_stats_file(&path).unwrap_err(),
+            format!("Malformed TOML in {}: {diagnostic}", path.display())
+        );
+        fs::remove_dir_all(dir).unwrap();
+    }
 
     #[test]
     fn read_stats_file_parses_two_handed_true() {

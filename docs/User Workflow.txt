@@ -144,6 +144,9 @@ automatically (1 for 1), so never enter that Outgoing Healing yourself. A stat v
 list of values in square brackets, separated by commas (e.g. CriticalRating = [4917, 3222]) — one
 per socket — and LGO adds them up for you. The list is kept as you wrote it, so you keep seeing the
 per-socket breakdown.
+    - Build Exclusions: tag an item in its `[[item]]` header, for example
+`builds = ["Blaze", "Ioreth"]`. An item with a non-empty `builds` list is excluded from every
+build not named in it; with no build name on the command line, the list is ignored.
     - Items flagged with '# UNRESOLVED'.
     - Items left with slot = "Unknown" by resolve-slots.
     - Note: don't bother aligning or prettifying the '= value' spacing when hand-editing;

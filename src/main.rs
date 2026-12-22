@@ -6,7 +6,7 @@ use lgo::{
     report_files, scrap_reports, slot_resolver, stat, virtues,
 };
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fmt::Write as _;
 use std::path::{Path, PathBuf};
 use std::process;
@@ -159,7 +159,10 @@ fn resolve_builds_file(
 }
 
 fn read_saved_builds_if_present(path: &Path) -> Result<build_profiles::SavedBuilds, String> {
-    if !path.exists() {
+    if !path
+        .try_exists()
+        .map_err(|e| format!("Cannot check saved builds file {}: {}", path.display(), e))?
+    {
         return Ok(build_profiles::SavedBuilds::default());
     }
     build_profiles::SavedBuilds::read_file(path)
@@ -507,35 +510,28 @@ fn run_optimize(cli: &OptimizeCli) {
         .clone()
         .unwrap_or_else(|| UNKNOWN.to_string());
 
-    let builds_file = if cli.build.is_some() || cli.save_build.is_some() {
-        Some(
-            match resolve_builds_file(
-                cli.builds_file.as_ref(),
-                &stats_file,
-                gear_doc.character.as_deref(),
-            ) {
-                Ok(path) => path,
-                Err(e) => {
-                    eprintln!("Error: {}", e);
-                    process::exit(1);
-                }
-            },
+    let mut saved_profiles = if cli.build.is_some() || cli.save_build.is_some() {
+        let profiles = resolve_builds_file(
+            cli.builds_file.as_ref(),
+            &stats_file,
+            gear_doc.character.as_deref(),
         )
-    } else {
-        None
-    };
-
-    let (goals, selected_build_name) = if let Some(build_name) = &cli.build {
-        let builds_file = builds_file
-            .as_ref()
-            .expect("builds file path must exist when --build is used");
-        let saved_builds = match read_saved_builds_if_present(builds_file) {
-            Ok(builds) => builds,
+        .and_then(|path| read_saved_builds_if_present(&path).map(|builds| (path, builds)));
+        match profiles {
+            Ok(profiles) => Some(profiles),
             Err(e) => {
                 eprintln!("Error: {}", e);
                 process::exit(1);
             }
-        };
+        }
+    } else {
+        None
+    };
+
+    let (goals, build_name) = if let Some(build_name) = &cli.build {
+        let (builds_file, saved_builds) = saved_profiles
+            .as_ref()
+            .expect("saved profiles must have been loaded when --build is used");
         if saved_builds.is_empty() {
             eprintln!("Error: {}", no_saved_builds_message(builds_file.as_path()));
             process::exit(1);
@@ -556,11 +552,9 @@ fn run_optimize(cli: &OptimizeCli) {
             }
         }
     } else {
-        (cli.goals.clone(), None)
+        (cli.goals.clone(), cli.save_build.clone())
     };
-
-    // `--save-build` names the profile this run creates, so it wins over `--build`.
-    let report_build_name = report_build_name(cli.save_build.as_deref(), selected_build_name);
+    let build_name = build_name.as_deref();
 
     let reports_dir = cli.to_file.then(|| {
         resolve_reports_dir(
@@ -571,12 +565,27 @@ fn run_optimize(cli: &OptimizeCli) {
     });
 
     if cli.to_file {
-        if let Some(build_name) = &report_build_name {
+        if let Some(build_name) = build_name {
             if let Err(e) = report_files::named_report_stem(&character, build_name) {
                 eprintln!("Error: {}", e);
                 process::exit(1);
             }
         }
+    }
+
+    let original_item_count = gear_doc.items.len();
+    if let Some(build_name) = build_name {
+        let (_, saved_builds) = saved_profiles
+            .as_ref()
+            .expect("saved profiles must have been checked for a named run");
+        warn_unknown_build_tags(&gear_doc, build_name, saved_builds);
+        gear_doc.items.retain(|doc_item| {
+            doc_item.builds.is_empty()
+                || doc_item
+                    .builds
+                    .iter()
+                    .any(|tag| tag.eq_ignore_ascii_case(build_name))
+        });
     }
 
     let derivations = load_derivations_or_exit();
@@ -602,10 +611,10 @@ fn run_optimize(cli: &OptimizeCli) {
     );
     let gear_list_name = gear_list_display_name(&stats_file);
     let timestamp = Local::now().format("%Y-%m-%d %H:%M:%S %:z").to_string();
-    let build_name = report_build_name.as_deref();
     let header = report::ReportHeader {
         character: &character,
         build_name,
+        excluded_items: original_item_count - gear_doc.items.len(),
         class: &class,
         gear_list: &gear_list_name,
         timestamp: &timestamp,
@@ -615,16 +624,9 @@ fn run_optimize(cli: &OptimizeCli) {
     print!("{}", report::colorize_terminal_status_markers(&text_report));
 
     if let Some(build_name) = &cli.save_build {
-        let builds_file = builds_file
-            .as_ref()
-            .expect("builds file path must exist when --save-build is used");
-        let mut saved_builds = match read_saved_builds_if_present(builds_file) {
-            Ok(builds) => builds,
-            Err(e) => {
-                eprintln!("Error: {}", e);
-                process::exit(1);
-            }
-        };
+        let (builds_file, saved_builds) = saved_profiles
+            .as_mut()
+            .expect("saved profiles must have been loaded when --save-build is used");
         saved_builds.upsert(build_name.clone(), goals.clone());
         if let Err(e) = saved_builds.write_file(builds_file) {
             eprintln!("Error: {}", e);
@@ -677,10 +679,25 @@ fn gear_list_display_name(stats_file: &Path) -> String {
         .unwrap_or_else(|| stats_file.display().to_string())
 }
 
-/// The build name shown in reports and used for named report files. A
-/// `--save-build` name wins because it names the profile this run creates.
-fn report_build_name(save_build: Option<&str>, selected_build: Option<String>) -> Option<String> {
-    save_build.map(String::from).or(selected_build)
+fn warn_unknown_build_tags(
+    gear_doc: &gearstats::GearDoc,
+    build_name: &str,
+    saved_builds: &build_profiles::SavedBuilds,
+) {
+    let mut warned = HashSet::new();
+    for tag in gear_doc
+        .items
+        .iter()
+        .flat_map(|doc_item| &doc_item.builds)
+        .chain(&gear_doc.skipped_build_tags)
+    {
+        if !tag.eq_ignore_ascii_case(build_name)
+            && saved_builds.find(tag).is_none()
+            && warned.insert(tag.to_ascii_lowercase())
+        {
+            eprintln!("Warning: unknown build tag {tag:?} in the gear file.");
+        }
+    }
 }
 
 fn projected_base_stats(
@@ -1031,10 +1048,13 @@ fn parse_optimize_args(args: &[String]) -> Result<OptimizeCli, String> {
         i += 1;
     }
 
+    if build.is_some() && save_build.is_some() {
+        return Err("--build and --save-build cannot be used together. To save a copy of a build under a new name, run --save-build <newname> with its goals.".to_string());
+    }
     if build.is_some() && !goals.is_empty() {
         return Err("Cannot supply stat goals when using --build <name>.".to_string());
     }
-    if save_build.is_some() && goals.is_empty() && build.is_none() {
+    if save_build.is_some() && goals.is_empty() {
         return Err("--save-build requires at least one stat goal.".to_string());
     }
 
@@ -1241,7 +1261,7 @@ fn print_usage() {
     println!("  --save-build <name> Save these goals to lgo_<character>_builds.toml");
     println!("  --to-file            Also write .txt and .html reports for this run");
     println!();
-    println!("  `--build` may not be combined with positional goals.");
+    println!("  `--build` may not be combined with `--save-build` or positional goals.");
     println!();
     println!("  All paths resolve from the install directory (the folder containing lgo.exe).");
     println!("  Characters live in <install>\\<CharacterName>_Gear folders; when several");
@@ -1359,19 +1379,6 @@ mod tests {
     fn gear_list_shows_only_input_file_name_without_extension() {
         let path = Path::new("/games/Install/Thalya_Gear/lgo_Thalya_gearReady.toml");
         assert_eq!(gear_list_display_name(path), "lgo_Thalya_gearReady");
-    }
-
-    #[test]
-    fn save_build_name_takes_precedence_over_selected_build() {
-        assert_eq!(
-            report_build_name(Some("New"), Some("Stored".to_string())),
-            Some("New".to_string())
-        );
-        assert_eq!(
-            report_build_name(None, Some("BeastLord!".to_string())),
-            Some("BeastLord!".to_string())
-        );
-        assert_eq!(report_build_name(None, None), None);
     }
 
     #[test]
@@ -1838,18 +1845,12 @@ mod tests {
 
     #[test]
     fn optimize_accepts_build_flag_without_goals() {
-        let cmd = parse_command(&s(&[
-            "optimize",
-            "--build",
-            "Healer",
-            "--save-build",
-            "Copy",
-        ]))
-        .expect("optimize --build should parse");
+        let cmd = parse_command(&s(&["optimize", "--build", "Healer"]))
+            .expect("optimize --build should parse");
         match cmd {
             Command::Optimize(cli) => {
                 assert_eq!(cli.build.as_deref(), Some("Healer"));
-                assert_eq!(cli.save_build.as_deref(), Some("Copy"));
+                assert!(cli.save_build.is_none());
                 assert!(cli.goals.is_empty());
             }
             _ => panic!("expected optimize command"),
@@ -1864,19 +1865,44 @@ mod tests {
             "HeAlEr Build",
             "--BuIlDs-FiLe",
             "MiXeD/Builds.toml",
-            "--SaVe-BuIlD",
-            "CoPy Build",
         ]))
         .expect("optimize mixed-case build flags should parse");
         match cmd {
             Command::Optimize(cli) => {
                 assert_eq!(cli.build.as_deref(), Some("HeAlEr Build"));
                 assert_eq!(cli.builds_file, Some(PathBuf::from("MiXeD/Builds.toml")));
-                assert_eq!(cli.save_build.as_deref(), Some("CoPy Build"));
+                assert!(cli.save_build.is_none());
                 assert!(cli.goals.is_empty());
             }
             _ => panic!("expected optimize command"),
         }
+    }
+
+    #[test]
+    fn optimize_save_build_flag_is_case_insensitive_and_preserves_build_name() {
+        let cmd = parse_command(&s(&["optimize", "--SaVe-BuIlD", "CoPy Build", "oh:1"]))
+            .expect("optimize mixed-case save-build flag should parse");
+        let Command::Optimize(cli) = cmd else {
+            panic!("expected optimize command");
+        };
+        assert_eq!(cli.save_build.as_deref(), Some("CoPy Build"));
+    }
+
+    #[test]
+    fn optimize_rejects_build_and_save_build_together() {
+        let err = parse_command(&s(&[
+            "optimize",
+            "--SaVe-BuIlD",
+            "Copy",
+            "--BuIlD",
+            "Healer",
+        ]))
+        .expect_err("must reject mutually exclusive flags");
+        let CliParseError::Message(msg) = err else {
+            panic!("expected message parse error");
+        };
+        assert!(msg.contains("--build and --save-build cannot be used together"));
+        assert!(msg.contains("--save-build <newname> with its goals"));
     }
 
     #[test]
