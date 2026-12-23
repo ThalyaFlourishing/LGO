@@ -8,6 +8,10 @@
 # Be sure the 'slot' value is correct and in the correct section.
 # E.G. Head items must go in the section which starts with < # --- Head --- >
 
+# Any line, such as this one, which begins with a '#' symbol, is merely a comment
+# and will not affect the results when you run the optimizer. They can be safely
+# omitted from this document if you want to reduce clutter.
+
 character = "<YOUR CHARACTER NAME HERE>"
 class = "<YOUR CLASS NAME HERE>"
 level = 0
@@ -35,8 +39,9 @@ TacticalMastery    = 9275
 slot = "Head"
 name               = "<YOUR ITEM NAME HERE>"
 # Optional Build Precedence tags: 'builds'. Items with names in the 'builds'
-# field will take precedence over others if a build is specified when the
-# optimizer is run. This is to allow for keeping a gear set together. e.g.
+# field will take precedence over others without that name if a build is 
+# specified when the optimizer is run. This is to allow for keeping a gear set
+# together. e.g.
 # builds             = ["Healer", "Tank"]
 # Names ignore upper/lower case. A tagged item is worn even if that leaves a
 # stat goal short. The list can be empty. (And for most items, will be)
