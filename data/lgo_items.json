@@ -2437,6 +2437,250 @@
     "name": "Anborn's Pendant",
     "slot": "Neck"
   },
+  "Ancenstral Buckler": {
+    "name": "Ancenstral Buckler",
+    "slot": "Off-hand"
+  },
+  "Ancenstral Healer's Buckler": {
+    "name": "Ancenstral Healer's Buckler",
+    "slot": "Off-hand"
+  },
+  "Ancenstral Heavy Shield": {
+    "name": "Ancenstral Heavy Shield",
+    "slot": "Off-hand"
+  },
+  "Ancenstral Medium Shield": {
+    "name": "Ancenstral Medium Shield",
+    "slot": "Off-hand"
+  },
+  "Ancestral Bramble-runner's Gloves": {
+    "name": "Ancestral Bramble-runner's Gloves",
+    "slot": "Hands"
+  },
+  "Ancestral Bramble-runner's Hood": {
+    "name": "Ancestral Bramble-runner's Hood",
+    "slot": "Head"
+  },
+  "Ancestral Bramble-runner's Robes": {
+    "name": "Ancestral Bramble-runner's Robes",
+    "slot": "Chest"
+  },
+  "Ancestral Bramble-runner's Shoes": {
+    "name": "Ancestral Bramble-runner's Shoes",
+    "slot": "Feet"
+  },
+  "Ancestral Bramble-runner's Shoulderpads": {
+    "name": "Ancestral Bramble-runner's Shoulderpads",
+    "slot": "Shoulders"
+  },
+  "Ancestral Bramble-runner's Trousers": {
+    "name": "Ancestral Bramble-runner's Trousers",
+    "slot": "Legs"
+  },
+  "Ancestral Canyon-caller's Scale Mail": {
+    "name": "Ancestral Canyon-caller's Scale Mail",
+    "slot": "Chest"
+  },
+  "Ancestral Canyon-caller's Scaled Boots": {
+    "name": "Ancestral Canyon-caller's Scaled Boots",
+    "slot": "Feet"
+  },
+  "Ancestral Canyon-caller's Scaled Gloves": {
+    "name": "Ancestral Canyon-caller's Scaled Gloves",
+    "slot": "Hands"
+  },
+  "Ancestral Canyon-caller's Scaled Greaves": {
+    "name": "Ancestral Canyon-caller's Scaled Greaves",
+    "slot": "Legs"
+  },
+  "Ancestral Canyon-caller's Scaled Helm": {
+    "name": "Ancestral Canyon-caller's Scaled Helm",
+    "slot": "Head"
+  },
+  "Ancestral Canyon-caller's Spaulder": {
+    "name": "Ancestral Canyon-caller's Spaulder",
+    "slot": "Shoulders"
+  },
+  "Ancestral Cliff-strider's Chestplate": {
+    "name": "Ancestral Cliff-strider's Chestplate",
+    "slot": "Chest"
+  },
+  "Ancestral Cliff-strider's Pauldrons": {
+    "name": "Ancestral Cliff-strider's Pauldrons",
+    "slot": "Shoulders"
+  },
+  "Ancestral Cliff-strider's Plated Boots": {
+    "name": "Ancestral Cliff-strider's Plated Boots",
+    "slot": "Feet"
+  },
+  "Ancestral Cliff-strider's Plated Gloves": {
+    "name": "Ancestral Cliff-strider's Plated Gloves",
+    "slot": "Hands"
+  },
+  "Ancestral Cliff-strider's Plated Greaves": {
+    "name": "Ancestral Cliff-strider's Plated Greaves",
+    "slot": "Legs"
+  },
+  "Ancestral Cliff-strider's Plated Helm": {
+    "name": "Ancestral Cliff-strider's Plated Helm",
+    "slot": "Head"
+  },
+  "Ancestral Cloak of Leaves": {
+    "name": "Ancestral Cloak of Leaves",
+    "slot": "Back"
+  },
+  "Ancestral Cloak of Scales": {
+    "name": "Ancestral Cloak of Scales",
+    "slot": "Back"
+  },
+  "Ancestral Cloak of Stone": {
+    "name": "Ancestral Cloak of Stone",
+    "slot": "Back"
+  },
+  "Ancestral Forest-kin's Gloves": {
+    "name": "Ancestral Forest-kin's Gloves",
+    "slot": "Hands"
+  },
+  "Ancestral Forest-kin's Hood": {
+    "name": "Ancestral Forest-kin's Hood",
+    "slot": "Head"
+  },
+  "Ancestral Forest-kin's Robes": {
+    "name": "Ancestral Forest-kin's Robes",
+    "slot": "Chest"
+  },
+  "Ancestral Forest-kin's Shoes": {
+    "name": "Ancestral Forest-kin's Shoes",
+    "slot": "Feet"
+  },
+  "Ancestral Forest-kin's Shoulderpads": {
+    "name": "Ancestral Forest-kin's Shoulderpads",
+    "slot": "Shoulders"
+  },
+  "Ancestral Forest-kin's Trousers": {
+    "name": "Ancestral Forest-kin's Trousers",
+    "slot": "Legs"
+  },
+  "Ancestral Grove-singer's Gloves": {
+    "name": "Ancestral Grove-singer's Gloves",
+    "slot": "Hands"
+  },
+  "Ancestral Grove-singer's Hood": {
+    "name": "Ancestral Grove-singer's Hood",
+    "slot": "Head"
+  },
+  "Ancestral Grove-singer's Robes": {
+    "name": "Ancestral Grove-singer's Robes",
+    "slot": "Chest"
+  },
+  "Ancestral Grove-singer's Shoes": {
+    "name": "Ancestral Grove-singer's Shoes",
+    "slot": "Feet"
+  },
+  "Ancestral Grove-singer's Shoulderpads": {
+    "name": "Ancestral Grove-singer's Shoulderpads",
+    "slot": "Shoulders"
+  },
+  "Ancestral Grove-singer's Trousers": {
+    "name": "Ancestral Grove-singer's Trousers",
+    "slot": "Legs"
+  },
+  "Ancestral Mountaineer's Chestplate": {
+    "name": "Ancestral Mountaineer's Chestplate",
+    "slot": "Chest"
+  },
+  "Ancestral Mountaineer's Pauldrons": {
+    "name": "Ancestral Mountaineer's Pauldrons",
+    "slot": "Shoulders"
+  },
+  "Ancestral Mountaineer's Plated Boots": {
+    "name": "Ancestral Mountaineer's Plated Boots",
+    "slot": "Feet"
+  },
+  "Ancestral Mountaineer's Plated Gloves": {
+    "name": "Ancestral Mountaineer's Plated Gloves",
+    "slot": "Hands"
+  },
+  "Ancestral Mountaineer's Plated Greaves": {
+    "name": "Ancestral Mountaineer's Plated Greaves",
+    "slot": "Legs"
+  },
+  "Ancestral Mountaineer's Plated Helm": {
+    "name": "Ancestral Mountaineer's Plated Helm",
+    "slot": "Head"
+  },
+  "Ancestral Ravine-stalker's Scale Mail": {
+    "name": "Ancestral Ravine-stalker's Scale Mail",
+    "slot": "Chest"
+  },
+  "Ancestral Ravine-stalker's Scaled Boots": {
+    "name": "Ancestral Ravine-stalker's Scaled Boots",
+    "slot": "Feet"
+  },
+  "Ancestral Ravine-stalker's Scaled Gloves": {
+    "name": "Ancestral Ravine-stalker's Scaled Gloves",
+    "slot": "Hands"
+  },
+  "Ancestral Ravine-stalker's Scaled Greaves": {
+    "name": "Ancestral Ravine-stalker's Scaled Greaves",
+    "slot": "Legs"
+  },
+  "Ancestral Ravine-stalker's Scaled Helm": {
+    "name": "Ancestral Ravine-stalker's Scaled Helm",
+    "slot": "Head"
+  },
+  "Ancestral Ravine-stalker's Spaulder": {
+    "name": "Ancestral Ravine-stalker's Spaulder",
+    "slot": "Shoulders"
+  },
+  "Ancestral Stone-speaker's Chestplate": {
+    "name": "Ancestral Stone-speaker's Chestplate",
+    "slot": "Chest"
+  },
+  "Ancestral Stone-speaker's Pauldrons": {
+    "name": "Ancestral Stone-speaker's Pauldrons",
+    "slot": "Shoulders"
+  },
+  "Ancestral Stone-speaker's Plated Boots": {
+    "name": "Ancestral Stone-speaker's Plated Boots",
+    "slot": "Feet"
+  },
+  "Ancestral Stone-speaker's Plated Gloves": {
+    "name": "Ancestral Stone-speaker's Plated Gloves",
+    "slot": "Hands"
+  },
+  "Ancestral Stone-speaker's Plated Greaves": {
+    "name": "Ancestral Stone-speaker's Plated Greaves",
+    "slot": "Legs"
+  },
+  "Ancestral Stone-speaker's Plated Helm": {
+    "name": "Ancestral Stone-speaker's Plated Helm",
+    "slot": "Head"
+  },
+  "Ancestral Valley-strider's Scale Mail": {
+    "name": "Ancestral Valley-strider's Scale Mail",
+    "slot": "Chest"
+  },
+  "Ancestral Valley-strider's Scaled Boots": {
+    "name": "Ancestral Valley-strider's Scaled Boots",
+    "slot": "Feet"
+  },
+  "Ancestral Valley-strider's Scaled Gloves": {
+    "name": "Ancestral Valley-strider's Scaled Gloves",
+    "slot": "Hands"
+  },
+  "Ancestral Valley-strider's Scaled Greaves": {
+    "name": "Ancestral Valley-strider's Scaled Greaves",
+    "slot": "Legs"
+  },
+  "Ancestral Valley-strider's Scaled Helm": {
+    "name": "Ancestral Valley-strider's Scaled Helm",
+    "slot": "Head"
+  },
+  "Ancestral Valley-strider's Spaulder": {
+    "name": "Ancestral Valley-strider's Spaulder",
+    "slot": "Shoulders"
+  },
   "Anchor of the Past": {
     "name": "Anchor of the Past",
     "slot": "Pocket"
@@ -5110,6 +5354,10 @@
     "name": "Armoured Cowl",
     "slot": "Head"
   },
+  "Armour of Promised Allies": {
+    "name": "Armour of Promised Allies",
+    "slot": "Chest"
+  },
   "Armour of the Loyal Knight": {
     "name": "Armour of the Loyal Knight",
     "slot": "Chest"
@@ -5451,6 +5699,10 @@
     "name": "Arzgât's Folly",
     "slot": "Off-hand"
   },
+  "Arzheki's Boots": {
+    "name": "Arzheki's Boots",
+    "slot": "Feet"
+  },
   "Arzhur's Helmet": {
     "name": "Arzhur's Helmet",
     "slot": "Head"
@@ -5557,6 +5809,10 @@
   "Astiul's Longbow": {
     "name": "Astiul's Longbow",
     "slot": "Ranged"
+  },
+  "Ata-gabar's Light": {
+    "name": "Ata-gabar's Light",
+    "slot": "Neck"
   },
   "Atflad": {
     "name": "Atflad",
@@ -6209,6 +6465,11 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Axe of the Mountain": {
+    "name": "Axe of the Mountain",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
   "Axe of the Mountains": {
     "name": "Axe of the Mountains",
     "slot": "Off-hand",
@@ -6310,6 +6571,10 @@
   "Axe-breaker's Gundabad-tailored Shoulderguards": {
     "name": "Axe-breaker's Gundabad-tailored Shoulderguards",
     "slot": "Shoulders"
+  },
+  "Azatikh's Faith": {
+    "name": "Azatikh's Faith",
+    "slot": "Wrist"
   },
   "Azure Scorpion Ring": {
     "name": "Azure Scorpion Ring",
@@ -7241,6 +7506,10 @@
     "name": "Barrelman's Shoulders of the Morannon",
     "slot": "Shoulders"
   },
+  "Barrow-carved Earring": {
+    "name": "Barrow-carved Earring",
+    "slot": "Ear"
+  },
   "Barrow-scholar's Gloves": {
     "name": "Barrow-scholar's Gloves",
     "slot": "Hands"
@@ -7292,6 +7561,10 @@
   "Barrow-walker's Cap": {
     "name": "Barrow-walker's Cap",
     "slot": "Head"
+  },
+  "Barrow-ward": {
+    "name": "Barrow-ward",
+    "slot": "Off-hand"
   },
   "Barrow-warrior's Boots": {
     "name": "Barrow-warrior's Boots",
@@ -9962,6 +10235,10 @@
     "name": "Blighted Boots of the Far Shield",
     "slot": "Feet"
   },
+  "Blighted Boots of the Keeper": {
+    "name": "Blighted Boots of the Keeper",
+    "slot": "Feet"
+  },
   "Blighted Boots of the Outrider": {
     "name": "Blighted Boots of the Outrider",
     "slot": "Feet"
@@ -10769,6 +11046,10 @@
     "slot": "Main-hand",
     "two_handed": true
   },
+  "Blodrenach's Shoulder-guards": {
+    "name": "Blodrenach's Shoulder-guards",
+    "slot": "Shoulders"
+  },
   "Blood of Gondor": {
     "name": "Blood of Gondor",
     "slot": "Main-hand",
@@ -11434,6 +11715,10 @@
     "name": "Boots of Affected Change",
     "slot": "Feet"
   },
+  "Boots of Battle-song": {
+    "name": "Boots of Battle-song",
+    "slot": "Feet"
+  },
   "Boots of Bright Company": {
     "name": "Boots of Bright Company",
     "slot": "Feet"
@@ -11446,6 +11731,10 @@
     "name": "Boots of Chance",
     "slot": "Feet"
   },
+  "Boots of Cool Waters": {
+    "name": "Boots of Cool Waters",
+    "slot": "Feet"
+  },
   "Boots of Crystal Resolve": {
     "name": "Boots of Crystal Resolve",
     "slot": "Feet"
@@ -11456,6 +11745,10 @@
   },
   "Boots of Dissonance": {
     "name": "Boots of Dissonance",
+    "slot": "Feet"
+  },
+  "Boots of Distant Shores": {
+    "name": "Boots of Distant Shores",
     "slot": "Feet"
   },
   "Boots of Dorthonion": {
@@ -11512,6 +11805,10 @@
   },
   "Boots of Elessar's Scout": {
     "name": "Boots of Elessar's Scout",
+    "slot": "Feet"
+  },
+  "Boots of Endless Darts": {
+    "name": "Boots of Endless Darts",
     "slot": "Feet"
   },
   "Boots of Endless Dreams": {
@@ -11662,12 +11959,20 @@
     "name": "Boots of Moria",
     "slot": "Feet"
   },
+  "Boots of Nature": {
+    "name": "Boots of Nature",
+    "slot": "Feet"
+  },
   "Boots of Nature's Guard": {
     "name": "Boots of Nature's Guard",
     "slot": "Feet"
   },
   "Boots of Nature's Striker": {
     "name": "Boots of Nature's Striker",
+    "slot": "Feet"
+  },
+  "Boots of Nestad": {
+    "name": "Boots of Nestad",
     "slot": "Feet"
   },
   "Boots of New Beginnings": {
@@ -11706,6 +12011,10 @@
     "name": "Boots of Rivendell",
     "slot": "Feet"
   },
+  "Boots of Roaring Thunder": {
+    "name": "Boots of Roaring Thunder",
+    "slot": "Feet"
+  },
   "Boots of Running": {
     "name": "Boots of Running",
     "slot": "Feet"
@@ -11728,6 +12037,10 @@
   },
   "Boots of Stonehelm": {
     "name": "Boots of Stonehelm",
+    "slot": "Feet"
+  },
+  "Boots of Storm": {
+    "name": "Boots of Storm",
     "slot": "Feet"
   },
   "Boots of Tharbad": {
@@ -11818,6 +12131,10 @@
     "name": "Boots of the Arnorian Holdfast",
     "slot": "Feet"
   },
+  "Boots of the Ashen Patrol": {
+    "name": "Boots of the Ashen Patrol",
+    "slot": "Feet"
+  },
   "Boots of the Aurochs": {
     "name": "Boots of the Aurochs",
     "slot": "Feet"
@@ -11832,6 +12149,10 @@
   },
   "Boots of the Blazing Firmament": {
     "name": "Boots of the Blazing Firmament",
+    "slot": "Feet"
+  },
+  "Boots of the Bloodied Spear": {
+    "name": "Boots of the Bloodied Spear",
     "slot": "Feet"
   },
   "Boots of the Brazen": {
@@ -11894,6 +12215,10 @@
     "name": "Boots of the Cúdur",
     "slot": "Feet"
   },
+  "Boots of the Dancing Blade": {
+    "name": "Boots of the Dancing Blade",
+    "slot": "Feet"
+  },
   "Boots of the Dead City": {
     "name": "Boots of the Dead City",
     "slot": "Feet"
@@ -11912,6 +12237,10 @@
   },
   "Boots of the Dinhigil": {
     "name": "Boots of the Dinhigil",
+    "slot": "Feet"
+  },
+  "Boots of the Dirge-singer": {
+    "name": "Boots of the Dirge-singer",
     "slot": "Feet"
   },
   "Boots of the Dreaming Dwarf": {
@@ -12110,6 +12439,10 @@
     "name": "Boots of the Fist-way",
     "slot": "Feet"
   },
+  "Boots of the Fool": {
+    "name": "Boots of the Fool",
+    "slot": "Feet"
+  },
   "Boots of the Forest Bounder": {
     "name": "Boots of the Forest Bounder",
     "slot": "Feet"
@@ -12212,6 +12545,10 @@
   },
   "Boots of the Helmingas": {
     "name": "Boots of the Helmingas",
+    "slot": "Feet"
+  },
+  "Boots of the Hidden Blade": {
+    "name": "Boots of the Hidden Blade",
     "slot": "Feet"
   },
   "Boots of the Hidden Dagger": {
@@ -12334,6 +12671,10 @@
     "name": "Boots of the Hytbold Defender",
     "slot": "Feet"
   },
+  "Boots of the Hytbold Duellist": {
+    "name": "Boots of the Hytbold Duellist",
+    "slot": "Feet"
+  },
   "Boots of the Hytbold Fighter": {
     "name": "Boots of the Hytbold Fighter",
     "slot": "Feet"
@@ -12378,8 +12719,16 @@
     "name": "Boots of the Hytbold Roar",
     "slot": "Feet"
   },
+  "Boots of the Hytbold Rover": {
+    "name": "Boots of the Hytbold Rover",
+    "slot": "Feet"
+  },
   "Boots of the Hytbold Shadow-fighter": {
     "name": "Boots of the Hytbold Shadow-fighter",
+    "slot": "Feet"
+  },
+  "Boots of the Hytbold Shanty-caller": {
+    "name": "Boots of the Hytbold Shanty-caller",
     "slot": "Feet"
   },
   "Boots of the Hytbold Shield": {
@@ -12498,6 +12847,10 @@
     "name": "Boots of the Liberator",
     "slot": "Feet"
   },
+  "Boots of the Life-singer": {
+    "name": "Boots of the Life-singer",
+    "slot": "Feet"
+  },
   "Boots of the Light Step": {
     "name": "Boots of the Light Step",
     "slot": "Feet"
@@ -12516,6 +12869,10 @@
   },
   "Boots of the Measured Fighter": {
     "name": "Boots of the Measured Fighter",
+    "slot": "Feet"
+  },
+  "Boots of the Midnight Raven": {
+    "name": "Boots of the Midnight Raven",
     "slot": "Feet"
   },
   "Boots of the Mithril Guard": {
@@ -12738,6 +13095,10 @@
     "name": "Boots of the Rampart",
     "slot": "Feet"
   },
+  "Boots of the Raptor's Talon": {
+    "name": "Boots of the Raptor's Talon",
+    "slot": "Feet"
+  },
   "Boots of the Relentless Fighter": {
     "name": "Boots of the Relentless Fighter",
     "slot": "Feet"
@@ -12772,6 +13133,10 @@
   },
   "Boots of the Sailor's Tune": {
     "name": "Boots of the Sailor's Tune",
+    "slot": "Feet"
+  },
+  "Boots of the Scathing Word": {
+    "name": "Boots of the Scathing Word",
     "slot": "Feet"
   },
   "Boots of the Scout": {
@@ -12878,6 +13243,10 @@
     "name": "Boots of the Sunset Hills",
     "slot": "Feet"
   },
+  "Boots of the Sure Bet": {
+    "name": "Boots of the Sure Bet",
+    "slot": "Feet"
+  },
   "Boots of the Swift": {
     "name": "Boots of the Swift",
     "slot": "Feet"
@@ -12932,6 +13301,10 @@
   },
   "Boots of the Towers": {
     "name": "Boots of the Towers",
+    "slot": "Feet"
+  },
+  "Boots of the Tracker": {
+    "name": "Boots of the Tracker",
     "slot": "Feet"
   },
   "Boots of the Trapper": {
@@ -13024,6 +13397,10 @@
   },
   "Boots of Inspired Striking": {
     "name": "Boots of Inspired Striking",
+    "slot": "Feet"
+  },
+  "Boots of Promised Allies": {
+    "name": "Boots of Promised Allies",
     "slot": "Feet"
   },
   "Boots of a Snowy Evening": {
@@ -13887,12 +14264,24 @@
     "name": "Bracer of the Huntsman",
     "slot": "Wrist"
   },
+  "Bracers of Ardour": {
+    "name": "Bracers of Ardour",
+    "slot": "Hands"
+  },
+  "Bracers of Brotherhood": {
+    "name": "Bracers of Brotherhood",
+    "slot": "Hands"
+  },
   "Bracers of Dusk": {
     "name": "Bracers of Dusk",
     "slot": "Wrist"
   },
   "Bracers of Frost and Iron": {
     "name": "Bracers of Frost and Iron",
+    "slot": "Hands"
+  },
+  "Bracers of Noble Hands": {
+    "name": "Bracers of Noble Hands",
     "slot": "Hands"
   },
   "Bracers of Old Framsburg": {
@@ -13903,12 +14292,24 @@
     "name": "Bracers of the Anórien Tree",
     "slot": "Hands"
   },
+  "Bracers of the Ashen Patrol": {
+    "name": "Bracers of the Ashen Patrol",
+    "slot": "Hands"
+  },
   "Bracers of the Bear": {
     "name": "Bracers of the Bear",
     "slot": "Wrist"
   },
+  "Bracers of the Berserker": {
+    "name": "Bracers of the Berserker",
+    "slot": "Hands"
+  },
   "Bracers of the Clever Counselor": {
     "name": "Bracers of the Clever Counselor",
+    "slot": "Hands"
+  },
+  "Bracers of the Court of Wolves": {
+    "name": "Bracers of the Court of Wolves",
     "slot": "Hands"
   },
   "Bracers of the Greenleaves": {
@@ -13919,8 +14320,36 @@
     "name": "Bracers of the High Ambassador",
     "slot": "Hands"
   },
+  "Bracers of the Honeyed Tongue": {
+    "name": "Bracers of the Honeyed Tongue",
+    "slot": "Hands"
+  },
+  "Bracers of the Light-bringer": {
+    "name": "Bracers of the Light-bringer",
+    "slot": "Hands"
+  },
+  "Bracers of the North-hammer": {
+    "name": "Bracers of the North-hammer",
+    "slot": "Hands"
+  },
+  "Bracers of the Raging Bear": {
+    "name": "Bracers of the Raging Bear",
+    "slot": "Hands"
+  },
+  "Bracers of the Reaver-foe": {
+    "name": "Bracers of the Reaver-foe",
+    "slot": "Hands"
+  },
+  "Bracers of the Shattered Fist": {
+    "name": "Bracers of the Shattered Fist",
+    "slot": "Hands"
+  },
   "Bracers of the Silent Hunter": {
     "name": "Bracers of the Silent Hunter",
+    "slot": "Hands"
+  },
+  "Bracers of the Tattered Banner": {
+    "name": "Bracers of the Tattered Banner",
     "slot": "Hands"
   },
   "Bracers of the Treasured Wellspring": {
@@ -15063,6 +15492,18 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Bright Bracelet of Bulakh Jekar": {
+    "name": "Bright Bracelet of Bulakh Jekar",
+    "slot": "Wrist"
+  },
+  "Bright Coin of Shumthor's Fane": {
+    "name": "Bright Coin of Shumthor's Fane",
+    "slot": "Pocket"
+  },
+  "Bright Coin of Toghan's Tall Tale": {
+    "name": "Bright Coin of Toghan's Tall Tale",
+    "slot": "Pocket"
+  },
   "Bright Conscript's Necklace": {
     "name": "Bright Conscript's Necklace",
     "slot": "Neck"
@@ -15077,6 +15518,14 @@
   },
   "Bright Earring of Zarkul-sulûn": {
     "name": "Bright Earring of Zarkul-sulûn",
+    "slot": "Ear"
+  },
+  "Bright Earring of the Khos Ujir Camp-fire": {
+    "name": "Bright Earring of the Khos Ujir Camp-fire",
+    "slot": "Ear"
+  },
+  "Bright Earring of the Truth-seeker": {
+    "name": "Bright Earring of the Truth-seeker",
     "slot": "Ear"
   },
   "Bright Flame-licked Necklace": {
@@ -15133,6 +15582,10 @@
     "name": "Bright Madáshi Trinket",
     "slot": "Pocket"
   },
+  "Bright Necklace of Gil-galad's Vigil": {
+    "name": "Bright Necklace of Gil-galad's Vigil",
+    "slot": "Neck"
+  },
   "Bright Ordâkhai Earring": {
     "name": "Bright Ordâkhai Earring",
     "slot": "Ear"
@@ -15143,6 +15596,10 @@
   },
   "Bright Ordâkhai Ring": {
     "name": "Bright Ordâkhai Ring",
+    "slot": "Finger"
+  },
+  "Bright Ring of Tupanyel Bêk's Orders": {
+    "name": "Bright Ring of Tupanyel Bêk's Orders",
     "slot": "Finger"
   },
   "Bright Steel Axe": {
@@ -15300,13 +15757,25 @@
     "name": "Brilliant Armour of Restless Dwarf-lords",
     "slot": "Chest"
   },
+  "Brilliant Bases of Courtly Splendour": {
+    "name": "Brilliant Bases of Courtly Splendour",
+    "slot": "Legs"
+  },
   "Brilliant Boots of Gâdh-and-Shum's Stomp": {
     "name": "Brilliant Boots of Gâdh-and-Shum's Stomp",
+    "slot": "Feet"
+  },
+  "Brilliant Boots of Courtly Splendour": {
+    "name": "Brilliant Boots of Courtly Splendour",
     "slot": "Feet"
   },
   "Brilliant Chestplate of Restless Dwarf-lords": {
     "name": "Brilliant Chestplate of Restless Dwarf-lords",
     "slot": "Chest"
+  },
+  "Brilliant Cloak of Courtly Splendour": {
+    "name": "Brilliant Cloak of Courtly Splendour",
+    "slot": "Back"
   },
   "Brilliant Copper Bracelet": {
     "name": "Brilliant Copper Bracelet",
@@ -15323,6 +15792,10 @@
   "Brilliant Copper Ring": {
     "name": "Brilliant Copper Ring",
     "slot": "Finger"
+  },
+  "Brilliant Crown of Courtly Splendour": {
+    "name": "Brilliant Crown of Courtly Splendour",
+    "slot": "Head"
   },
   "Brilliant Elvish Ring": {
     "name": "Brilliant Elvish Ring",
@@ -15368,6 +15841,10 @@
     "name": "Brilliant Gloves of Mozrúk's Ride",
     "slot": "Hands"
   },
+  "Brilliant Gloves of Courtly Splendour": {
+    "name": "Brilliant Gloves of Courtly Splendour",
+    "slot": "Hands"
+  },
   "Brilliant Gold Bracelet": {
     "name": "Brilliant Gold Bracelet",
     "slot": "Wrist"
@@ -15389,6 +15866,11 @@
     "name": "Brilliant Gold Ring",
     "slot": "Finger"
   },
+  "Brilliant Great Sword of Courtly Splendour": {
+    "name": "Brilliant Great Sword of Courtly Splendour",
+    "slot": "Main-hand",
+    "two_handed": true
+  },
   "Brilliant Greaves of Pughlak's Den": {
     "name": "Brilliant Greaves of Pughlak's Den",
     "slot": "Legs"
@@ -15396,6 +15878,14 @@
   "Brilliant Heavy Cloak of Restless Dwarf-lords": {
     "name": "Brilliant Heavy Cloak of Restless Dwarf-lords",
     "slot": "Back"
+  },
+  "Brilliant Hooded Cloak of Courtly Splendour": {
+    "name": "Brilliant Hooded Cloak of Courtly Splendour",
+    "slot": "Back"
+  },
+  "Brilliant Jacket of Courtly Splendour": {
+    "name": "Brilliant Jacket of Courtly Splendour",
+    "slot": "Chest"
   },
   "Brilliant Jewelled Cuff of the Body": {
     "name": "Brilliant Jewelled Cuff of the Body",
@@ -15417,9 +15907,17 @@
     "name": "Brilliant Leggings of Pughlak's Den",
     "slot": "Legs"
   },
+  "Brilliant Leggings of Courtly Splendour": {
+    "name": "Brilliant Leggings of Courtly Splendour",
+    "slot": "Legs"
+  },
   "Brilliant Light Cloak of Restless Dwarf-lords": {
     "name": "Brilliant Light Cloak of Restless Dwarf-lords",
     "slot": "Back"
+  },
+  "Brilliant Mantle of Courtly Splendour": {
+    "name": "Brilliant Mantle of Courtly Splendour",
+    "slot": "Shoulders"
   },
   "Brilliant Mantle of Kordkoth's Pinch": {
     "name": "Brilliant Mantle of Kordkoth's Pinch",
@@ -15554,6 +16052,19 @@
   "Brilliant Silver Ring": {
     "name": "Brilliant Silver Ring",
     "slot": "Finger"
+  },
+  "Brilliant Skirt of Courtly Splendour": {
+    "name": "Brilliant Skirt of Courtly Splendour",
+    "slot": "Legs"
+  },
+  "Brilliant Sleeve-caps of Courtly Splendour": {
+    "name": "Brilliant Sleeve-caps of Courtly Splendour",
+    "slot": "Shoulders"
+  },
+  "Brilliant Sword of Courtly Splendour": {
+    "name": "Brilliant Sword of Courtly Splendour",
+    "slot": "Off-hand",
+    "either_hand": true
   },
   "Brilliant Trousers of Pughlak's Den": {
     "name": "Brilliant Trousers of Pughlak's Den",
@@ -16577,6 +17088,10 @@
     "name": "Bulwark of Glân Vraig's Pauldron",
     "slot": "Shoulders"
   },
+  "Bulwark of Throkhála": {
+    "name": "Bulwark of Throkhála",
+    "slot": "Off-hand"
+  },
   "Bulwark of the Defender": {
     "name": "Bulwark of the Defender",
     "slot": "Off-hand"
@@ -16818,6 +17333,11 @@
   "Burlap Coin Pouch": {
     "name": "Burlap Coin Pouch",
     "slot": "Pocket"
+  },
+  "Burning Steel Blade": {
+    "name": "Burning Steel Blade",
+    "slot": "Off-hand",
+    "either_hand": true
   },
   "Burnished Dunlending Chain Boots": {
     "name": "Burnished Dunlending Chain Boots",
@@ -17438,6 +17958,10 @@
   "Camaraderie Bracelet": {
     "name": "Camaraderie Bracelet",
     "slot": "Wrist"
+  },
+  "Camp-fire Ember": {
+    "name": "Camp-fire Ember",
+    "slot": "Pocket"
   },
   "Campaign Backpack": {
     "name": "Campaign Backpack",
@@ -19901,6 +20425,11 @@
     "name": "Ceremonial Daerdúr Shoulder Pads",
     "slot": "Shoulders"
   },
+  "Ceremonial Dagger of Promised Allies": {
+    "name": "Ceremonial Dagger of Promised Allies",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
   "Ceremonial Dagger of the Gabil'akkâ": {
     "name": "Ceremonial Dagger of the Gabil'akkâ",
     "slot": "Off-hand",
@@ -21835,6 +22364,11 @@
     "name": "Ceremonial Superior Sellsword's Boots",
     "slot": "Feet"
   },
+  "Ceremonial Sword of Promised Allies": {
+    "name": "Ceremonial Sword of Promised Allies",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
   "Ceremonial Sword of Rivendell": {
     "name": "Ceremonial Sword of Rivendell",
     "slot": "Off-hand",
@@ -22884,6 +23418,10 @@
     "name": "Charm of Defence",
     "slot": "Pocket"
   },
+  "Charm of Gathering Shadows": {
+    "name": "Charm of Gathering Shadows",
+    "slot": "Pocket"
+  },
   "Charm of Spirit": {
     "name": "Charm of Spirit",
     "slot": "Pocket"
@@ -23672,6 +24210,10 @@
     "name": "Chur-rejel",
     "slot": "Legs"
   },
+  "Chêl-buri-Chêl's Necklace": {
+    "name": "Chêl-buri-Chêl's Necklace",
+    "slot": "Neck"
+  },
   "Cilmion": {
     "name": "Cilmion",
     "slot": "Off-hand",
@@ -23681,12 +24223,24 @@
     "name": "Circlet of Adamant",
     "slot": "Head"
   },
+  "Circlet of Battle-song": {
+    "name": "Circlet of Battle-song",
+    "slot": "Head"
+  },
   "Circlet of Biting Wit": {
     "name": "Circlet of Biting Wit",
     "slot": "Head"
   },
+  "Circlet of Distant Shores": {
+    "name": "Circlet of Distant Shores",
+    "slot": "Head"
+  },
   "Circlet of Dúnnauth": {
     "name": "Circlet of Dúnnauth",
+    "slot": "Head"
+  },
+  "Circlet of Endless Darts": {
+    "name": "Circlet of Endless Darts",
     "slot": "Head"
   },
   "Circlet of Entwining Blossoms": {
@@ -23741,6 +24295,14 @@
     "name": "Circlet of the Archivist",
     "slot": "Head"
   },
+  "Circlet of the Bloodied Spear": {
+    "name": "Circlet of the Bloodied Spear",
+    "slot": "Head"
+  },
+  "Circlet of the Dancing Blade": {
+    "name": "Circlet of the Dancing Blade",
+    "slot": "Head"
+  },
   "Circlet of the Desert Sea": {
     "name": "Circlet of the Desert Sea",
     "slot": "Head"
@@ -23749,8 +24311,16 @@
     "name": "Circlet of the Eorlingas",
     "slot": "Head"
   },
+  "Circlet of the Fool": {
+    "name": "Circlet of the Fool",
+    "slot": "Head"
+  },
   "Circlet of the Helmingas": {
     "name": "Circlet of the Helmingas",
+    "slot": "Head"
+  },
+  "Circlet of the Hidden Blade": {
+    "name": "Circlet of the Hidden Blade",
     "slot": "Head"
   },
   "Circlet of the Night Watcher": {
@@ -23785,8 +24355,24 @@
     "name": "Circlet of the Osgiliath Watcher",
     "slot": "Head"
   },
+  "Circlet of the Raptor's Talon": {
+    "name": "Circlet of the Raptor's Talon",
+    "slot": "Head"
+  },
   "Circlet of the Seven Stars": {
     "name": "Circlet of the Seven Stars",
+    "slot": "Head"
+  },
+  "Circlet of the Sure Bet": {
+    "name": "Circlet of the Sure Bet",
+    "slot": "Head"
+  },
+  "Circlet of the Tracker": {
+    "name": "Circlet of the Tracker",
+    "slot": "Head"
+  },
+  "Circlet of the Unseen": {
+    "name": "Circlet of the Unseen",
     "slot": "Head"
   },
   "Circlet of the West-lands": {
@@ -23865,6 +24451,10 @@
     "name": "Clanweave Robe",
     "slot": "Chest"
   },
+  "Clarion Khemozêl Horn of Resolve": {
+    "name": "Clarion Khemozêl Horn of Resolve",
+    "slot": "Ranged"
+  },
   "Clasped Satchel": {
     "name": "Clasped Satchel",
     "slot": "Class Item"
@@ -23876,6 +24466,11 @@
   "Clau-clog": {
     "name": "Clau-clog",
     "slot": "Back"
+  },
+  "Claw of Ezhalgh": {
+    "name": "Claw of Ezhalgh",
+    "slot": "Off-hand",
+    "either_hand": true
   },
   "Claw of the West Boots": {
     "name": "Claw of the West Boots",
@@ -24547,6 +25142,10 @@
     "name": "Cloak of the Cold Well",
     "slot": "Back"
   },
+  "Cloak of the Crashing Waves": {
+    "name": "Cloak of the Crashing Waves",
+    "slot": "Back"
+  },
   "Cloak of the Cross-roads": {
     "name": "Cloak of the Cross-roads",
     "slot": "Back"
@@ -24661,6 +25260,10 @@
   },
   "Cloak of the Fifth Season": {
     "name": "Cloak of the Fifth Season",
+    "slot": "Back"
+  },
+  "Cloak of the Flowering Sun": {
+    "name": "Cloak of the Flowering Sun",
     "slot": "Back"
   },
   "Cloak of the Forest-spirit": {
@@ -24937,6 +25540,10 @@
   },
   "Cloak of the Mearas": {
     "name": "Cloak of the Mearas",
+    "slot": "Back"
+  },
+  "Cloak of the Midnight Raven": {
+    "name": "Cloak of the Midnight Raven",
     "slot": "Back"
   },
   "Cloak of the Midsummer": {
@@ -25231,8 +25838,16 @@
     "name": "Cloak of Budding Spring",
     "slot": "Back"
   },
+  "Cloak of Promised Allies": {
+    "name": "Cloak of Promised Allies",
+    "slot": "Back"
+  },
   "Cloak of a Snowy Evening": {
     "name": "Cloak of a Snowy Evening",
+    "slot": "Back"
+  },
+  "Cloak of the Dauntless Commander": {
+    "name": "Cloak of the Dauntless Commander",
     "slot": "Back"
   },
   "Cloak of the Loyal Knight": {
@@ -25775,6 +26390,10 @@
   "Coif of the Wayfarer": {
     "name": "Coif of the Wayfarer",
     "slot": "Head"
+  },
+  "Coin of the Order of the Eye": {
+    "name": "Coin of the Order of the Eye",
+    "slot": "Pocket"
   },
   "Coin of the Sailor's Code": {
     "name": "Coin of the Sailor's Code",
@@ -27604,8 +28223,40 @@
     "name": "Copper-Inlaid Surcoat",
     "slot": "Chest"
   },
+  "Cops of Cool Waters": {
+    "name": "Cops of Cool Waters",
+    "slot": "Shoulders"
+  },
   "Cops of Gondor's Vanguard": {
     "name": "Cops of Gondor's Vanguard",
+    "slot": "Shoulders"
+  },
+  "Cops of Nature": {
+    "name": "Cops of Nature",
+    "slot": "Shoulders"
+  },
+  "Cops of Nestad": {
+    "name": "Cops of Nestad",
+    "slot": "Shoulders"
+  },
+  "Cops of Roaring Thunder": {
+    "name": "Cops of Roaring Thunder",
+    "slot": "Shoulders"
+  },
+  "Cops of Storm": {
+    "name": "Cops of Storm",
+    "slot": "Shoulders"
+  },
+  "Cops of the Dirge-singer": {
+    "name": "Cops of the Dirge-singer",
+    "slot": "Shoulders"
+  },
+  "Cops of the Life-singer": {
+    "name": "Cops of the Life-singer",
+    "slot": "Shoulders"
+  },
+  "Cops of the Scathing Word": {
+    "name": "Cops of the Scathing Word",
     "slot": "Shoulders"
   },
   "Corded Necklace of the West": {
@@ -27993,6 +28644,18 @@
     "name": "Cracked Stone Charm",
     "slot": "Pocket"
   },
+  "Cracked Survivalist's Hood": {
+    "name": "Cracked Survivalist's Hood",
+    "slot": "Head"
+  },
+  "Cracked Survivalist's Plated Helm": {
+    "name": "Cracked Survivalist's Plated Helm",
+    "slot": "Head"
+  },
+  "Cracked Survivalist's Scaled Helm": {
+    "name": "Cracked Survivalist's Scaled Helm",
+    "slot": "Head"
+  },
   "Cracked Tin Grave Pendant": {
     "name": "Cracked Tin Grave Pendant",
     "slot": "Neck"
@@ -28096,10 +28759,6 @@
     "name": "Crafted Elven Shoulder Guards",
     "slot": "Shoulders"
   },
-  "Crafted Fiddle": {
-    "name": "Crafted Fiddle",
-    "slot": "Ranged"
-  },
   "Crafted Flute": {
     "name": "Crafted Flute",
     "slot": "Ranged"
@@ -28137,10 +28796,6 @@
     "name": "Crafted Mace of Furious Echoes",
     "slot": "Off-hand",
     "either_hand": true
-  },
-  "Crafted Pipe": {
-    "name": "Crafted Pipe",
-    "slot": "Ranged"
   },
   "Crafted Pipes": {
     "name": "Crafted Pipes",
@@ -28376,16 +29031,60 @@
     "name": "Crown Finder",
     "slot": "Neck"
   },
+  "Crown of Ardour": {
+    "name": "Crown of Ardour",
+    "slot": "Head"
+  },
+  "Crown of Brotherhood": {
+    "name": "Crown of Brotherhood",
+    "slot": "Head"
+  },
   "Crown of Naruhel": {
     "name": "Crown of Naruhel",
+    "slot": "Head"
+  },
+  "Crown of Noble Hands": {
+    "name": "Crown of Noble Hands",
     "slot": "Head"
   },
   "Crown of Summer Flowers": {
     "name": "Crown of Summer Flowers",
     "slot": "Head"
   },
+  "Crown of the Berserker": {
+    "name": "Crown of the Berserker",
+    "slot": "Head"
+  },
   "Crown of the Great Goblin": {
     "name": "Crown of the Great Goblin",
+    "slot": "Head"
+  },
+  "Crown of the Honeyed Tongue": {
+    "name": "Crown of the Honeyed Tongue",
+    "slot": "Head"
+  },
+  "Crown of the Light-bringer": {
+    "name": "Crown of the Light-bringer",
+    "slot": "Head"
+  },
+  "Crown of the North-hammer": {
+    "name": "Crown of the North-hammer",
+    "slot": "Head"
+  },
+  "Crown of the Raging Bear": {
+    "name": "Crown of the Raging Bear",
+    "slot": "Head"
+  },
+  "Crown of the Reaver-foe": {
+    "name": "Crown of the Reaver-foe",
+    "slot": "Head"
+  },
+  "Crown of the Shattered Fist": {
+    "name": "Crown of the Shattered Fist",
+    "slot": "Head"
+  },
+  "Crown of the Tattered Banner": {
+    "name": "Crown of the Tattered Banner",
     "slot": "Head"
   },
   "Crown-stamped Bracer": {
@@ -28717,20 +29416,52 @@
     "name": "Cuff of the Wise",
     "slot": "Wrist"
   },
+  "Cuffs of Cool Waters": {
+    "name": "Cuffs of Cool Waters",
+    "slot": "Hands"
+  },
   "Cuffs of Frost and Iron": {
     "name": "Cuffs of Frost and Iron",
+    "slot": "Hands"
+  },
+  "Cuffs of Nature": {
+    "name": "Cuffs of Nature",
+    "slot": "Hands"
+  },
+  "Cuffs of Nestad": {
+    "name": "Cuffs of Nestad",
+    "slot": "Hands"
+  },
+  "Cuffs of Roaring Thunder": {
+    "name": "Cuffs of Roaring Thunder",
+    "slot": "Hands"
+  },
+  "Cuffs of Storm": {
+    "name": "Cuffs of Storm",
     "slot": "Hands"
   },
   "Cuffs of a Fallen King": {
     "name": "Cuffs of a Fallen King",
     "slot": "Hands"
   },
+  "Cuffs of the Dirge-singer": {
+    "name": "Cuffs of the Dirge-singer",
+    "slot": "Hands"
+  },
   "Cuffs of the Greenleaves": {
     "name": "Cuffs of the Greenleaves",
     "slot": "Hands"
   },
+  "Cuffs of the Life-singer": {
+    "name": "Cuffs of the Life-singer",
+    "slot": "Hands"
+  },
   "Cuffs of the River-folk": {
     "name": "Cuffs of the River-folk",
+    "slot": "Hands"
+  },
+  "Cuffs of the Scathing Word": {
+    "name": "Cuffs of the Scathing Word",
     "slot": "Hands"
   },
   "Cuffs of the Vale": {
@@ -30769,6 +31500,30 @@
     "name": "Decisive Cloak of the Citadel Guard Captain",
     "slot": "Back"
   },
+  "Deck-master Boots": {
+    "name": "Deck-master Boots",
+    "slot": "Feet"
+  },
+  "Deck-master Gloves": {
+    "name": "Deck-master Gloves",
+    "slot": "Hands"
+  },
+  "Deck-master Helmet": {
+    "name": "Deck-master Helmet",
+    "slot": "Head"
+  },
+  "Deck-master Jacket": {
+    "name": "Deck-master Jacket",
+    "slot": "Chest"
+  },
+  "Deck-master Leggings": {
+    "name": "Deck-master Leggings",
+    "slot": "Legs"
+  },
+  "Deck-master Shoulder Pads": {
+    "name": "Deck-master Shoulder Pads",
+    "slot": "Shoulders"
+  },
   "Deck-walker's Boots": {
     "name": "Deck-walker's Boots",
     "slot": "Feet"
@@ -31982,6 +32737,10 @@
   "Delver of Nâr-khelab": {
     "name": "Delver of Nâr-khelab",
     "slot": "Feet"
+  },
+  "Delving Bulwark": {
+    "name": "Delving Bulwark",
+    "slot": "Off-hand"
   },
   "Den-mother Hunter": {
     "name": "Den-mother Hunter",
@@ -34260,6 +35019,10 @@
     "name": "Dress of the Anórien Autumn",
     "slot": "Chest"
   },
+  "Dress of the Flowering Sun": {
+    "name": "Dress of the Flowering Sun",
+    "slot": "Chest"
+  },
   "Dress of the River Hobbits": {
     "name": "Dress of the River Hobbits",
     "slot": "Chest"
@@ -34785,9 +35548,63 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Dusky Bases of Courtly Splendour": {
+    "name": "Dusky Bases of Courtly Splendour",
+    "slot": "Legs"
+  },
+  "Dusky Boots of Courtly Splendour": {
+    "name": "Dusky Boots of Courtly Splendour",
+    "slot": "Feet"
+  },
+  "Dusky Cloak of Courtly Splendour": {
+    "name": "Dusky Cloak of Courtly Splendour",
+    "slot": "Back"
+  },
+  "Dusky Crown of Courtly Splendour": {
+    "name": "Dusky Crown of Courtly Splendour",
+    "slot": "Head"
+  },
   "Dusky Forester's Garments": {
     "name": "Dusky Forester's Garments",
     "slot": "Chest"
+  },
+  "Dusky Gloves of Courtly Splendour": {
+    "name": "Dusky Gloves of Courtly Splendour",
+    "slot": "Hands"
+  },
+  "Dusky Great Sword of Courtly Splendour": {
+    "name": "Dusky Great Sword of Courtly Splendour",
+    "slot": "Main-hand",
+    "two_handed": true
+  },
+  "Dusky Hooded Cloak of Courtly Splendour": {
+    "name": "Dusky Hooded Cloak of Courtly Splendour",
+    "slot": "Back"
+  },
+  "Dusky Jacket of Courtly Splendour": {
+    "name": "Dusky Jacket of Courtly Splendour",
+    "slot": "Chest"
+  },
+  "Dusky Leggings of Courtly Splendour": {
+    "name": "Dusky Leggings of Courtly Splendour",
+    "slot": "Legs"
+  },
+  "Dusky Mantle of Courtly Splendour": {
+    "name": "Dusky Mantle of Courtly Splendour",
+    "slot": "Shoulders"
+  },
+  "Dusky Skirt of Courtly Splendour": {
+    "name": "Dusky Skirt of Courtly Splendour",
+    "slot": "Legs"
+  },
+  "Dusky Sleeve-caps of Courtly Splendour": {
+    "name": "Dusky Sleeve-caps of Courtly Splendour",
+    "slot": "Shoulders"
+  },
+  "Dusky Sword of Courtly Splendour": {
+    "name": "Dusky Sword of Courtly Splendour",
+    "slot": "Off-hand",
+    "either_hand": true
   },
   "Dusty Cotton Leggings": {
     "name": "Dusty Cotton Leggings",
@@ -36828,6 +37645,10 @@
     "name": "Dómárr's Club",
     "slot": "Main-hand",
     "two_handed": true
+  },
+  "Dôr-buri-Nêr's Targe": {
+    "name": "Dôr-buri-Nêr's Targe",
+    "slot": "Off-hand"
   },
   "Dúcham": {
     "name": "Dúcham",
@@ -40449,6 +41270,10 @@
   "Elrond's Radiant Cloak": {
     "name": "Elrond's Radiant Cloak",
     "slot": "Back"
+  },
+  "Elugor's Gloves": {
+    "name": "Elugor's Gloves",
+    "slot": "Hands"
   },
   "Eluil": {
     "name": "Eluil",
@@ -53752,6 +54577,11 @@
     "name": "Eye of Maeganc",
     "slot": "Neck"
   },
+  "Eye of Untakh-tet": {
+    "name": "Eye of Untakh-tet",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
   "Eye-patch of the Sea-tamer": {
     "name": "Eye-patch of the Sea-tamer",
     "slot": "Head"
@@ -54487,6 +55317,15 @@
   "Fancy Woodcutter's Pack": {
     "name": "Fancy Woodcutter's Pack",
     "slot": "Back"
+  },
+  "Fang of Iurhaeg": {
+    "name": "Fang of Iurhaeg",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Fang of the Forest": {
+    "name": "Fang of the Forest",
+    "slot": "Ranged"
   },
   "Fangorn Armour of Command": {
     "name": "Fangorn Armour of Command",
@@ -55507,6 +56346,10 @@
     "name": "Fateful Ancient Bracelet of the Horse-lords",
     "slot": "Wrist"
   },
+  "Fateful Bracelet of the Falls of Thorlam": {
+    "name": "Fateful Bracelet of the Falls of Thorlam",
+    "slot": "Wrist"
+  },
   "Fateful Bracelet of the Horse-lords": {
     "name": "Fateful Bracelet of the Horse-lords",
     "slot": "Wrist"
@@ -55514,6 +56357,22 @@
   "Fateful Cloak of Conflict": {
     "name": "Fateful Cloak of Conflict",
     "slot": "Back"
+  },
+  "Fateful Coin of Briar's Petal": {
+    "name": "Fateful Coin of Briar's Petal",
+    "slot": "Pocket"
+  },
+  "Fateful Coin of Fortune's Favour": {
+    "name": "Fateful Coin of Fortune's Favour",
+    "slot": "Pocket"
+  },
+  "Fateful Earring of Nûlbanath": {
+    "name": "Fateful Earring of Nûlbanath",
+    "slot": "Ear"
+  },
+  "Fateful Earring of Wolves-boon": {
+    "name": "Fateful Earring of Wolves-boon",
+    "slot": "Ear"
   },
   "Fateful Gundabad Boots": {
     "name": "Fateful Gundabad Boots",
@@ -55546,6 +56405,14 @@
   "Fateful Gundabad Pauldrons": {
     "name": "Fateful Gundabad Pauldrons",
     "slot": "Shoulders"
+  },
+  "Fateful Ring of Pêk-dhug-Bhôd's Tidings": {
+    "name": "Fateful Ring of Pêk-dhug-Bhôd's Tidings",
+    "slot": "Finger"
+  },
+  "Fateful Ring of the Hidden Chamber": {
+    "name": "Fateful Ring of the Hidden Chamber",
+    "slot": "Finger"
   },
   "Fateful Sword": {
     "name": "Fateful Sword",
@@ -60025,6 +60892,14 @@
     "name": "First Exquisite Lore-master's Necklace of Helm Hammerhand",
     "slot": "Neck"
   },
+  "First Exquisite Mariner's Earring of Helm Hammerhand": {
+    "name": "First Exquisite Mariner's Earring of Helm Hammerhand",
+    "slot": "Ear"
+  },
+  "First Exquisite Mariner's Necklace of Helm Hammerhand": {
+    "name": "First Exquisite Mariner's Necklace of Helm Hammerhand",
+    "slot": "Neck"
+  },
   "First Exquisite Minstrel's Earring of Deeping Coomb": {
     "name": "First Exquisite Minstrel's Earring of Deeping Coomb",
     "slot": "Ear"
@@ -60602,6 +61477,10 @@
   "Flame-licked Shoulder-guards": {
     "name": "Flame-licked Shoulder-guards",
     "slot": "Shoulders"
+  },
+  "Flame-queller's Gauntlets": {
+    "name": "Flame-queller's Gauntlets",
+    "slot": "Hands"
   },
   "Flame-resistant Hat": {
     "name": "Flame-resistant Hat",
@@ -64055,6 +64934,10 @@
     "name": "Forglinn's Shield",
     "slot": "Off-hand"
   },
+  "Forgotten Elvish Healer's Boots": {
+    "name": "Forgotten Elvish Healer's Boots",
+    "slot": "Feet"
+  },
   "Forgotten Elvish Healer's Cuffs": {
     "name": "Forgotten Elvish Healer's Cuffs",
     "slot": "Hands"
@@ -64070,10 +64953,6 @@
   "Forgotten Elvish Healer's Robe": {
     "name": "Forgotten Elvish Healer's Robe",
     "slot": "Chest"
-  },
-  "Forgotten Elvish Healer's Shoes": {
-    "name": "Forgotten Elvish Healer's Shoes",
-    "slot": "Feet"
   },
   "Forgotten Elvish Healer's Shoulder-pads": {
     "name": "Forgotten Elvish Healer's Shoulder-pads",
@@ -65965,6 +66844,18 @@
     "name": "Fourth Exquisite Lore-master's Token of Helm Hammerhand",
     "slot": "Pocket"
   },
+  "Fourth Exquisite Mariner's Bracelet of Helm Hammerhand": {
+    "name": "Fourth Exquisite Mariner's Bracelet of Helm Hammerhand",
+    "slot": "Wrist"
+  },
+  "Fourth Exquisite Mariner's Ring of Helm Hammerhand": {
+    "name": "Fourth Exquisite Mariner's Ring of Helm Hammerhand",
+    "slot": "Finger"
+  },
+  "Fourth Exquisite Mariner's Token of Helm Hammerhand": {
+    "name": "Fourth Exquisite Mariner's Token of Helm Hammerhand",
+    "slot": "Pocket"
+  },
   "Fourth Exquisite Minstrel's Bracelet of Deeping Coomb": {
     "name": "Fourth Exquisite Minstrel's Bracelet of Deeping Coomb",
     "slot": "Wrist"
@@ -66887,6 +67778,11 @@
   "Frothskold": {
     "name": "Frothskold",
     "slot": "Off-hand"
+  },
+  "Frozen Steel Blade": {
+    "name": "Frozen Steel Blade",
+    "slot": "Off-hand",
+    "either_hand": true
   },
   "Frór's Boots": {
     "name": "Frór's Boots",
@@ -68513,6 +69409,10 @@
     "name": "Gauntlets of Inspired Striking",
     "slot": "Hands"
   },
+  "Gauntlets of Promised Allies": {
+    "name": "Gauntlets of Promised Allies",
+    "slot": "Hands"
+  },
   "Gauntlets of the Advancing Brawler": {
     "name": "Gauntlets of the Advancing Brawler",
     "slot": "Hands"
@@ -68650,6 +69550,10 @@
   "Gautar's Leggings": {
     "name": "Gautar's Leggings",
     "slot": "Legs"
+  },
+  "Gayadáli's Pull": {
+    "name": "Gayadáli's Pull",
+    "slot": "Wrist"
   },
   "Geirfast's Rejoice": {
     "name": "Geirfast's Rejoice",
@@ -68858,6 +69762,10 @@
     "name": "Ghâshug's Woe",
     "slot": "Off-hand",
     "either_hand": true
+  },
+  "Ghêd-buri-Nûr's Shoulder-guards": {
+    "name": "Ghêd-buri-Nûr's Shoulder-guards",
+    "slot": "Shoulders"
   },
   "Giant Flower": {
     "name": "Giant Flower",
@@ -71448,6 +72356,10 @@
     "name": "Gloves of the Brandywine",
     "slot": "Hands"
   },
+  "Gloves of the Bucket-line": {
+    "name": "Gloves of the Bucket-line",
+    "slot": "Hands"
+  },
   "Gloves of the Cabeddan": {
     "name": "Gloves of the Cabeddan",
     "slot": "Hands"
@@ -71474,6 +72386,10 @@
   },
   "Gloves of the Dalesman": {
     "name": "Gloves of the Dalesman",
+    "slot": "Hands"
+  },
+  "Gloves of the Dauntless Commander": {
+    "name": "Gloves of the Dauntless Commander",
     "slot": "Hands"
   },
   "Gloves of the Dead City": {
@@ -71880,6 +72796,10 @@
     "name": "Gloves of the Hytbold Defender",
     "slot": "Hands"
   },
+  "Gloves of the Hytbold Duellist": {
+    "name": "Gloves of the Hytbold Duellist",
+    "slot": "Hands"
+  },
   "Gloves of the Hytbold Fighter": {
     "name": "Gloves of the Hytbold Fighter",
     "slot": "Hands"
@@ -71924,8 +72844,16 @@
     "name": "Gloves of the Hytbold Roar",
     "slot": "Hands"
   },
+  "Gloves of the Hytbold Rover": {
+    "name": "Gloves of the Hytbold Rover",
+    "slot": "Hands"
+  },
   "Gloves of the Hytbold Shadow-fighter": {
     "name": "Gloves of the Hytbold Shadow-fighter",
+    "slot": "Hands"
+  },
+  "Gloves of the Hytbold Shanty-caller": {
+    "name": "Gloves of the Hytbold Shanty-caller",
     "slot": "Hands"
   },
   "Gloves of the Hytbold Shield": {
@@ -74033,6 +74961,10 @@
     "name": "Golthol",
     "slot": "Head"
   },
+  "Goltur-hide Jerkin": {
+    "name": "Goltur-hide Jerkin",
+    "slot": "Chest"
+  },
   "Goluamath": {
     "name": "Goluamath",
     "slot": "Off-hand"
@@ -74508,6 +75440,10 @@
     "slot": "Main-hand",
     "two_handed": true
   },
+  "Grandmother's Necklace": {
+    "name": "Grandmother's Necklace",
+    "slot": "Neck"
+  },
   "Granger's Axe": {
     "name": "Granger's Axe",
     "slot": "Off-hand",
@@ -74569,6 +75505,11 @@
     "name": "Granite Rune-stone of Old Eregion",
     "slot": "Main-hand",
     "two_handed": true
+  },
+  "Grave Blade": {
+    "name": "Grave Blade",
+    "slot": "Off-hand",
+    "either_hand": true
   },
   "Grave-filler": {
     "name": "Grave-filler",
@@ -79253,6 +80194,10 @@
     "name": "Greaves of the Conqeurer",
     "slot": "Feet"
   },
+  "Greaves of the Dauntless Commander": {
+    "name": "Greaves of the Dauntless Commander",
+    "slot": "Feet"
+  },
   "Greaves of the Dragonslayer": {
     "name": "Greaves of the Dragonslayer",
     "slot": "Feet"
@@ -79276,6 +80221,10 @@
   "Greaves of the Flowered Vale": {
     "name": "Greaves of the Flowered Vale",
     "slot": "Legs"
+  },
+  "Greaves of the Fog of Bôk Jekir": {
+    "name": "Greaves of the Fog of Bôk Jekir",
+    "slot": "Feet"
   },
   "Greaves of the Gabil'akkâ Effort": {
     "name": "Greaves of the Gabil'akkâ Effort",
@@ -82575,6 +83524,11 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Hammer of the Guarded Vale": {
+    "name": "Hammer of the Guarded Vale",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
   "Hammer of the Hiddenhoard": {
     "name": "Hammer of the Hiddenhoard",
     "slot": "Off-hand",
@@ -84468,9 +85422,33 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Hardy Bracelet of Zapharo's Armour": {
+    "name": "Hardy Bracelet of Zapharo's Armour",
+    "slot": "Wrist"
+  },
+  "Hardy Bracelet of the Dread-mere": {
+    "name": "Hardy Bracelet of the Dread-mere",
+    "slot": "Wrist"
+  },
   "Hardy Bracer of the Bear in Winter": {
     "name": "Hardy Bracer of the Bear in Winter",
     "slot": "Wrist"
+  },
+  "Hardy Earring of Celonor's Truth": {
+    "name": "Hardy Earring of Celonor's Truth",
+    "slot": "Ear"
+  },
+  "Hardy Earring of Ost Morthil": {
+    "name": "Hardy Earring of Ost Morthil",
+    "slot": "Ear"
+  },
+  "Hardy Earring of the Homecoming": {
+    "name": "Hardy Earring of the Homecoming",
+    "slot": "Ear"
+  },
+  "Hardy Ring of a Father's Forgiveness": {
+    "name": "Hardy Ring of a Father's Forgiveness",
+    "slot": "Finger"
   },
   "Hardy Trail Shoes": {
     "name": "Hardy Trail Shoes",
@@ -84740,6 +85718,10 @@
   },
   "Hat of Fornost": {
     "name": "Hat of Fornost",
+    "slot": "Head"
+  },
+  "Hat of High-land Pastures": {
+    "name": "Hat of High-land Pastures",
     "slot": "Head"
   },
   "Hat of Icy Expeditions": {
@@ -85067,6 +86049,18 @@
     "name": "Hauberk of Amon Hen",
     "slot": "Chest"
   },
+  "Hauberk of Arashukh": {
+    "name": "Hauberk of Arashukh",
+    "slot": "Chest"
+  },
+  "Hauberk of Ardour": {
+    "name": "Hauberk of Ardour",
+    "slot": "Chest"
+  },
+  "Hauberk of Brotherhood": {
+    "name": "Hauberk of Brotherhood",
+    "slot": "Chest"
+  },
   "Hauberk of Desperate Prayer": {
     "name": "Hauberk of Desperate Prayer",
     "slot": "Chest"
@@ -85099,6 +86093,10 @@
     "name": "Hauberk of Insincerity",
     "slot": "Chest"
   },
+  "Hauberk of Noble Hands": {
+    "name": "Hauberk of Noble Hands",
+    "slot": "Chest"
+  },
   "Hauberk of Old Friends": {
     "name": "Hauberk of Old Friends",
     "slot": "Chest"
@@ -85129,6 +86127,18 @@
   },
   "Hauberk of the Bear": {
     "name": "Hauberk of the Bear",
+    "slot": "Chest"
+  },
+  "Hauberk of the Berserker": {
+    "name": "Hauberk of the Berserker",
+    "slot": "Chest"
+  },
+  "Hauberk of the Bughronk Hunt": {
+    "name": "Hauberk of the Bughronk Hunt",
+    "slot": "Chest"
+  },
+  "Hauberk of the Dauntless Commander": {
+    "name": "Hauberk of the Dauntless Commander",
     "slot": "Chest"
   },
   "Hauberk of the Dwarf-holds": {
@@ -85175,6 +86185,10 @@
     "name": "Hauberk of the Helmingas",
     "slot": "Chest"
   },
+  "Hauberk of the Honeyed Tongue": {
+    "name": "Hauberk of the Honeyed Tongue",
+    "slot": "Chest"
+  },
   "Hauberk of the Isengard Dispeller": {
     "name": "Hauberk of the Isengard Dispeller",
     "slot": "Chest"
@@ -85183,12 +86197,20 @@
     "name": "Hauberk of the Last Alliance",
     "slot": "Chest"
   },
+  "Hauberk of the Light-bringer": {
+    "name": "Hauberk of the Light-bringer",
+    "slot": "Chest"
+  },
   "Hauberk of the Mirrormere": {
     "name": "Hauberk of the Mirrormere",
     "slot": "Chest"
   },
   "Hauberk of the Mithril Guard": {
     "name": "Hauberk of the Mithril Guard",
+    "slot": "Chest"
+  },
+  "Hauberk of the North-hammer": {
+    "name": "Hauberk of the North-hammer",
     "slot": "Chest"
   },
   "Hauberk of the Oasis Defender": {
@@ -85207,12 +86229,28 @@
     "name": "Hauberk of the Old Kingdom",
     "slot": "Chest"
   },
+  "Hauberk of the Raging Bear": {
+    "name": "Hauberk of the Raging Bear",
+    "slot": "Chest"
+  },
+  "Hauberk of the Reaver-foe": {
+    "name": "Hauberk of the Reaver-foe",
+    "slot": "Chest"
+  },
   "Hauberk of the Rugged Clansman": {
     "name": "Hauberk of the Rugged Clansman",
     "slot": "Chest"
   },
+  "Hauberk of the Shattered Fist": {
+    "name": "Hauberk of the Shattered Fist",
+    "slot": "Chest"
+  },
   "Hauberk of the Spirit": {
     "name": "Hauberk of the Spirit",
+    "slot": "Chest"
+  },
+  "Hauberk of the Tattered Banner": {
+    "name": "Hauberk of the Tattered Banner",
     "slot": "Chest"
   },
   "Hauberk of the Towers": {
@@ -85881,6 +86919,10 @@
     "name": "Heavy Bow of the Black Grave",
     "slot": "Ranged"
   },
+  "Heavy Bracelet of Zhug-bozu": {
+    "name": "Heavy Bracelet of Zhug-bozu",
+    "slot": "Wrist"
+  },
   "Heavy Bright Steel Axe": {
     "name": "Heavy Bright Steel Axe",
     "slot": "Off-hand",
@@ -86408,6 +87450,10 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Heavy Coin of the Lofty Fane": {
+    "name": "Heavy Coin of the Lofty Fane",
+    "slot": "Pocket"
+  },
   "Heavy Conscript's Ring": {
     "name": "Heavy Conscript's Ring",
     "slot": "Finger"
@@ -86603,6 +87649,10 @@
   "Heavy Dwarf-shield of Battle": {
     "name": "Heavy Dwarf-shield of Battle",
     "slot": "Off-hand"
+  },
+  "Heavy Earring of the Black Thorn Gate": {
+    "name": "Heavy Earring of the Black Thorn Gate",
+    "slot": "Ear"
   },
   "Heavy Elite Attacker's Cloak of the Rising Moon": {
     "name": "Heavy Elite Attacker's Cloak of the Rising Moon",
@@ -87200,6 +88250,14 @@
     "name": "Heavy Nadhin Shoulders",
     "slot": "Shoulders"
   },
+  "Heavy Necklace of Khel Wêro": {
+    "name": "Heavy Necklace of Khel Wêro",
+    "slot": "Neck"
+  },
+  "Heavy Necklace of Kûs Chela's Wall": {
+    "name": "Heavy Necklace of Kûs Chela's Wall",
+    "slot": "Neck"
+  },
   "Heavy Norcrofts Cloak": {
     "name": "Heavy Norcrofts Cloak",
     "slot": "Back"
@@ -87327,6 +88385,14 @@
   "Heavy Riding Cloak": {
     "name": "Heavy Riding Cloak",
     "slot": "Back"
+  },
+  "Heavy Ring of Obalang": {
+    "name": "Heavy Ring of Obalang",
+    "slot": "Finger"
+  },
+  "Heavy Ring of Wynflad's Lesson": {
+    "name": "Heavy Ring of Wynflad's Lesson",
+    "slot": "Finger"
   },
   "Heavy Round-head Mallet": {
     "name": "Heavy Round-head Mallet",
@@ -88891,6 +89957,10 @@
     "name": "Helm of the Hytbold Defender",
     "slot": "Head"
   },
+  "Helm of the Hytbold Duellist": {
+    "name": "Helm of the Hytbold Duellist",
+    "slot": "Head"
+  },
   "Helm of the Hytbold Fighter": {
     "name": "Helm of the Hytbold Fighter",
     "slot": "Head"
@@ -88935,8 +90005,16 @@
     "name": "Helm of the Hytbold Roar",
     "slot": "Head"
   },
+  "Helm of the Hytbold Rover": {
+    "name": "Helm of the Hytbold Rover",
+    "slot": "Head"
+  },
   "Helm of the Hytbold Shadow-fighter": {
     "name": "Helm of the Hytbold Shadow-fighter",
+    "slot": "Head"
+  },
+  "Helm of the Hytbold Shanty-caller": {
+    "name": "Helm of the Hytbold Shanty-caller",
     "slot": "Head"
   },
   "Helm of the Hytbold Shield": {
@@ -89662,6 +90740,10 @@
   },
   "Helm of the Clever Trapper": {
     "name": "Helm of the Clever Trapper",
+    "slot": "Head"
+  },
+  "Helm of the Dauntless Commander": {
+    "name": "Helm of the Dauntless Commander",
     "slot": "Head"
   },
   "Helm of the Fearless Soldier": {
@@ -91041,6 +92123,10 @@
     "name": "Honour of Helm's Deep",
     "slot": "Head"
   },
+  "Hood of Cool Waters": {
+    "name": "Hood of Cool Waters",
+    "slot": "Head"
+  },
   "Hood of Determination": {
     "name": "Hood of Determination",
     "slot": "Head"
@@ -91081,6 +92167,14 @@
     "name": "Hood of Long Memory",
     "slot": "Head"
   },
+  "Hood of Nature": {
+    "name": "Hood of Nature",
+    "slot": "Head"
+  },
+  "Hood of Nestad": {
+    "name": "Hood of Nestad",
+    "slot": "Head"
+  },
   "Hood of Night": {
     "name": "Hood of Night",
     "slot": "Head"
@@ -91093,8 +92187,16 @@
     "name": "Hood of Probable Cause",
     "slot": "Head"
   },
+  "Hood of Roaring Thunder": {
+    "name": "Hood of Roaring Thunder",
+    "slot": "Head"
+  },
   "Hood of Storied Mariner": {
     "name": "Hood of Storied Mariner",
+    "slot": "Head"
+  },
+  "Hood of Storm": {
+    "name": "Hood of Storm",
     "slot": "Head"
   },
   "Hood of Vigorous Shanties": {
@@ -91115,6 +92217,10 @@
   },
   "Hood of the Dinhigil": {
     "name": "Hood of the Dinhigil",
+    "slot": "Head"
+  },
+  "Hood of the Dirge-singer": {
+    "name": "Hood of the Dirge-singer",
     "slot": "Head"
   },
   "Hood of the Explorer": {
@@ -91145,6 +92251,14 @@
     "name": "Hood of the Liberator",
     "slot": "Head"
   },
+  "Hood of the Life-singer": {
+    "name": "Hood of the Life-singer",
+    "slot": "Head"
+  },
+  "Hood of the Midnight Raven": {
+    "name": "Hood of the Midnight Raven",
+    "slot": "Head"
+  },
   "Hood of the Navigator": {
     "name": "Hood of the Navigator",
     "slot": "Head"
@@ -91167,6 +92281,10 @@
   },
   "Hood of the Sailor": {
     "name": "Hood of the Sailor",
+    "slot": "Head"
+  },
+  "Hood of the Scathing Word": {
+    "name": "Hood of the Scathing Word",
     "slot": "Head"
   },
   "Hood of the Silent Knife": {
@@ -91405,6 +92523,10 @@
     "name": "Hooded Cloak of the Farmers Feast",
     "slot": "Back"
   },
+  "Hooded Cloak of the Flowering Sun": {
+    "name": "Hooded Cloak of the Flowering Sun",
+    "slot": "Back"
+  },
   "Hooded Cloak of the Forest-spirit": {
     "name": "Hooded Cloak of the Forest-spirit",
     "slot": "Back"
@@ -91617,8 +92739,16 @@
     "name": "Hooded Cloak of Budding Spring",
     "slot": "Back"
   },
+  "Hooded Cloak of Promised Allies": {
+    "name": "Hooded Cloak of Promised Allies",
+    "slot": "Back"
+  },
   "Hooded Cloak of a Snowy Evening": {
     "name": "Hooded Cloak of a Snowy Evening",
+    "slot": "Back"
+  },
+  "Hooded Cloak of the Dauntless Commander": {
+    "name": "Hooded Cloak of the Dauntless Commander",
     "slot": "Back"
   },
   "Hooded Cloak of the Loyal Knight": {
@@ -91868,6 +92998,10 @@
   "Hoodless Cloak of the Settled Mind": {
     "name": "Hoodless Cloak of the Settled Mind",
     "slot": "Back"
+  },
+  "Hood of Promised Allies": {
+    "name": "Hood of Promised Allies",
+    "slot": "Head"
   },
   "Hood of a Snowy Evening": {
     "name": "Hood of a Snowy Evening",
@@ -92352,6 +93486,10 @@
   "Hot Shot Cloak": {
     "name": "Hot Shot Cloak",
     "slot": "Back"
+  },
+  "Howling Khemozêl Pipes of Glory": {
+    "name": "Howling Khemozêl Pipes of Glory",
+    "slot": "Ranged"
   },
   "Hrungrod's Strong Cloak": {
     "name": "Hrungrod's Strong Cloak",
@@ -96174,6 +97312,50 @@
     "name": "Iúlin",
     "slot": "Neck"
   },
+  "Jack of Battle-song": {
+    "name": "Jack of Battle-song",
+    "slot": "Chest"
+  },
+  "Jack of Distant Shores": {
+    "name": "Jack of Distant Shores",
+    "slot": "Chest"
+  },
+  "Jack of Endless Darts": {
+    "name": "Jack of Endless Darts",
+    "slot": "Chest"
+  },
+  "Jack of the Bloodied Spear": {
+    "name": "Jack of the Bloodied Spear",
+    "slot": "Chest"
+  },
+  "Jack of the Dancing Blade": {
+    "name": "Jack of the Dancing Blade",
+    "slot": "Chest"
+  },
+  "Jack of the Fool": {
+    "name": "Jack of the Fool",
+    "slot": "Chest"
+  },
+  "Jack of the Hidden Blade": {
+    "name": "Jack of the Hidden Blade",
+    "slot": "Chest"
+  },
+  "Jack of the Raptor's Talon": {
+    "name": "Jack of the Raptor's Talon",
+    "slot": "Chest"
+  },
+  "Jack of the Sure Bet": {
+    "name": "Jack of the Sure Bet",
+    "slot": "Chest"
+  },
+  "Jack of the Tracker": {
+    "name": "Jack of the Tracker",
+    "slot": "Chest"
+  },
+  "Jack of the Unseen": {
+    "name": "Jack of the Unseen",
+    "slot": "Chest"
+  },
   "Jacket Chest": {
     "name": "Jacket Chest",
     "slot": "Chest"
@@ -96590,6 +97772,10 @@
     "name": "Jacket of the Hytbold Defender",
     "slot": "Chest"
   },
+  "Jacket of the Hytbold Duellist": {
+    "name": "Jacket of the Hytbold Duellist",
+    "slot": "Chest"
+  },
   "Jacket of the Hytbold Fist": {
     "name": "Jacket of the Hytbold Fist",
     "slot": "Chest"
@@ -96622,8 +97808,16 @@
     "name": "Jacket of the Hytbold Peace-caller",
     "slot": "Chest"
   },
+  "Jacket of the Hytbold Rover": {
+    "name": "Jacket of the Hytbold Rover",
+    "slot": "Chest"
+  },
   "Jacket of the Hytbold Shadow-fighter": {
     "name": "Jacket of the Hytbold Shadow-fighter",
+    "slot": "Chest"
+  },
+  "Jacket of the Hytbold Shanty-caller": {
+    "name": "Jacket of the Hytbold Shanty-caller",
     "slot": "Chest"
   },
   "Jacket of the Hytbold Shield": {
@@ -97277,6 +98471,10 @@
     "name": "Jerkin of Vigilance",
     "slot": "Chest"
   },
+  "Jerkin of the Ashen Patrol": {
+    "name": "Jerkin of the Ashen Patrol",
+    "slot": "Chest"
+  },
   "Jester's Armour": {
     "name": "Jester's Armour",
     "slot": "Chest"
@@ -97624,6 +98822,10 @@
     "name": "Keen Bow",
     "slot": "Ranged"
   },
+  "Keen Bracelet of Ancothrond's Bargain": {
+    "name": "Keen Bracelet of Ancothrond's Bargain",
+    "slot": "Wrist"
+  },
   "Keen Bracelet of Fate": {
     "name": "Keen Bracelet of Fate",
     "slot": "Wrist"
@@ -97632,8 +98834,16 @@
     "name": "Keen Bracelet of Fleetness",
     "slot": "Wrist"
   },
+  "Keen Bracelet of Jaz Tapar": {
+    "name": "Keen Bracelet of Jaz Tapar",
+    "slot": "Wrist"
+  },
   "Keen Bracelet of Might": {
     "name": "Keen Bracelet of Might",
+    "slot": "Wrist"
+  },
+  "Keen Bracelet of Minas Elendúr": {
+    "name": "Keen Bracelet of Minas Elendúr",
     "slot": "Wrist"
   },
   "Keen Bracelet of Swiftness": {
@@ -97860,6 +99070,10 @@
   },
   "Keen Earring": {
     "name": "Keen Earring",
+    "slot": "Ear"
+  },
+  "Keen Earring of the Wounded Pup": {
+    "name": "Keen Earring of the Wounded Pup",
     "slot": "Ear"
   },
   "Keen Edge": {
@@ -98188,6 +99402,26 @@
     "name": "Keen Jet-studded Necklace",
     "slot": "Neck"
   },
+  "Keen Khemozêl Bracelet": {
+    "name": "Keen Khemozêl Bracelet",
+    "slot": "Wrist"
+  },
+  "Keen Khemozêl Earring": {
+    "name": "Keen Khemozêl Earring",
+    "slot": "Ear"
+  },
+  "Keen Khemozêl Necklace": {
+    "name": "Keen Khemozêl Necklace",
+    "slot": "Neck"
+  },
+  "Keen Khemozêl Ring": {
+    "name": "Keen Khemozêl Ring",
+    "slot": "Finger"
+  },
+  "Keen Khemozêl Trinket": {
+    "name": "Keen Khemozêl Trinket",
+    "slot": "Pocket"
+  },
   "Keen Kindle Stave of Extermination": {
     "name": "Keen Kindle Stave of Extermination",
     "slot": "Main-hand"
@@ -98273,6 +99507,18 @@
     "name": "Keen Metal-Capped Stave",
     "slot": "Main-hand"
   },
+  "Keen Necklace of Yêm's Grief": {
+    "name": "Keen Necklace of Yêm's Grief",
+    "slot": "Neck"
+  },
+  "Keen Necklace of the Draugrim Totem": {
+    "name": "Keen Necklace of the Draugrim Totem",
+    "slot": "Neck"
+  },
+  "Keen Necklace of the Sons of Elendil": {
+    "name": "Keen Necklace of the Sons of Elendil",
+    "slot": "Neck"
+  },
   "Keen Necklace of the White Mountains": {
     "name": "Keen Necklace of the White Mountains",
     "slot": "Neck"
@@ -98303,6 +99549,26 @@
     "name": "Keen Pole Axe of the Mountains",
     "slot": "Main-hand",
     "two_handed": true
+  },
+  "Keen Primal Khemozêl Bracelet": {
+    "name": "Keen Primal Khemozêl Bracelet",
+    "slot": "Wrist"
+  },
+  "Keen Primal Khemozêl Earring": {
+    "name": "Keen Primal Khemozêl Earring",
+    "slot": "Ear"
+  },
+  "Keen Primal Khemozêl Necklace": {
+    "name": "Keen Primal Khemozêl Necklace",
+    "slot": "Neck"
+  },
+  "Keen Primal Khemozêl Ring": {
+    "name": "Keen Primal Khemozêl Ring",
+    "slot": "Finger"
+  },
+  "Keen Primal Khemozêl Trinket": {
+    "name": "Keen Primal Khemozêl Trinket",
+    "slot": "Pocket"
   },
   "Keen Pristine Madáshi Bracelet": {
     "name": "Keen Pristine Madáshi Bracelet",
@@ -98963,6 +100229,126 @@
   "Khazâd-gold Ring": {
     "name": "Khazâd-gold Ring",
     "slot": "Finger"
+  },
+  "Khemozêl Bow of the Crags": {
+    "name": "Khemozêl Bow of the Crags",
+    "slot": "Ranged"
+  },
+  "Khemozêl Bow of the Mountains": {
+    "name": "Khemozêl Bow of the Mountains",
+    "slot": "Ranged"
+  },
+  "Khemozêl Brutal Club of the Crags": {
+    "name": "Khemozêl Brutal Club of the Crags",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Brutal Club of the Mountains": {
+    "name": "Khemozêl Brutal Club of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Brutal Club of the Streams": {
+    "name": "Khemozêl Brutal Club of the Streams",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Brutal Hammer of the Crags": {
+    "name": "Khemozêl Brutal Hammer of the Crags",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Brutal Hammer of the Mountains": {
+    "name": "Khemozêl Brutal Hammer of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Brutal Hammer of the Rapids": {
+    "name": "Khemozêl Brutal Hammer of the Rapids",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Club of the Crags": {
+    "name": "Khemozêl Club of the Crags",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Club of the Mountains": {
+    "name": "Khemozêl Club of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Club of the Streams": {
+    "name": "Khemozêl Club of the Streams",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Crossbow of the Crags": {
+    "name": "Khemozêl Crossbow of the Crags",
+    "slot": "Ranged"
+  },
+  "Khemozêl Crossbow of the Mountains": {
+    "name": "Khemozêl Crossbow of the Mountains",
+    "slot": "Ranged"
+  },
+  "Khemozêl Drum of Battering Cadence": {
+    "name": "Khemozêl Drum of Battering Cadence",
+    "slot": "Ranged"
+  },
+  "Khemozêl Drum of Cadence": {
+    "name": "Khemozêl Drum of Cadence",
+    "slot": "Ranged"
+  },
+  "Khemozêl Drum of the Peaks": {
+    "name": "Khemozêl Drum of the Peaks",
+    "slot": "Ranged"
+  },
+  "Khemozêl Hammer of the Crags": {
+    "name": "Khemozêl Hammer of the Crags",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Hammer of the Mountains": {
+    "name": "Khemozêl Hammer of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Hammer of the Rapids": {
+    "name": "Khemozêl Hammer of the Rapids",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Khemozêl Horn of Floods": {
+    "name": "Khemozêl Horn of Floods",
+    "slot": "Ranged"
+  },
+  "Khemozêl Horn of Resolve": {
+    "name": "Khemozêl Horn of Resolve",
+    "slot": "Ranged"
+  },
+  "Khemozêl Horn of Torrential Floods": {
+    "name": "Khemozêl Horn of Torrential Floods",
+    "slot": "Ranged"
+  },
+  "Khemozêl Huntsman's Bow of the Crags": {
+    "name": "Khemozêl Huntsman's Bow of the Crags",
+    "slot": "Ranged"
+  },
+  "Khemozêl Huntsman's Bow of the Mountains": {
+    "name": "Khemozêl Huntsman's Bow of the Mountains",
+    "slot": "Ranged"
+  },
+  "Khemozêl Huntsman's Crossbow of the Crags": {
+    "name": "Khemozêl Huntsman's Crossbow of the Crags",
+    "slot": "Ranged"
+  },
+  "Khemozêl Huntsman's Crossbow of the Mountains": {
+    "name": "Khemozêl Huntsman's Crossbow of the Mountains",
+    "slot": "Ranged"
+  },
+  "Khemozêl Pipes of Glory": {
+    "name": "Khemozêl Pipes of Glory",
+    "slot": "Ranged"
   },
   "Khudur-jazâm": {
     "name": "Khudur-jazâm",
@@ -99759,6 +101145,10 @@
   "Kulgurz's Punishment": {
     "name": "Kulgurz's Punishment",
     "slot": "Shoulders"
+  },
+  "Kwêt-maka-Ghêrdh's Robe": {
+    "name": "Kwêt-maka-Ghêrdh's Robe",
+    "slot": "Chest"
   },
   "Kámat's Gift": {
     "name": "Kámat's Gift",
@@ -101421,6 +102811,10 @@
     "name": "Lebethron Javelin",
     "slot": "Ranged"
   },
+  "Lebethron Ranger's Bow": {
+    "name": "Lebethron Ranger's Bow",
+    "slot": "Ranged"
+  },
   "Lebethron Spear": {
     "name": "Lebethron Spear",
     "slot": "Main-hand"
@@ -101503,6 +102897,14 @@
   },
   "Leg-guards of the Rapid Rider": {
     "name": "Leg-guards of the Rapid Rider",
+    "slot": "Legs"
+  },
+  "Leg-plates of Grothfulg": {
+    "name": "Leg-plates of Grothfulg",
+    "slot": "Legs"
+  },
+  "Leg-plates of the Audience Hall": {
+    "name": "Leg-plates of the Audience Hall",
     "slot": "Legs"
   },
   "Legacy Band": {
@@ -101611,6 +103013,10 @@
     "name": "Leggings of Accord",
     "slot": "Legs"
   },
+  "Leggings of Ardour": {
+    "name": "Leggings of Ardour",
+    "slot": "Legs"
+  },
   "Leggings of Baldor": {
     "name": "Leggings of Baldor",
     "slot": "Legs"
@@ -101623,6 +103029,14 @@
     "name": "Leggings of Battle",
     "slot": "Legs"
   },
+  "Leggings of Battle-song": {
+    "name": "Leggings of Battle-song",
+    "slot": "Legs"
+  },
+  "Leggings of Brotherhood": {
+    "name": "Leggings of Brotherhood",
+    "slot": "Legs"
+  },
   "Leggings of Celebrant": {
     "name": "Leggings of Celebrant",
     "slot": "Legs"
@@ -101633,6 +103047,10 @@
   },
   "Leggings of Command": {
     "name": "Leggings of Command",
+    "slot": "Legs"
+  },
+  "Leggings of Cool Waters": {
+    "name": "Leggings of Cool Waters",
     "slot": "Legs"
   },
   "Leggings of Courage": {
@@ -101649,6 +103067,10 @@
   },
   "Leggings of Discipline": {
     "name": "Leggings of Discipline",
+    "slot": "Legs"
+  },
+  "Leggings of Distant Shores": {
+    "name": "Leggings of Distant Shores",
     "slot": "Legs"
   },
   "Leggings of Dragon's Bane": {
@@ -101697,6 +103119,10 @@
   },
   "Leggings of Eldacar": {
     "name": "Leggings of Eldacar",
+    "slot": "Legs"
+  },
+  "Leggings of Endless Darts": {
+    "name": "Leggings of Endless Darts",
     "slot": "Legs"
   },
   "Leggings of Entrapment": {
@@ -101835,12 +103261,24 @@
     "name": "Leggings of Moria",
     "slot": "Legs"
   },
+  "Leggings of Nature": {
+    "name": "Leggings of Nature",
+    "slot": "Legs"
+  },
   "Leggings of Nature's Guard": {
     "name": "Leggings of Nature's Guard",
     "slot": "Legs"
   },
   "Leggings of Nature's Striker": {
     "name": "Leggings of Nature's Striker",
+    "slot": "Legs"
+  },
+  "Leggings of Nestad": {
+    "name": "Leggings of Nestad",
+    "slot": "Legs"
+  },
+  "Leggings of Noble Hands": {
+    "name": "Leggings of Noble Hands",
     "slot": "Legs"
   },
   "Leggings of Old Friends": {
@@ -101883,6 +103321,10 @@
     "name": "Leggings of Resolve",
     "slot": "Legs"
   },
+  "Leggings of Roaring Thunder": {
+    "name": "Leggings of Roaring Thunder",
+    "slot": "Legs"
+  },
   "Leggings of Shrewd Argument": {
     "name": "Leggings of Shrewd Argument",
     "slot": "Legs"
@@ -101893,6 +103335,10 @@
   },
   "Leggings of Stonehelm": {
     "name": "Leggings of Stonehelm",
+    "slot": "Legs"
+  },
+  "Leggings of Storm": {
+    "name": "Leggings of Storm",
     "slot": "Legs"
   },
   "Leggings of Tempered Motion": {
@@ -101967,6 +103413,10 @@
     "name": "Leggings of the Arnorian Holdfast",
     "slot": "Legs"
   },
+  "Leggings of the Ashen Patrol": {
+    "name": "Leggings of the Ashen Patrol",
+    "slot": "Legs"
+  },
   "Leggings of the Aurochs": {
     "name": "Leggings of the Aurochs",
     "slot": "Legs"
@@ -101977,6 +103427,14 @@
   },
   "Leggings of the Beacon": {
     "name": "Leggings of the Beacon",
+    "slot": "Legs"
+  },
+  "Leggings of the Berserker": {
+    "name": "Leggings of the Berserker",
+    "slot": "Legs"
+  },
+  "Leggings of the Bloodied Spear": {
+    "name": "Leggings of the Bloodied Spear",
     "slot": "Legs"
   },
   "Leggings of the Brazen": {
@@ -102027,6 +103485,10 @@
     "name": "Leggings of the Dagor",
     "slot": "Legs"
   },
+  "Leggings of the Dancing Blade": {
+    "name": "Leggings of the Dancing Blade",
+    "slot": "Legs"
+  },
   "Leggings of the Daring": {
     "name": "Leggings of the Daring",
     "slot": "Legs"
@@ -102041,6 +103503,10 @@
   },
   "Leggings of the Delualagos": {
     "name": "Leggings of the Delualagos",
+    "slot": "Legs"
+  },
+  "Leggings of the Dirge-singer": {
+    "name": "Leggings of the Dirge-singer",
     "slot": "Legs"
   },
   "Leggings of the Dwarf-hoard": {
@@ -102239,6 +103705,10 @@
     "name": "Leggings of the Flowered Vale",
     "slot": "Legs"
   },
+  "Leggings of the Fool": {
+    "name": "Leggings of the Fool",
+    "slot": "Legs"
+  },
   "Leggings of the Forest Bounder": {
     "name": "Leggings of the Forest Bounder",
     "slot": "Legs"
@@ -102319,6 +103789,10 @@
     "name": "Leggings of the Heartmender",
     "slot": "Legs"
   },
+  "Leggings of the Hidden Blade": {
+    "name": "Leggings of the Hidden Blade",
+    "slot": "Legs"
+  },
   "Leggings of the Hidden Dagger": {
     "name": "Leggings of the Hidden Dagger",
     "slot": "Legs"
@@ -102391,6 +103865,10 @@
     "name": "Leggings of the High Ambassador",
     "slot": "Legs"
   },
+  "Leggings of the Honeyed Tongue": {
+    "name": "Leggings of the Honeyed Tongue",
+    "slot": "Legs"
+  },
   "Leggings of the Hytbold Animal-friend": {
     "name": "Leggings of the Hytbold Animal-friend",
     "slot": "Legs"
@@ -102429,6 +103907,10 @@
   },
   "Leggings of the Hytbold Defender": {
     "name": "Leggings of the Hytbold Defender",
+    "slot": "Legs"
+  },
+  "Leggings of the Hytbold Duellist": {
+    "name": "Leggings of the Hytbold Duellist",
     "slot": "Legs"
   },
   "Leggings of the Hytbold Fighter": {
@@ -102475,8 +103957,16 @@
     "name": "Leggings of the Hytbold Roar",
     "slot": "Legs"
   },
+  "Leggings of the Hytbold Rover": {
+    "name": "Leggings of the Hytbold Rover",
+    "slot": "Legs"
+  },
   "Leggings of the Hytbold Shadow-fighter": {
     "name": "Leggings of the Hytbold Shadow-fighter",
+    "slot": "Legs"
+  },
+  "Leggings of the Hytbold Shanty-caller": {
+    "name": "Leggings of the Hytbold Shanty-caller",
     "slot": "Legs"
   },
   "Leggings of the Hytbold Shield": {
@@ -102595,6 +104085,14 @@
     "name": "Leggings of the Liberator",
     "slot": "Legs"
   },
+  "Leggings of the Life-singer": {
+    "name": "Leggings of the Life-singer",
+    "slot": "Legs"
+  },
+  "Leggings of the Light-bringer": {
+    "name": "Leggings of the Light-bringer",
+    "slot": "Legs"
+  },
   "Leggings of the Long Lake": {
     "name": "Leggings of the Long Lake",
     "slot": "Legs"
@@ -102649,6 +104147,10 @@
   },
   "Leggings of the North-drake": {
     "name": "Leggings of the North-drake",
+    "slot": "Legs"
+  },
+  "Leggings of the North-hammer": {
+    "name": "Leggings of the North-hammer",
     "slot": "Legs"
   },
   "Leggings of the Northern Star": {
@@ -102843,12 +104345,24 @@
     "name": "Leggings of the Quiet Step",
     "slot": "Legs"
   },
+  "Leggings of the Raging Bear": {
+    "name": "Leggings of the Raging Bear",
+    "slot": "Legs"
+  },
   "Leggings of the Rampart": {
     "name": "Leggings of the Rampart",
     "slot": "Legs"
   },
   "Leggings of the Rangers": {
     "name": "Leggings of the Rangers",
+    "slot": "Legs"
+  },
+  "Leggings of the Raptor's Talon": {
+    "name": "Leggings of the Raptor's Talon",
+    "slot": "Legs"
+  },
+  "Leggings of the Reaver-foe": {
+    "name": "Leggings of the Reaver-foe",
     "slot": "Legs"
   },
   "Leggings of the Resilient Warrior": {
@@ -102869,6 +104383,10 @@
   },
   "Leggings of the Sailor's Tune": {
     "name": "Leggings of the Sailor's Tune",
+    "slot": "Legs"
+  },
+  "Leggings of the Scathing Word": {
+    "name": "Leggings of the Scathing Word",
     "slot": "Legs"
   },
   "Leggings of the Scout": {
@@ -102905,6 +104423,10 @@
   },
   "Leggings of the Shadow-walker": {
     "name": "Leggings of the Shadow-walker",
+    "slot": "Legs"
+  },
+  "Leggings of the Shattered Fist": {
+    "name": "Leggings of the Shattered Fist",
     "slot": "Legs"
   },
   "Leggings of the Shining Blades": {
@@ -102955,6 +104477,10 @@
     "name": "Leggings of the Sun-lands",
     "slot": "Legs"
   },
+  "Leggings of the Sure Bet": {
+    "name": "Leggings of the Sure Bet",
+    "slot": "Legs"
+  },
   "Leggings of the Survivor": {
     "name": "Leggings of the Survivor",
     "slot": "Legs"
@@ -102971,6 +104497,10 @@
     "name": "Leggings of the Swift-slayer",
     "slot": "Legs"
   },
+  "Leggings of the Tattered Banner": {
+    "name": "Leggings of the Tattered Banner",
+    "slot": "Legs"
+  },
   "Leggings of the Thunderous Roar": {
     "name": "Leggings of the Thunderous Roar",
     "slot": "Legs"
@@ -102981,6 +104511,10 @@
   },
   "Leggings of the Towers": {
     "name": "Leggings of the Towers",
+    "slot": "Legs"
+  },
+  "Leggings of the Tracker": {
+    "name": "Leggings of the Tracker",
     "slot": "Legs"
   },
   "Leggings of the Traveller": {
@@ -107832,6 +109366,15 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Lost Ancient Steel Mace": {
+    "name": "Lost Ancient Steel Mace",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Lost Bow of Westernesse": {
+    "name": "Lost Bow of Westernesse",
+    "slot": "Ranged"
+  },
   "Lost Commander's Leggings": {
     "name": "Lost Commander's Leggings",
     "slot": "Legs"
@@ -108040,9 +109583,73 @@
     "name": "Luminous Carved Earring of Blomgard",
     "slot": "Ear"
   },
+  "Luminous Elf-stone": {
+    "name": "Luminous Elf-stone",
+    "slot": "Pocket"
+  },
+  "Luminous Fierce Earring of the Moors": {
+    "name": "Luminous Fierce Earring of the Moors",
+    "slot": "Ear"
+  },
+  "Luminous Fierce Ring of the Moors": {
+    "name": "Luminous Fierce Ring of the Moors",
+    "slot": "Finger"
+  },
+  "Luminous Fierce Token of the Moors": {
+    "name": "Luminous Fierce Token of the Moors",
+    "slot": "Pocket"
+  },
+  "Luminous Fierce Torc of the Moors": {
+    "name": "Luminous Fierce Torc of the Moors",
+    "slot": "Neck"
+  },
+  "Luminous Fierce Wristlet of the Moors": {
+    "name": "Luminous Fierce Wristlet of the Moors",
+    "slot": "Wrist"
+  },
+  "Luminous Lustrous Wristlet of the Moors": {
+    "name": "Luminous Lustrous Wristlet of the Moors",
+    "slot": "Wrist"
+  },
+  "Luminous Reinforced Earring of the Moors": {
+    "name": "Luminous Reinforced Earring of the Moors",
+    "slot": "Ear"
+  },
+  "Luminous Reinforced Token of the Moors": {
+    "name": "Luminous Reinforced Token of the Moors",
+    "slot": "Pocket"
+  },
+  "Luminous Reinforced Torc of the Moors": {
+    "name": "Luminous Reinforced Torc of the Moors",
+    "slot": "Neck"
+  },
   "Luminous Shield": {
     "name": "Luminous Shield",
     "slot": "Off-hand"
+  },
+  "Luminous Spirited Ring of the Moors": {
+    "name": "Luminous Spirited Ring of the Moors",
+    "slot": "Finger"
+  },
+  "Luminous Strong Earring of the Moors": {
+    "name": "Luminous Strong Earring of the Moors",
+    "slot": "Ear"
+  },
+  "Luminous Strong Ring of the Moors": {
+    "name": "Luminous Strong Ring of the Moors",
+    "slot": "Finger"
+  },
+  "Luminous Strong Token of the Moors": {
+    "name": "Luminous Strong Token of the Moors",
+    "slot": "Pocket"
+  },
+  "Luminous Strong Torc of the Moors": {
+    "name": "Luminous Strong Torc of the Moors",
+    "slot": "Neck"
+  },
+  "Luminous Strong Wristlet of the Moors": {
+    "name": "Luminous Strong Wristlet of the Moors",
+    "slot": "Wrist"
   },
   "Luminous Torc of the Reclaimer": {
     "name": "Luminous Torc of the Reclaimer",
@@ -109320,6 +110927,11 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Malledhrim Sword of Tactics": {
+    "name": "Malledhrim Sword of Tactics",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
   "Malledhrim Sword of Warding": {
     "name": "Malledhrim Sword of Warding",
     "slot": "Off-hand",
@@ -109615,6 +111227,10 @@
     "name": "Mantle of the Carn Dûm Alchemist",
     "slot": "Shoulders"
   },
+  "Mantle of the Cleared Road": {
+    "name": "Mantle of the Cleared Road",
+    "slot": "Shoulders"
+  },
   "Mantle of the Clever Counselor": {
     "name": "Mantle of the Clever Counselor",
     "slot": "Shoulders"
@@ -109709,6 +111325,10 @@
   },
   "Mantle of the Old Kingdom": {
     "name": "Mantle of the Old Kingdom",
+    "slot": "Shoulders"
+  },
+  "Mantle of the Púkel-stones": {
+    "name": "Mantle of the Púkel-stones",
     "slot": "Shoulders"
   },
   "Mantle of the Silent Hunter": {
@@ -109965,6 +111585,18 @@
     "name": "Mariner's Boots",
     "slot": "Feet"
   },
+  "Mariner's Crafted Drum": {
+    "name": "Mariner's Crafted Drum",
+    "slot": "Ranged"
+  },
+  "Mariner's Crafted Fiddle": {
+    "name": "Mariner's Crafted Fiddle",
+    "slot": "Ranged"
+  },
+  "Mariner's Crafted Pipe": {
+    "name": "Mariner's Crafted Pipe",
+    "slot": "Ranged"
+  },
   "Mariner's Cutlass of Legends": {
     "name": "Mariner's Cutlass of Legends",
     "slot": "Main-hand"
@@ -110156,6 +111788,34 @@
   "Mariner's Silk-hide Leggings of the Deft Manoeuvres": {
     "name": "Mariner's Silk-hide Leggings of the Deft Manoeuvres",
     "slot": "Legs"
+  },
+  "Mariner's Simple Drum": {
+    "name": "Mariner's Simple Drum",
+    "slot": "Ranged"
+  },
+  "Mariner's Simple Fiddle": {
+    "name": "Mariner's Simple Fiddle",
+    "slot": "Ranged"
+  },
+  "Mariner's Simple Pipe": {
+    "name": "Mariner's Simple Pipe",
+    "slot": "Ranged"
+  },
+  "Mariner's Star-whistle": {
+    "name": "Mariner's Star-whistle",
+    "slot": "Ranged"
+  },
+  "Mariner's Superior Drum": {
+    "name": "Mariner's Superior Drum",
+    "slot": "Ranged"
+  },
+  "Mariner's Superior Fiddle": {
+    "name": "Mariner's Superior Fiddle",
+    "slot": "Ranged"
+  },
+  "Mariner's Superior Pipe": {
+    "name": "Mariner's Superior Pipe",
+    "slot": "Ranged"
   },
   "Mariner's Trousers": {
     "name": "Mariner's Trousers",
@@ -111778,6 +113438,10 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Meldir's Shoes": {
+    "name": "Meldir's Shoes",
+    "slot": "Feet"
+  },
   "Meletya": {
     "name": "Meletya",
     "slot": "Finger"
@@ -113151,6 +114815,10 @@
   "Minas Ithil's Charge": {
     "name": "Minas Ithil's Charge",
     "slot": "Off-hand"
+  },
+  "Mindaug's Greaves": {
+    "name": "Mindaug's Greaves",
+    "slot": "Feet"
   },
   "Mindful Mender's Breastplate": {
     "name": "Mindful Mender's Breastplate",
@@ -116676,6 +118344,10 @@
     "name": "Necklace of the Fox",
     "slot": "Neck"
   },
+  "Necklace of the Frozen Peak": {
+    "name": "Necklace of the Frozen Peak",
+    "slot": "Neck"
+  },
   "Necklace of the Gathering Dark": {
     "name": "Necklace of the Gathering Dark",
     "slot": "Neck"
@@ -116758,6 +118430,10 @@
   },
   "Necklace of the Upper Reaches": {
     "name": "Necklace of the Upper Reaches",
+    "slot": "Neck"
+  },
+  "Necklace of the Verdant Glade": {
+    "name": "Necklace of the Verdant Glade",
     "slot": "Neck"
   },
   "Necklace of the Wary Troll": {
@@ -117169,6 +118845,10 @@
     "name": "Nimble Bracelet of the Horse-lords",
     "slot": "Wrist"
   },
+  "Nimble Bracelet of the Sûlok Hunt": {
+    "name": "Nimble Bracelet of the Sûlok Hunt",
+    "slot": "Wrist"
+  },
   "Nimble Cloak of Conflict": {
     "name": "Nimble Cloak of Conflict",
     "slot": "Back"
@@ -117188,6 +118868,10 @@
   "Nimble Cloak of the Strength of Dwarves": {
     "name": "Nimble Cloak of the Strength of Dwarves",
     "slot": "Back"
+  },
+  "Nimble Coin of the Sûhalar": {
+    "name": "Nimble Coin of the Sûhalar",
+    "slot": "Pocket"
   },
   "Nimble Defender's Shield of Elderslade": {
     "name": "Nimble Defender's Shield of Elderslade",
@@ -117975,6 +119659,10 @@
   "Noris": {
     "name": "Noris",
     "slot": "Main-hand"
+  },
+  "North-holds Crossbow": {
+    "name": "North-holds Crossbow",
+    "slot": "Ranged"
   },
   "North-wind": {
     "name": "North-wind",
@@ -120760,6 +122448,22 @@
     "name": "Ornate Black Ash Staff of Tactics",
     "slot": "Main-hand"
   },
+  "Ornate Bracelet of Haereldir's Tale": {
+    "name": "Ornate Bracelet of Haereldir's Tale",
+    "slot": "Wrist"
+  },
+  "Ornate Bracelet of a Poor Trade": {
+    "name": "Ornate Bracelet of a Poor Trade",
+    "slot": "Wrist"
+  },
+  "Ornate Coin of Ormon's Pet": {
+    "name": "Ornate Coin of Ormon's Pet",
+    "slot": "Pocket"
+  },
+  "Ornate Coin of Zapharo's Favour": {
+    "name": "Ornate Coin of Zapharo's Favour",
+    "slot": "Pocket"
+  },
   "Ornate Conscript's Bauble": {
     "name": "Ornate Conscript's Bauble",
     "slot": "Pocket"
@@ -120819,6 +122523,10 @@
     "name": "Ornate Dunlending War Hammer",
     "slot": "Off-hand",
     "either_hand": true
+  },
+  "Ornate Earring of Brorda's Rescue": {
+    "name": "Ornate Earring of Brorda's Rescue",
+    "slot": "Ear"
   },
   "Ornate Fangorn Bow of Precision": {
     "name": "Ornate Fangorn Bow of Precision",
@@ -120938,6 +122646,26 @@
     "name": "Ornate Jet-studded Necklace",
     "slot": "Neck"
   },
+  "Ornate Khemozêl Bracelet": {
+    "name": "Ornate Khemozêl Bracelet",
+    "slot": "Wrist"
+  },
+  "Ornate Khemozêl Earring": {
+    "name": "Ornate Khemozêl Earring",
+    "slot": "Ear"
+  },
+  "Ornate Khemozêl Necklace": {
+    "name": "Ornate Khemozêl Necklace",
+    "slot": "Neck"
+  },
+  "Ornate Khemozêl Ring": {
+    "name": "Ornate Khemozêl Ring",
+    "slot": "Finger"
+  },
+  "Ornate Khemozêl Trinket": {
+    "name": "Ornate Khemozêl Trinket",
+    "slot": "Pocket"
+  },
   "Ornate Lebethron Bow": {
     "name": "Ornate Lebethron Bow",
     "slot": "Ranged"
@@ -121048,6 +122776,10 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Ornate Necklace of Yêm's Embrace": {
+    "name": "Ornate Necklace of Yêm's Embrace",
+    "slot": "Neck"
+  },
   "Ornate Ordâkhai Bauble": {
     "name": "Ornate Ordâkhai Bauble",
     "slot": "Pocket"
@@ -121068,6 +122800,26 @@
     "name": "Ornate Pauldrons of the Dunland Swordsman",
     "slot": "Shoulders"
   },
+  "Ornate Primal Khemozêl Bracelet": {
+    "name": "Ornate Primal Khemozêl Bracelet",
+    "slot": "Wrist"
+  },
+  "Ornate Primal Khemozêl Earring": {
+    "name": "Ornate Primal Khemozêl Earring",
+    "slot": "Ear"
+  },
+  "Ornate Primal Khemozêl Necklace": {
+    "name": "Ornate Primal Khemozêl Necklace",
+    "slot": "Neck"
+  },
+  "Ornate Primal Khemozêl Ring": {
+    "name": "Ornate Primal Khemozêl Ring",
+    "slot": "Finger"
+  },
+  "Ornate Primal Khemozêl Trinket": {
+    "name": "Ornate Primal Khemozêl Trinket",
+    "slot": "Pocket"
+  },
   "Ornate Pristine Madáshi Bracelet": {
     "name": "Ornate Pristine Madáshi Bracelet",
     "slot": "Wrist"
@@ -121087,6 +122839,10 @@
   "Ornate Pristine Madáshi Trinket": {
     "name": "Ornate Pristine Madáshi Trinket",
     "slot": "Pocket"
+  },
+  "Ornate Ring of the Jailor's Secret": {
+    "name": "Ornate Ring of the Jailor's Secret",
+    "slot": "Finger"
   },
   "Ornate Shortsword": {
     "name": "Ornate Shortsword",
@@ -121568,6 +123324,10 @@
   "Oxidized Copper Ring": {
     "name": "Oxidized Copper Ring",
     "slot": "Finger"
+  },
+  "Pack of High-land Pastures": {
+    "name": "Pack of High-land Pastures",
+    "slot": "Back"
   },
   "Pack of Whimsy": {
     "name": "Pack of Whimsy",
@@ -124085,12 +125845,20 @@
     "name": "Pauldrons from the Old Ford",
     "slot": "Shoulders"
   },
+  "Pauldrons of Ardour": {
+    "name": "Pauldrons of Ardour",
+    "slot": "Shoulders"
+  },
   "Pauldrons of Awakening": {
     "name": "Pauldrons of Awakening",
     "slot": "Shoulders"
   },
   "Pauldrons of Bright Company": {
     "name": "Pauldrons of Bright Company",
+    "slot": "Shoulders"
+  },
+  "Pauldrons of Brotherhood": {
+    "name": "Pauldrons of Brotherhood",
     "slot": "Shoulders"
   },
   "Pauldrons of Brutal Onslaught": {
@@ -124173,6 +125941,10 @@
     "name": "Pauldrons of Might",
     "slot": "Shoulders"
   },
+  "Pauldrons of Noble Hands": {
+    "name": "Pauldrons of Noble Hands",
+    "slot": "Shoulders"
+  },
   "Pauldrons of Old Friends": {
     "name": "Pauldrons of Old Friends",
     "slot": "Shoulders"
@@ -124211,6 +125983,10 @@
   },
   "Pauldrons of Scalding Wit": {
     "name": "Pauldrons of Scalding Wit",
+    "slot": "Shoulders"
+  },
+  "Pauldrons of Shalmashrak": {
+    "name": "Pauldrons of Shalmashrak",
     "slot": "Shoulders"
   },
   "Pauldrons of Stonehelm": {
@@ -124253,6 +126029,10 @@
     "name": "Pauldrons of the Arnorian Holdfast",
     "slot": "Shoulders"
   },
+  "Pauldrons of the Berserker": {
+    "name": "Pauldrons of the Berserker",
+    "slot": "Shoulders"
+  },
   "Pauldrons of the Bulwark": {
     "name": "Pauldrons of the Bulwark",
     "slot": "Shoulders"
@@ -124291,6 +126071,10 @@
   },
   "Pauldrons of the Delualagos": {
     "name": "Pauldrons of the Delualagos",
+    "slot": "Shoulders"
+  },
+  "Pauldrons of the Drúadan Path": {
+    "name": "Pauldrons of the Drúadan Path",
     "slot": "Shoulders"
   },
   "Pauldrons of the Dwarf-holds": {
@@ -124425,6 +126209,10 @@
     "name": "Pauldrons of the Hiddenhoard Storm",
     "slot": "Shoulders"
   },
+  "Pauldrons of the Honeyed Tongue": {
+    "name": "Pauldrons of the Honeyed Tongue",
+    "slot": "Shoulders"
+  },
   "Pauldrons of the Indomitable Protector": {
     "name": "Pauldrons of the Indomitable Protector",
     "slot": "Shoulders"
@@ -124461,6 +126249,10 @@
     "name": "Pauldrons of the Learned Master",
     "slot": "Shoulders"
   },
+  "Pauldrons of the Light-bringer": {
+    "name": "Pauldrons of the Light-bringer",
+    "slot": "Shoulders"
+  },
   "Pauldrons of the Lúmaethwë": {
     "name": "Pauldrons of the Lúmaethwë",
     "slot": "Shoulders"
@@ -124479,6 +126271,10 @@
   },
   "Pauldrons of the Noble Beast": {
     "name": "Pauldrons of the Noble Beast",
+    "slot": "Shoulders"
+  },
+  "Pauldrons of the North-hammer": {
+    "name": "Pauldrons of the North-hammer",
     "slot": "Shoulders"
   },
   "Pauldrons of the Northern Star": {
@@ -124511,6 +126307,14 @@
   },
   "Pauldrons of the Predator": {
     "name": "Pauldrons of the Predator",
+    "slot": "Shoulders"
+  },
+  "Pauldrons of the Raging Bear": {
+    "name": "Pauldrons of the Raging Bear",
+    "slot": "Shoulders"
+  },
+  "Pauldrons of the Reaver-foe": {
+    "name": "Pauldrons of the Reaver-foe",
     "slot": "Shoulders"
   },
   "Pauldrons of the Reclaimed City": {
@@ -124553,6 +126357,10 @@
     "name": "Pauldrons of the Shadow-fighter",
     "slot": "Shoulders"
   },
+  "Pauldrons of the Shattered Fist": {
+    "name": "Pauldrons of the Shattered Fist",
+    "slot": "Shoulders"
+  },
   "Pauldrons of the Shining Blades": {
     "name": "Pauldrons of the Shining Blades",
     "slot": "Shoulders"
@@ -124567,6 +126375,10 @@
   },
   "Pauldrons of the Stoic Stag": {
     "name": "Pauldrons of the Stoic Stag",
+    "slot": "Shoulders"
+  },
+  "Pauldrons of the Tattered Banner": {
+    "name": "Pauldrons of the Tattered Banner",
     "slot": "Shoulders"
   },
   "Pauldrons of the Threshold": {
@@ -125244,6 +127056,10 @@
     "name": "Pendant of the Towers",
     "slot": "Neck"
   },
+  "Pendant of the Unbound Flame": {
+    "name": "Pendant of the Unbound Flame",
+    "slot": "Neck"
+  },
   "Pendant of the Upper Reaches": {
     "name": "Pendant of the Upper Reaches",
     "slot": "Neck"
@@ -125529,6 +127345,26 @@
   "Picnic Dress": {
     "name": "Picnic Dress",
     "slot": "Chest"
+  },
+  "Picturesque Snug Cloak": {
+    "name": "Picturesque Snug Cloak",
+    "slot": "Back"
+  },
+  "Picturesque Snug Hood": {
+    "name": "Picturesque Snug Hood",
+    "slot": "Head"
+  },
+  "Picturesque Snug Robe": {
+    "name": "Picturesque Snug Robe",
+    "slot": "Chest"
+  },
+  "Picturesque Snug Shoulder-wrap": {
+    "name": "Picturesque Snug Shoulder-wrap",
+    "slot": "Shoulders"
+  },
+  "Picturesque Staff": {
+    "name": "Picturesque Staff",
+    "slot": "Main-hand"
   },
   "Piercing Bow of the Mark": {
     "name": "Piercing Bow of the Mark",
@@ -125850,6 +127686,10 @@
   "Pliant Linen Shoulder Guards": {
     "name": "Pliant Linen Shoulder Guards",
     "slot": "Shoulders"
+  },
+  "Plum Quiver of the Verses of Victory": {
+    "name": "Plum Quiver of the Verses of Victory",
+    "slot": "Back"
   },
   "Plumed Hat": {
     "name": "Plumed Hat",
@@ -142558,6 +144398,10 @@
     "name": "Restored Gloves of the Herbalist",
     "slot": "Hands"
   },
+  "Restored Gloves of the Sailor": {
+    "name": "Restored Gloves of the Sailor",
+    "slot": "Hands"
+  },
   "Restored Gloves of the Scout": {
     "name": "Restored Gloves of the Scout",
     "slot": "Hands"
@@ -142622,6 +144466,10 @@
     "name": "Restored Hauberk of the Warrior",
     "slot": "Chest"
   },
+  "Restored Helm of the Sailor": {
+    "name": "Restored Helm of the Sailor",
+    "slot": "Head"
+  },
   "Restored Helm of the Scout": {
     "name": "Restored Helm of the Scout",
     "slot": "Head"
@@ -142650,6 +144498,10 @@
     "name": "Restored Hunter's Cloak",
     "slot": "Back"
   },
+  "Restored Jacket of the Sailor": {
+    "name": "Restored Jacket of the Sailor",
+    "slot": "Chest"
+  },
   "Restored Jacket of the Scout": {
     "name": "Restored Jacket of the Scout",
     "slot": "Chest"
@@ -142660,6 +144512,10 @@
   },
   "Restored Leggings of the Phalanx": {
     "name": "Restored Leggings of the Phalanx",
+    "slot": "Legs"
+  },
+  "Restored Leggings of the Sailor": {
+    "name": "Restored Leggings of the Sailor",
     "slot": "Legs"
   },
   "Restored Leggings of the Scout": {
@@ -142826,6 +144682,10 @@
     "name": "Restored Shoes of the Herbalist",
     "slot": "Feet"
   },
+  "Restored Shoes of the Sailor": {
+    "name": "Restored Shoes of the Sailor",
+    "slot": "Feet"
+  },
   "Restored Shoes of the Scout": {
     "name": "Restored Shoes of the Scout",
     "slot": "Feet"
@@ -142837,6 +144697,10 @@
   "Restored Shoes of the Sorcerer": {
     "name": "Restored Shoes of the Sorcerer",
     "slot": "Feet"
+  },
+  "Restored Shoulder Pads of the Sailor": {
+    "name": "Restored Shoulder Pads of the Sailor",
+    "slot": "Shoulders"
   },
   "Restored Shoulder Pads of the Scout": {
     "name": "Restored Shoulder Pads of the Scout",
@@ -143893,6 +145757,11 @@
     "name": "Risen Lord's Earring",
     "slot": "Ear"
   },
+  "Ritual Knife of Old Rhudaur": {
+    "name": "Ritual Knife of Old Rhudaur",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
   "Ritualist's Bangle": {
     "name": "Ritualist's Bangle",
     "slot": "Wrist"
@@ -143900,6 +145769,10 @@
   "Rivendell Battle Helm": {
     "name": "Rivendell Battle Helm",
     "slot": "Head"
+  },
+  "Rivendell Sentry's Bow": {
+    "name": "Rivendell Sentry's Bow",
+    "slot": "Ranged"
   },
   "Rivendell Shoulder-wrap": {
     "name": "Rivendell Shoulder-wrap",
@@ -144069,6 +145942,10 @@
   },
   "Robe of Fate": {
     "name": "Robe of Fate",
+    "slot": "Chest"
+  },
+  "Robe of Fifteen Maggots": {
+    "name": "Robe of Fifteen Maggots",
     "slot": "Chest"
   },
   "Robe of Fleetness": {
@@ -144333,6 +146210,10 @@
   },
   "Robe of the Mark": {
     "name": "Robe of the Mark",
+    "slot": "Chest"
+  },
+  "Robe of the Midnight Raven": {
+    "name": "Robe of the Midnight Raven",
     "slot": "Chest"
   },
   "Robe of the Midsummer": {
@@ -145708,6 +147589,10 @@
     "name": "Root Poisoner's Bracelet",
     "slot": "Wrist"
   },
+  "Root-choked Cuff": {
+    "name": "Root-choked Cuff",
+    "slot": "Wrist"
+  },
   "Rosdol": {
     "name": "Rosdol",
     "slot": "Main-hand",
@@ -145766,6 +147651,11 @@
   "Rotted Staff": {
     "name": "Rotted Staff",
     "slot": "Main-hand"
+  },
+  "Rottenroot's Knot": {
+    "name": "Rottenroot's Knot",
+    "slot": "Off-hand",
+    "either_hand": true
   },
   "Rough Bree-land Trousers of Agility": {
     "name": "Rough Bree-land Trousers of Agility",
@@ -147170,6 +149060,14 @@
     "name": "Rún-baug",
     "slot": "Ear"
   },
+  "Sabatons of Ardour": {
+    "name": "Sabatons of Ardour",
+    "slot": "Feet"
+  },
+  "Sabatons of Brotherhood": {
+    "name": "Sabatons of Brotherhood",
+    "slot": "Feet"
+  },
   "Sabatons of Command": {
     "name": "Sabatons of Command",
     "slot": "Feet"
@@ -147192,6 +149090,10 @@
   },
   "Sabatons of Madness": {
     "name": "Sabatons of Madness",
+    "slot": "Feet"
+  },
+  "Sabatons of Noble Hands": {
+    "name": "Sabatons of Noble Hands",
     "slot": "Feet"
   },
   "Sabatons of Old Friends": {
@@ -147228,6 +149130,10 @@
   },
   "Sabatons of the Anvil": {
     "name": "Sabatons of the Anvil",
+    "slot": "Feet"
+  },
+  "Sabatons of the Berserker": {
+    "name": "Sabatons of the Berserker",
     "slot": "Feet"
   },
   "Sabatons of the Charge": {
@@ -147330,6 +149236,10 @@
     "name": "Sabatons of the Hiddenhoard Storm",
     "slot": "Feet"
   },
+  "Sabatons of the Honeyed Tongue": {
+    "name": "Sabatons of the Honeyed Tongue",
+    "slot": "Feet"
+  },
   "Sabatons of the Keen Blade": {
     "name": "Sabatons of the Keen Blade",
     "slot": "Feet"
@@ -147344,6 +149254,10 @@
   },
   "Sabatons of the Last Alliance": {
     "name": "Sabatons of the Last Alliance",
+    "slot": "Feet"
+  },
+  "Sabatons of the Light-bringer": {
+    "name": "Sabatons of the Light-bringer",
     "slot": "Feet"
   },
   "Sabatons of the Lúmaethwë": {
@@ -147366,8 +149280,20 @@
     "name": "Sabatons of the Narrowdelve",
     "slot": "Feet"
   },
+  "Sabatons of the North-hammer": {
+    "name": "Sabatons of the North-hammer",
+    "slot": "Feet"
+  },
   "Sabatons of the Old Kingdom": {
     "name": "Sabatons of the Old Kingdom",
+    "slot": "Feet"
+  },
+  "Sabatons of the Raging Bear": {
+    "name": "Sabatons of the Raging Bear",
+    "slot": "Feet"
+  },
+  "Sabatons of the Reaver-foe": {
+    "name": "Sabatons of the Reaver-foe",
     "slot": "Feet"
   },
   "Sabatons of the Resilient Warrior": {
@@ -147378,12 +149304,20 @@
     "name": "Sabatons of the Shadow-fighter",
     "slot": "Feet"
   },
+  "Sabatons of the Shattered Fist": {
+    "name": "Sabatons of the Shattered Fist",
+    "slot": "Feet"
+  },
   "Sabatons of the Sovereign's Blade": {
     "name": "Sabatons of the Sovereign's Blade",
     "slot": "Feet"
   },
   "Sabatons of the Spiderkin": {
     "name": "Sabatons of the Spiderkin",
+    "slot": "Feet"
+  },
+  "Sabatons of the Tattered Banner": {
+    "name": "Sabatons of the Tattered Banner",
     "slot": "Feet"
   },
   "Sabatons of the Threshold": {
@@ -147765,6 +149699,10 @@
   "Sailor's Charm Necklace": {
     "name": "Sailor's Charm Necklace",
     "slot": "Neck"
+  },
+  "Saj-khorum's Spear": {
+    "name": "Saj-khorum's Spear",
+    "slot": "Ear"
   },
   "Salamander Stomper": {
     "name": "Salamander Stomper",
@@ -148484,6 +150422,10 @@
   },
   "Scalemail Shoulders of The Shire": {
     "name": "Scalemail Shoulders of The Shire",
+    "slot": "Shoulders"
+  },
+  "Scarf of the Midnight Raven": {
+    "name": "Scarf of the Midnight Raven",
     "slot": "Shoulders"
   },
   "Scarf of a Snowy Evening": {
@@ -149841,6 +151783,18 @@
     "name": "Second Exquisite Lore-master's Token of Helm Hammerhand",
     "slot": "Pocket"
   },
+  "Second Exquisite Mariner's Bracelet of Helm Hammerhand": {
+    "name": "Second Exquisite Mariner's Bracelet of Helm Hammerhand",
+    "slot": "Wrist"
+  },
+  "Second Exquisite Mariner's Ring of Helm Hammerhand": {
+    "name": "Second Exquisite Mariner's Ring of Helm Hammerhand",
+    "slot": "Finger"
+  },
+  "Second Exquisite Mariner's Token of Helm Hammerhand": {
+    "name": "Second Exquisite Mariner's Token of Helm Hammerhand",
+    "slot": "Pocket"
+  },
   "Second Exquisite Minstrel's Bracelet of Deeping Coomb": {
     "name": "Second Exquisite Minstrel's Bracelet of Deeping Coomb",
     "slot": "Wrist"
@@ -151028,6 +152982,10 @@
   "Semblance of Nakási's Tunic": {
     "name": "Semblance of Nakási's Tunic",
     "slot": "Chest"
+  },
+  "Sengi's Trust": {
+    "name": "Sengi's Trust",
+    "slot": "Pocket"
   },
   "Sentinel's Armour": {
     "name": "Sentinel's Armour",
@@ -152832,6 +154790,38 @@
     "name": "Shard Finders",
     "slot": "Hands"
   },
+  "Sharp Bracelet of Bragollúth's Fall": {
+    "name": "Sharp Bracelet of Bragollúth's Fall",
+    "slot": "Wrist"
+  },
+  "Sharp Bracelet of Ertezul's Betrayal": {
+    "name": "Sharp Bracelet of Ertezul's Betrayal",
+    "slot": "Wrist"
+  },
+  "Sharp Bracelet of Sûlok Horn": {
+    "name": "Sharp Bracelet of Sûlok Horn",
+    "slot": "Wrist"
+  },
+  "Sharp Bracelet of the Dread-waters": {
+    "name": "Sharp Bracelet of the Dread-waters",
+    "slot": "Wrist"
+  },
+  "Sharp Coin of Cultist's Ash": {
+    "name": "Sharp Coin of Cultist's Ash",
+    "slot": "Pocket"
+  },
+  "Sharp Coin of Utik's Fall": {
+    "name": "Sharp Coin of Utik's Fall",
+    "slot": "Pocket"
+  },
+  "Sharp Coin of the Briar Patch": {
+    "name": "Sharp Coin of the Briar Patch",
+    "slot": "Pocket"
+  },
+  "Sharp Coin of the Skúthuk Hunt": {
+    "name": "Sharp Coin of the Skúthuk Hunt",
+    "slot": "Pocket"
+  },
   "Sharp Dagger": {
     "name": "Sharp Dagger",
     "slot": "Off-hand",
@@ -152881,6 +154871,22 @@
     "name": "Sharp Decorated Skirmish Axe",
     "slot": "Off-hand",
     "either_hand": true
+  },
+  "Sharp Earring of Ancient Truths": {
+    "name": "Sharp Earring of Ancient Truths",
+    "slot": "Ear"
+  },
+  "Sharp Earring of Gaerador": {
+    "name": "Sharp Earring of Gaerador",
+    "slot": "Ear"
+  },
+  "Sharp Earring of Narchraw's Undoing": {
+    "name": "Sharp Earring of Narchraw's Undoing",
+    "slot": "Ear"
+  },
+  "Sharp Earring of Urotar": {
+    "name": "Sharp Earring of Urotar",
+    "slot": "Ear"
   },
   "Sharp Falchion of Grárik": {
     "name": "Sharp Falchion of Grárik",
@@ -152951,9 +154957,41 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Sharp Necklace of Morlang's Shadow": {
+    "name": "Sharp Necklace of Morlang's Shadow",
+    "slot": "Neck"
+  },
+  "Sharp Necklace of Shaikorth Timber": {
+    "name": "Sharp Necklace of Shaikorth Timber",
+    "slot": "Neck"
+  },
+  "Sharp Necklace of Skárashakh's Shadow": {
+    "name": "Sharp Necklace of Skárashakh's Shadow",
+    "slot": "Neck"
+  },
+  "Sharp Necklace of the Warg Totem": {
+    "name": "Sharp Necklace of the Warg Totem",
+    "slot": "Neck"
+  },
   "Sharp Pole": {
     "name": "Sharp Pole",
     "slot": "Main-hand"
+  },
+  "Sharp Ring of Hishtmog": {
+    "name": "Sharp Ring of Hishtmog",
+    "slot": "Finger"
+  },
+  "Sharp Ring of Khatbalgha's Fall": {
+    "name": "Sharp Ring of Khatbalgha's Fall",
+    "slot": "Finger"
+  },
+  "Sharp Ring of Kwôhu's Guilt": {
+    "name": "Sharp Ring of Kwôhu's Guilt",
+    "slot": "Finger"
+  },
+  "Sharp Ring of the Dark-star's Chains": {
+    "name": "Sharp Ring of the Dark-star's Chains",
+    "slot": "Finger"
   },
   "Sharp Skean of Grárik": {
     "name": "Sharp Skean of Grárik",
@@ -153584,12 +155622,20 @@
     "name": "Shield of the Gentle Stag",
     "slot": "Off-hand"
   },
+  "Shield of the Gleaming Sun": {
+    "name": "Shield of the Gleaming Sun",
+    "slot": "Off-hand"
+  },
   "Shield of the Gold Heart": {
     "name": "Shield of the Gold Heart",
     "slot": "Off-hand"
   },
   "Shield of the Golden Sky": {
     "name": "Shield of the Golden Sky",
+    "slot": "Off-hand"
+  },
+  "Shield of the Green Fields": {
+    "name": "Shield of the Green Fields",
     "slot": "Off-hand"
   },
   "Shield of the Green Vine": {
@@ -155565,6 +157611,10 @@
     "name": "Shirt - Level 60",
     "slot": "Chest"
   },
+  "Shirt and Travelling Skirt of High-land Pastures": {
+    "name": "Shirt and Travelling Skirt of High-land Pastures",
+    "slot": "Chest"
+  },
   "Shirt of Courage": {
     "name": "Shirt of Courage",
     "slot": "Chest"
@@ -155808,6 +157858,10 @@
   },
   "Shoes of Thelin": {
     "name": "Shoes of Thelin",
+    "slot": "Feet"
+  },
+  "Shoes of Thurindol's Parting": {
+    "name": "Shoes of Thurindol's Parting",
     "slot": "Feet"
   },
   "Shoes of Tuckborough": {
@@ -156583,6 +158637,10 @@
     "name": "Shoulder-guards of Impossible Shot",
     "slot": "Shoulders"
   },
+  "Shoulder-guards of Promised Allies": {
+    "name": "Shoulder-guards of Promised Allies",
+    "slot": "Shoulders"
+  },
   "Shoulder-guards of Shifting Power": {
     "name": "Shoulder-guards of Shifting Power",
     "slot": "Shoulders"
@@ -156725,6 +158783,10 @@
   },
   "Shoulder-guards of the Waking Wood": {
     "name": "Shoulder-guards of the Waking Wood",
+    "slot": "Shoulders"
+  },
+  "Shoulder-guards of the Dauntless Commander": {
+    "name": "Shoulder-guards of the Dauntless Commander",
     "slot": "Shoulders"
   },
   "Shoulder-guards of the Rohirrim": {
@@ -157007,6 +159069,10 @@
     "name": "Shoulderpads of the Hytbold Defender",
     "slot": "Shoulders"
   },
+  "Shoulderpads of the Hytbold Duellist": {
+    "name": "Shoulderpads of the Hytbold Duellist",
+    "slot": "Shoulders"
+  },
   "Shoulderpads of the Hytbold Fighter": {
     "name": "Shoulderpads of the Hytbold Fighter",
     "slot": "Shoulders"
@@ -157051,8 +159117,16 @@
     "name": "Shoulderpads of the Hytbold Roar",
     "slot": "Shoulders"
   },
+  "Shoulderpads of the Hytbold Rover": {
+    "name": "Shoulderpads of the Hytbold Rover",
+    "slot": "Shoulders"
+  },
   "Shoulderpads of the Hytbold Shadow-fighter": {
     "name": "Shoulderpads of the Hytbold Shadow-fighter",
+    "slot": "Shoulders"
+  },
+  "Shoulderpads of the Hytbold Shanty-caller": {
+    "name": "Shoulderpads of the Hytbold Shanty-caller",
     "slot": "Shoulders"
   },
   "Shoulderpads of the Hytbold Shield": {
@@ -158927,10 +161001,6 @@
     "name": "Simple Drum",
     "slot": "Ranged"
   },
-  "Simple Fiddle": {
-    "name": "Simple Fiddle",
-    "slot": "Ranged"
-  },
   "Simple Flute": {
     "name": "Simple Flute",
     "slot": "Ranged"
@@ -159092,10 +161162,6 @@
   },
   "Simple Pibgorn": {
     "name": "Simple Pibgorn",
-    "slot": "Ranged"
-  },
-  "Simple Pipe": {
-    "name": "Simple Pipe",
     "slot": "Ranged"
   },
   "Simple Pipes": {
@@ -164610,10 +166676,6 @@
     "name": "Star-watcher's Trousers",
     "slot": "Legs"
   },
-  "Star-whistle": {
-    "name": "Star-whistle",
-    "slot": "Ranged"
-  },
   "Starblossom Defender's Ring of Rohan": {
     "name": "Starblossom Defender's Ring of Rohan",
     "slot": "Finger"
@@ -165304,6 +167366,10 @@
   },
   "Steadfast Ring of Morale": {
     "name": "Steadfast Ring of Morale",
+    "slot": "Finger"
+  },
+  "Steadfast Ring of Mêj-dhug-Mêj's Wisdom": {
+    "name": "Steadfast Ring of Mêj-dhug-Mêj's Wisdom",
     "slot": "Finger"
   },
   "Steadfast Ring of Parrying": {
@@ -168243,6 +170309,10 @@
     "name": "Strong Coat of the Golden Wood",
     "slot": "Chest"
   },
+  "Strong Coin of Kol Sákla": {
+    "name": "Strong Coin of Kol Sákla",
+    "slot": "Pocket"
+  },
   "Strong Combat Assault Boots of Théodred": {
     "name": "Strong Combat Assault Boots of Théodred",
     "slot": "Feet"
@@ -168425,6 +170495,10 @@
   "Strong Dwarf-make Defender's Shoulder Guards": {
     "name": "Strong Dwarf-make Defender's Shoulder Guards",
     "slot": "Shoulders"
+  },
+  "Strong Earring of Jorbalukh": {
+    "name": "Strong Earring of Jorbalukh",
+    "slot": "Ear"
   },
   "Strong Eastemnet Assault Sword": {
     "name": "Strong Eastemnet Assault Sword",
@@ -168818,8 +170892,20 @@
     "name": "Strong Medium Leggings of the Silent Watcher",
     "slot": "Legs"
   },
+  "Strong Necklace of Elendil the Tall": {
+    "name": "Strong Necklace of Elendil the Tall",
+    "slot": "Neck"
+  },
+  "Strong Necklace of Nan Ogol": {
+    "name": "Strong Necklace of Nan Ogol",
+    "slot": "Neck"
+  },
   "Strong Necklace of Théodred": {
     "name": "Strong Necklace of Théodred",
+    "slot": "Neck"
+  },
+  "Strong Necklace of the Khashkhilar Totem": {
+    "name": "Strong Necklace of the Khashkhilar Totem",
     "slot": "Neck"
   },
   "Strong Necklace of the Rider": {
@@ -168906,12 +170992,20 @@
     "name": "Strong Ring of Théodred",
     "slot": "Finger"
   },
+  "Strong Ring of the Ashen Patrol": {
+    "name": "Strong Ring of the Ashen Patrol",
+    "slot": "Finger"
+  },
   "Strong Ring of the Glacial Vow": {
     "name": "Strong Ring of the Glacial Vow",
     "slot": "Finger"
   },
   "Strong Ring of the Hope of Men": {
     "name": "Strong Ring of the Hope of Men",
+    "slot": "Finger"
+  },
+  "Strong Ring of the Khashkhilar": {
+    "name": "Strong Ring of the Khashkhilar",
     "slot": "Finger"
   },
   "Strong Ring of the Prince": {
@@ -169687,6 +171781,10 @@
     "name": "Sturdy Bow",
     "slot": "Ranged"
   },
+  "Sturdy Bracelet of Fallen Eregion": {
+    "name": "Sturdy Bracelet of Fallen Eregion",
+    "slot": "Wrist"
+  },
   "Sturdy Bracelet of the Moon-lands": {
     "name": "Sturdy Bracelet of the Moon-lands",
     "slot": "Wrist"
@@ -169707,6 +171805,14 @@
     "name": "Sturdy Club",
     "slot": "Off-hand",
     "either_hand": true
+  },
+  "Sturdy Coin of Kuj-ketik": {
+    "name": "Sturdy Coin of Kuj-ketik",
+    "slot": "Pocket"
+  },
+  "Sturdy Coin of Obalang's Threat": {
+    "name": "Sturdy Coin of Obalang's Threat",
+    "slot": "Pocket"
   },
   "Sturdy Conscript's Bauble": {
     "name": "Sturdy Conscript's Bauble",
@@ -169874,6 +171980,10 @@
     "name": "Sturdy Earring of the Poison Gardens",
     "slot": "Ear"
   },
+  "Sturdy Earring of the Wolf-tender's Care": {
+    "name": "Sturdy Earring of the Wolf-tender's Care",
+    "slot": "Ear"
+  },
   "Sturdy Earrings of the Vale": {
     "name": "Sturdy Earrings of the Vale",
     "slot": "Ear"
@@ -170020,6 +172130,26 @@
     "name": "Sturdy Jet-studded Necklace",
     "slot": "Neck"
   },
+  "Sturdy Khemozêl Bracelet": {
+    "name": "Sturdy Khemozêl Bracelet",
+    "slot": "Wrist"
+  },
+  "Sturdy Khemozêl Earring": {
+    "name": "Sturdy Khemozêl Earring",
+    "slot": "Ear"
+  },
+  "Sturdy Khemozêl Necklace": {
+    "name": "Sturdy Khemozêl Necklace",
+    "slot": "Neck"
+  },
+  "Sturdy Khemozêl Ring": {
+    "name": "Sturdy Khemozêl Ring",
+    "slot": "Finger"
+  },
+  "Sturdy Khemozêl Trinket": {
+    "name": "Sturdy Khemozêl Trinket",
+    "slot": "Pocket"
+  },
   "Sturdy Leather Armour": {
     "name": "Sturdy Leather Armour",
     "slot": "Chest"
@@ -170125,6 +172255,10 @@
     "name": "Sturdy Master's Riffler of Writs",
     "slot": "Ranged"
   },
+  "Sturdy Necklace of a Father's Plea": {
+    "name": "Sturdy Necklace of a Father's Plea",
+    "slot": "Neck"
+  },
   "Sturdy Norcrofts Sword": {
     "name": "Sturdy Norcrofts Sword",
     "slot": "Off-hand",
@@ -170178,6 +172312,26 @@
     "name": "Sturdy Polished Beak",
     "slot": "Pocket"
   },
+  "Sturdy Primal Khemozêl Bracelet": {
+    "name": "Sturdy Primal Khemozêl Bracelet",
+    "slot": "Wrist"
+  },
+  "Sturdy Primal Khemozêl Earring": {
+    "name": "Sturdy Primal Khemozêl Earring",
+    "slot": "Ear"
+  },
+  "Sturdy Primal Khemozêl Necklace": {
+    "name": "Sturdy Primal Khemozêl Necklace",
+    "slot": "Neck"
+  },
+  "Sturdy Primal Khemozêl Ring": {
+    "name": "Sturdy Primal Khemozêl Ring",
+    "slot": "Finger"
+  },
+  "Sturdy Primal Khemozêl Trinket": {
+    "name": "Sturdy Primal Khemozêl Trinket",
+    "slot": "Pocket"
+  },
   "Sturdy Pristine Madáshi Bracelet": {
     "name": "Sturdy Pristine Madáshi Bracelet",
     "slot": "Wrist"
@@ -170210,12 +172364,24 @@
     "name": "Sturdy Quiver",
     "slot": "Back"
   },
+  "Sturdy Quiver of the Verses of Victory": {
+    "name": "Sturdy Quiver of the Verses of Victory",
+    "slot": "Back"
+  },
   "Sturdy Ring": {
     "name": "Sturdy Ring",
     "slot": "Finger"
   },
+  "Sturdy Ring of Mur Rámtor": {
+    "name": "Sturdy Ring of Mur Rámtor",
+    "slot": "Finger"
+  },
   "Sturdy Ring of the Moon-lands": {
     "name": "Sturdy Ring of the Moon-lands",
+    "slot": "Finger"
+  },
+  "Sturdy Ring of the Trusted Companions": {
+    "name": "Sturdy Ring of the Trusted Companions",
     "slot": "Finger"
   },
   "Sturdy Sage's Chisel": {
@@ -170888,6 +173054,30 @@
     "name": "Subtle Jet-studded Necklace",
     "slot": "Neck"
   },
+  "Subtle Khemozêl Bracelet": {
+    "name": "Subtle Khemozêl Bracelet",
+    "slot": "Wrist"
+  },
+  "Subtle Khemozêl Earring": {
+    "name": "Subtle Khemozêl Earring",
+    "slot": "Ear"
+  },
+  "Subtle Khemozêl Necklace": {
+    "name": "Subtle Khemozêl Necklace",
+    "slot": "Neck"
+  },
+  "Subtle Khemozêl Ring": {
+    "name": "Subtle Khemozêl Ring",
+    "slot": "Finger"
+  },
+  "Subtle Khemozêl Trinket": {
+    "name": "Subtle Khemozêl Trinket",
+    "slot": "Pocket"
+  },
+  "Subtle Necklace of the Maw of Rhuvendír": {
+    "name": "Subtle Necklace of the Maw of Rhuvendír",
+    "slot": "Neck"
+  },
   "Subtle Ordâkhai Bracelet": {
     "name": "Subtle Ordâkhai Bracelet",
     "slot": "Wrist"
@@ -170899,6 +173089,26 @@
   "Subtle Ordâkhai Ring": {
     "name": "Subtle Ordâkhai Ring",
     "slot": "Finger"
+  },
+  "Subtle Primal Khemozêl Bracelet": {
+    "name": "Subtle Primal Khemozêl Bracelet",
+    "slot": "Wrist"
+  },
+  "Subtle Primal Khemozêl Earring": {
+    "name": "Subtle Primal Khemozêl Earring",
+    "slot": "Ear"
+  },
+  "Subtle Primal Khemozêl Necklace": {
+    "name": "Subtle Primal Khemozêl Necklace",
+    "slot": "Neck"
+  },
+  "Subtle Primal Khemozêl Ring": {
+    "name": "Subtle Primal Khemozêl Ring",
+    "slot": "Finger"
+  },
+  "Subtle Primal Khemozêl Trinket": {
+    "name": "Subtle Primal Khemozêl Trinket",
+    "slot": "Pocket"
   },
   "Subtle Pristine Madáshi Bracelet": {
     "name": "Subtle Pristine Madáshi Bracelet",
@@ -170939,6 +173149,26 @@
   "Subtle Umbari Earring": {
     "name": "Subtle Umbari Earring",
     "slot": "Ear"
+  },
+  "Sugar-plum Dress": {
+    "name": "Sugar-plum Dress",
+    "slot": "Chest"
+  },
+  "Sugar-plum Hat": {
+    "name": "Sugar-plum Hat",
+    "slot": "Head"
+  },
+  "Sugar-plum Hedgehog Carrying Pack": {
+    "name": "Sugar-plum Hedgehog Carrying Pack",
+    "slot": "Back"
+  },
+  "Sugar-plum Pack": {
+    "name": "Sugar-plum Pack",
+    "slot": "Back"
+  },
+  "Sugar-plum Tunic and Trousers": {
+    "name": "Sugar-plum Tunic and Trousers",
+    "slot": "Chest"
   },
   "Sukdyr's Fall": {
     "name": "Sukdyr's Fall",
@@ -172233,10 +174463,6 @@
     "name": "Superior Fancy Necklace of the Towers",
     "slot": "Neck"
   },
-  "Superior Fiddle": {
-    "name": "Superior Fiddle",
-    "slot": "Ranged"
-  },
   "Superior Fine Camail of the Last Alliance": {
     "name": "Superior Fine Camail of the Last Alliance",
     "slot": "Shoulders"
@@ -172456,10 +174682,6 @@
   "Superior Padded Waistcoat of the Towers": {
     "name": "Superior Padded Waistcoat of the Towers",
     "slot": "Chest"
-  },
-  "Superior Pipe": {
-    "name": "Superior Pipe",
-    "slot": "Ranged"
   },
   "Superior Pipes": {
     "name": "Superior Pipes",
@@ -174367,9 +176589,21 @@
     "name": "Survivalist's Earring",
     "slot": "Ear"
   },
+  "Survivalist's Hood": {
+    "name": "Survivalist's Hood",
+    "slot": "Head"
+  },
+  "Survivalist's Plated Helm": {
+    "name": "Survivalist's Plated Helm",
+    "slot": "Head"
+  },
   "Survivalist's Ring": {
     "name": "Survivalist's Ring",
     "slot": "Finger"
+  },
+  "Survivalist's Scaled Helm": {
+    "name": "Survivalist's Scaled Helm",
+    "slot": "Head"
   },
   "Survivor of the Watcher": {
     "name": "Survivor of the Watcher",
@@ -176805,6 +179039,11 @@
     "slot": "Off-hand",
     "either_hand": true
   },
+  "Sword of the King": {
+    "name": "Sword of the King",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
   "Sword of the Last Alliance": {
     "name": "Sword of the Last Alliance",
     "slot": "Off-hand",
@@ -177727,6 +179966,10 @@
   },
   "Targe of the Adventurer": {
     "name": "Targe of the Adventurer",
+    "slot": "Off-hand"
+  },
+  "Targe of the Jadugoi": {
+    "name": "Targe of the Jadugoi",
     "slot": "Off-hand"
   },
   "Targe of the Last Alliance": {
@@ -179988,6 +182231,21 @@
     "slot": "Main-hand",
     "two_handed": true
   },
+  "The Dragon's Maw - Pole-arm": {
+    "name": "The Dragon's Maw - Pole-arm",
+    "slot": "Main-hand",
+    "two_handed": true
+  },
+  "The Dragon's Maw - Spear": {
+    "name": "The Dragon's Maw - Spear",
+    "slot": "Main-hand",
+    "two_handed": true
+  },
+  "The Dragon's Maw - Staff": {
+    "name": "The Dragon's Maw - Staff",
+    "slot": "Main-hand",
+    "two_handed": true
+  },
   "The Drowned Remnant": {
     "name": "The Drowned Remnant",
     "slot": "Back"
@@ -180185,6 +182443,11 @@
   "The Riddler's Ring": {
     "name": "The Riddler's Ring",
     "slot": "Finger"
+  },
+  "The Rogmul's Claw": {
+    "name": "The Rogmul's Claw",
+    "slot": "Off-hand",
+    "either_hand": true
   },
   "The Scavenger's Lot": {
     "name": "The Scavenger's Lot",
@@ -181824,6 +184087,14 @@
     "name": "Third Exquisite Lore-master's Necklace of Helm Hammerhand",
     "slot": "Neck"
   },
+  "Third Exquisite Mariner's Earring of Helm Hammerhand": {
+    "name": "Third Exquisite Mariner's Earring of Helm Hammerhand",
+    "slot": "Ear"
+  },
+  "Third Exquisite Mariner's Necklace of Helm Hammerhand": {
+    "name": "Third Exquisite Mariner's Necklace of Helm Hammerhand",
+    "slot": "Neck"
+  },
   "Third Exquisite Minstrel's Earring of Deeping Coomb": {
     "name": "Third Exquisite Minstrel's Earring of Deeping Coomb",
     "slot": "Ear"
@@ -183107,8 +185378,16 @@
     "name": "Thunderhead",
     "slot": "Ranged"
   },
+  "Thunderous Khemozêl Drum of the Peaks": {
+    "name": "Thunderous Khemozêl Drum of the Peaks",
+    "slot": "Ranged"
+  },
   "Thurimbadanir": {
     "name": "Thurimbadanir",
+    "slot": "Legs"
+  },
+  "Thurindol's Leggings": {
+    "name": "Thurindol's Leggings",
     "slot": "Legs"
   },
   "Thuringol": {
@@ -185290,6 +187569,10 @@
     "name": "Tower Assaulter's Helm",
     "slot": "Head"
   },
+  "Tower of Rhudaur": {
+    "name": "Tower of Rhudaur",
+    "slot": "Off-hand"
+  },
   "Tower-guard's Blade": {
     "name": "Tower-guard's Blade",
     "slot": "Off-hand",
@@ -186767,8 +189050,20 @@
     "name": "Tunic and Leggings of the Perfect Curl",
     "slot": "Chest"
   },
+  "Tunic and Trousers of High-land Pastures": {
+    "name": "Tunic and Trousers of High-land Pastures",
+    "slot": "Chest"
+  },
   "Tunic and Trousers of New Bloom": {
     "name": "Tunic and Trousers of New Bloom",
+    "slot": "Chest"
+  },
+  "Tunic and Trousers of the Flowering Sun": {
+    "name": "Tunic and Trousers of the Flowering Sun",
+    "slot": "Chest"
+  },
+  "Tunic of Cool Waters": {
+    "name": "Tunic of Cool Waters",
     "slot": "Chest"
   },
   "Tunic of Entwining Blossoms": {
@@ -186779,8 +189074,28 @@
     "name": "Tunic of Harmony",
     "slot": "Chest"
   },
+  "Tunic of Nature": {
+    "name": "Tunic of Nature",
+    "slot": "Chest"
+  },
+  "Tunic of Nestad": {
+    "name": "Tunic of Nestad",
+    "slot": "Chest"
+  },
+  "Tunic of Roaring Thunder": {
+    "name": "Tunic of Roaring Thunder",
+    "slot": "Chest"
+  },
+  "Tunic of Storm": {
+    "name": "Tunic of Storm",
+    "slot": "Chest"
+  },
   "Tunic of the Autumn Traveller": {
     "name": "Tunic of the Autumn Traveller",
+    "slot": "Chest"
+  },
+  "Tunic of the Dirge-singer": {
+    "name": "Tunic of the Dirge-singer",
     "slot": "Chest"
   },
   "Tunic of the Forest-spirit": {
@@ -186795,8 +189110,16 @@
     "name": "Tunic of the Leaf-turner",
     "slot": "Chest"
   },
+  "Tunic of the Life-singer": {
+    "name": "Tunic of the Life-singer",
+    "slot": "Chest"
+  },
   "Tunic of the River Hobbits": {
     "name": "Tunic of the River Hobbits",
+    "slot": "Chest"
+  },
+  "Tunic of the Scathing Word": {
+    "name": "Tunic of the Scathing Word",
     "slot": "Chest"
   },
   "Tunic of the Silent Hunter": {
@@ -186880,6 +189203,10 @@
     "name": "Turtleshell Knife",
     "slot": "Off-hand",
     "either_hand": true
+  },
+  "Tusk of Kirshosh": {
+    "name": "Tusk of Kirshosh",
+    "slot": "Ranged"
   },
   "Twelfth Burglar's Bracelet of Deeping Coomb": {
     "name": "Twelfth Burglar's Bracelet of Deeping Coomb",
@@ -187601,6 +189928,380 @@
   "Táralóm": {
     "name": "Táralóm",
     "slot": "Back"
+  },
+  "Têtikir Ancestral Axe of the Crags": {
+    "name": "Têtikir Ancestral Axe of the Crags",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Axe of the Mountains": {
+    "name": "Têtikir Ancestral Axe of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Axe of the Rapids": {
+    "name": "Têtikir Ancestral Axe of the Rapids",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Dagger of the Mountains": {
+    "name": "Têtikir Ancestral Dagger of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Dagger of the Rapids": {
+    "name": "Têtikir Ancestral Dagger of the Rapids",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Dagger of the Winds": {
+    "name": "Têtikir Ancestral Dagger of the Winds",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Mace of the Crags": {
+    "name": "Têtikir Ancestral Mace of the Crags",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Mace of the Mountains": {
+    "name": "Têtikir Ancestral Mace of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Mace of the Rapids": {
+    "name": "Têtikir Ancestral Mace of the Rapids",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Sword of the Falls": {
+    "name": "Têtikir Ancestral Sword of the Falls",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Sword of the Mountains": {
+    "name": "Têtikir Ancestral Sword of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Sword of the Rapids": {
+    "name": "Têtikir Ancestral Sword of the Rapids",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Ancestral Sword of the Storm": {
+    "name": "Têtikir Ancestral Sword of the Storm",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Axe of the Crags": {
+    "name": "Têtikir Axe of the Crags",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Axe of the Mountains": {
+    "name": "Têtikir Axe of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Axe of the Rapids": {
+    "name": "Têtikir Axe of the Rapids",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Bramble-runner's Gloves": {
+    "name": "Têtikir Bramble-runner's Gloves",
+    "slot": "Hands"
+  },
+  "Têtikir Bramble-runner's Hood": {
+    "name": "Têtikir Bramble-runner's Hood",
+    "slot": "Head"
+  },
+  "Têtikir Bramble-runner's Robes": {
+    "name": "Têtikir Bramble-runner's Robes",
+    "slot": "Chest"
+  },
+  "Têtikir Bramble-runner's Shoes": {
+    "name": "Têtikir Bramble-runner's Shoes",
+    "slot": "Feet"
+  },
+  "Têtikir Bramble-runner's Shoulderpads": {
+    "name": "Têtikir Bramble-runner's Shoulderpads",
+    "slot": "Shoulders"
+  },
+  "Têtikir Bramble-runner's Trousers": {
+    "name": "Têtikir Bramble-runner's Trousers",
+    "slot": "Legs"
+  },
+  "Têtikir Buckler": {
+    "name": "Têtikir Buckler",
+    "slot": "Off-hand"
+  },
+  "Têtikir Canyon-caller's Scale Mail": {
+    "name": "Têtikir Canyon-caller's Scale Mail",
+    "slot": "Chest"
+  },
+  "Têtikir Canyon-caller's Scaled Boots": {
+    "name": "Têtikir Canyon-caller's Scaled Boots",
+    "slot": "Feet"
+  },
+  "Têtikir Canyon-caller's Scaled Gloves": {
+    "name": "Têtikir Canyon-caller's Scaled Gloves",
+    "slot": "Hands"
+  },
+  "Têtikir Canyon-caller's Scaled Greaves": {
+    "name": "Têtikir Canyon-caller's Scaled Greaves",
+    "slot": "Legs"
+  },
+  "Têtikir Canyon-caller's Scaled Helm": {
+    "name": "Têtikir Canyon-caller's Scaled Helm",
+    "slot": "Head"
+  },
+  "Têtikir Canyon-caller's Spaulder": {
+    "name": "Têtikir Canyon-caller's Spaulder",
+    "slot": "Shoulders"
+  },
+  "Têtikir Cliff-strider's Chestplate": {
+    "name": "Têtikir Cliff-strider's Chestplate",
+    "slot": "Chest"
+  },
+  "Têtikir Cliff-strider's Pauldrons": {
+    "name": "Têtikir Cliff-strider's Pauldrons",
+    "slot": "Shoulders"
+  },
+  "Têtikir Cliff-strider's Plated Boots": {
+    "name": "Têtikir Cliff-strider's Plated Boots",
+    "slot": "Feet"
+  },
+  "Têtikir Cliff-strider's Plated Gloves": {
+    "name": "Têtikir Cliff-strider's Plated Gloves",
+    "slot": "Hands"
+  },
+  "Têtikir Cliff-strider's Plated Greaves": {
+    "name": "Têtikir Cliff-strider's Plated Greaves",
+    "slot": "Legs"
+  },
+  "Têtikir Cliff-strider's Plated Helm": {
+    "name": "Têtikir Cliff-strider's Plated Helm",
+    "slot": "Head"
+  },
+  "Têtikir Cloak of Leaves": {
+    "name": "Têtikir Cloak of Leaves",
+    "slot": "Back"
+  },
+  "Têtikir Cloak of Scales": {
+    "name": "Têtikir Cloak of Scales",
+    "slot": "Back"
+  },
+  "Têtikir Cloak of Stone": {
+    "name": "Têtikir Cloak of Stone",
+    "slot": "Back"
+  },
+  "Têtikir Dagger of the Mountains": {
+    "name": "Têtikir Dagger of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Dagger of the Rapids": {
+    "name": "Têtikir Dagger of the Rapids",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Dagger of the Winds": {
+    "name": "Têtikir Dagger of the Winds",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Forest-kin's Gloves": {
+    "name": "Têtikir Forest-kin's Gloves",
+    "slot": "Hands"
+  },
+  "Têtikir Forest-kin's Hood": {
+    "name": "Têtikir Forest-kin's Hood",
+    "slot": "Head"
+  },
+  "Têtikir Forest-kin's Robes": {
+    "name": "Têtikir Forest-kin's Robes",
+    "slot": "Chest"
+  },
+  "Têtikir Forest-kin's Shoes": {
+    "name": "Têtikir Forest-kin's Shoes",
+    "slot": "Feet"
+  },
+  "Têtikir Forest-kin's Shoulderpads": {
+    "name": "Têtikir Forest-kin's Shoulderpads",
+    "slot": "Shoulders"
+  },
+  "Têtikir Forest-kin's Trousers": {
+    "name": "Têtikir Forest-kin's Trousers",
+    "slot": "Legs"
+  },
+  "Têtikir Grove-singer's Gloves": {
+    "name": "Têtikir Grove-singer's Gloves",
+    "slot": "Hands"
+  },
+  "Têtikir Grove-singer's Hood": {
+    "name": "Têtikir Grove-singer's Hood",
+    "slot": "Head"
+  },
+  "Têtikir Grove-singer's Robes": {
+    "name": "Têtikir Grove-singer's Robes",
+    "slot": "Chest"
+  },
+  "Têtikir Grove-singer's Shoes": {
+    "name": "Têtikir Grove-singer's Shoes",
+    "slot": "Feet"
+  },
+  "Têtikir Grove-singer's Shoulderpads": {
+    "name": "Têtikir Grove-singer's Shoulderpads",
+    "slot": "Shoulders"
+  },
+  "Têtikir Grove-singer's Trousers": {
+    "name": "Têtikir Grove-singer's Trousers",
+    "slot": "Legs"
+  },
+  "Têtikir Healer's Buckler": {
+    "name": "Têtikir Healer's Buckler",
+    "slot": "Off-hand"
+  },
+  "Têtikir Heavy Shield": {
+    "name": "Têtikir Heavy Shield",
+    "slot": "Off-hand"
+  },
+  "Têtikir Mace of the Crags": {
+    "name": "Têtikir Mace of the Crags",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Mace of the Mountains": {
+    "name": "Têtikir Mace of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Mace of the Rapids": {
+    "name": "Têtikir Mace of the Rapids",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Medium Shield": {
+    "name": "Têtikir Medium Shield",
+    "slot": "Off-hand"
+  },
+  "Têtikir Mountaineer's Chestplate": {
+    "name": "Têtikir Mountaineer's Chestplate",
+    "slot": "Chest"
+  },
+  "Têtikir Mountaineer's Pauldrons": {
+    "name": "Têtikir Mountaineer's Pauldrons",
+    "slot": "Shoulders"
+  },
+  "Têtikir Mountaineer's Plated Boots": {
+    "name": "Têtikir Mountaineer's Plated Boots",
+    "slot": "Feet"
+  },
+  "Têtikir Mountaineer's Plated Gloves": {
+    "name": "Têtikir Mountaineer's Plated Gloves",
+    "slot": "Hands"
+  },
+  "Têtikir Mountaineer's Plated Greaves": {
+    "name": "Têtikir Mountaineer's Plated Greaves",
+    "slot": "Legs"
+  },
+  "Têtikir Mountaineer's Plated Helm": {
+    "name": "Têtikir Mountaineer's Plated Helm",
+    "slot": "Head"
+  },
+  "Têtikir Ravine-stalker's Scale Mail": {
+    "name": "Têtikir Ravine-stalker's Scale Mail",
+    "slot": "Chest"
+  },
+  "Têtikir Ravine-stalker's Scaled Boots": {
+    "name": "Têtikir Ravine-stalker's Scaled Boots",
+    "slot": "Feet"
+  },
+  "Têtikir Ravine-stalker's Scaled Gloves": {
+    "name": "Têtikir Ravine-stalker's Scaled Gloves",
+    "slot": "Hands"
+  },
+  "Têtikir Ravine-stalker's Scaled Greaves": {
+    "name": "Têtikir Ravine-stalker's Scaled Greaves",
+    "slot": "Legs"
+  },
+  "Têtikir Ravine-stalker's Scaled Helm": {
+    "name": "Têtikir Ravine-stalker's Scaled Helm",
+    "slot": "Head"
+  },
+  "Têtikir Ravine-stalker's Spaulder": {
+    "name": "Têtikir Ravine-stalker's Spaulder",
+    "slot": "Shoulders"
+  },
+  "Têtikir Stone-speaker's Chestplate": {
+    "name": "Têtikir Stone-speaker's Chestplate",
+    "slot": "Chest"
+  },
+  "Têtikir Stone-speaker's Pauldrons": {
+    "name": "Têtikir Stone-speaker's Pauldrons",
+    "slot": "Shoulders"
+  },
+  "Têtikir Stone-speaker's Plated Boots": {
+    "name": "Têtikir Stone-speaker's Plated Boots",
+    "slot": "Feet"
+  },
+  "Têtikir Stone-speaker's Plated Gloves": {
+    "name": "Têtikir Stone-speaker's Plated Gloves",
+    "slot": "Hands"
+  },
+  "Têtikir Stone-speaker's Plated Greaves": {
+    "name": "Têtikir Stone-speaker's Plated Greaves",
+    "slot": "Legs"
+  },
+  "Têtikir Stone-speaker's Plated Helm": {
+    "name": "Têtikir Stone-speaker's Plated Helm",
+    "slot": "Head"
+  },
+  "Têtikir Sword of the Falls": {
+    "name": "Têtikir Sword of the Falls",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Sword of the Mountains": {
+    "name": "Têtikir Sword of the Mountains",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Sword of the Rapids": {
+    "name": "Têtikir Sword of the Rapids",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Sword of the Storm": {
+    "name": "Têtikir Sword of the Storm",
+    "slot": "Off-hand",
+    "either_hand": true
+  },
+  "Têtikir Valley-treader's Scale Mail": {
+    "name": "Têtikir Valley-treader's Scale Mail",
+    "slot": "Chest"
+  },
+  "Têtikir Valley-treader's Scaled Boots": {
+    "name": "Têtikir Valley-treader's Scaled Boots",
+    "slot": "Feet"
+  },
+  "Têtikir Valley-treader's Scaled Gloves": {
+    "name": "Têtikir Valley-treader's Scaled Gloves",
+    "slot": "Hands"
+  },
+  "Têtikir Valley-treader's Scaled Greaves": {
+    "name": "Têtikir Valley-treader's Scaled Greaves",
+    "slot": "Legs"
+  },
+  "Têtikir Valley-treader's Scaled Helm": {
+    "name": "Têtikir Valley-treader's Scaled Helm",
+    "slot": "Head"
+  },
+  "Têtikir Valley-treader's Spaulder": {
+    "name": "Têtikir Valley-treader's Spaulder",
+    "slot": "Shoulders"
   },
   "Túannadir": {
     "name": "Túannadir",
@@ -190341,9 +193042,21 @@
     "name": "Valuable Key Ring",
     "slot": "Pocket"
   },
+  "Vambraces of Battle-song": {
+    "name": "Vambraces of Battle-song",
+    "slot": "Hands"
+  },
+  "Vambraces of Distant Shores": {
+    "name": "Vambraces of Distant Shores",
+    "slot": "Hands"
+  },
   "Vambraces of Dusk": {
     "name": "Vambraces of Dusk",
     "slot": "Wrist"
+  },
+  "Vambraces of Endless Darts": {
+    "name": "Vambraces of Endless Darts",
+    "slot": "Hands"
   },
   "Vambraces of Khazad-dûm's Fall": {
     "name": "Vambraces of Khazad-dûm's Fall",
@@ -190353,8 +193066,20 @@
     "name": "Vambraces of a Fallen King",
     "slot": "Hands"
   },
+  "Vambraces of the Bloodied Spear": {
+    "name": "Vambraces of the Bloodied Spear",
+    "slot": "Hands"
+  },
   "Vambraces of the Carn Dûm Alchemist": {
     "name": "Vambraces of the Carn Dûm Alchemist",
+    "slot": "Hands"
+  },
+  "Vambraces of the Dancing Blade": {
+    "name": "Vambraces of the Dancing Blade",
+    "slot": "Hands"
+  },
+  "Vambraces of the Fool": {
+    "name": "Vambraces of the Fool",
     "slot": "Hands"
   },
   "Vambraces of the Gabil'akkâ Effort": {
@@ -190365,12 +193090,32 @@
     "name": "Vambraces of the Greenleaves",
     "slot": "Hands"
   },
+  "Vambraces of the Hidden Blade": {
+    "name": "Vambraces of the Hidden Blade",
+    "slot": "Hands"
+  },
+  "Vambraces of the Raptor's Talon": {
+    "name": "Vambraces of the Raptor's Talon",
+    "slot": "Hands"
+  },
   "Vambraces of the Rocky Spur": {
     "name": "Vambraces of the Rocky Spur",
     "slot": "Hands"
   },
+  "Vambraces of the Sure Bet": {
+    "name": "Vambraces of the Sure Bet",
+    "slot": "Hands"
+  },
   "Vambraces of the Threshold": {
     "name": "Vambraces of the Threshold",
+    "slot": "Hands"
+  },
+  "Vambraces of the Tracker": {
+    "name": "Vambraces of the Tracker",
+    "slot": "Hands"
+  },
+  "Vambraces of the Unseen": {
+    "name": "Vambraces of the Unseen",
     "slot": "Hands"
   },
   "Vambraces of the Vale": {
@@ -194384,6 +197129,10 @@
     "name": "Ward of the Deep-way",
     "slot": "Legs"
   },
+  "Ward of the North March": {
+    "name": "Ward of the North March",
+    "slot": "Pocket"
+  },
   "Ward of the West Boots": {
     "name": "Ward of the West Boots",
     "slot": "Feet"
@@ -194462,6 +197211,10 @@
   },
   "Warden's Combat Shield of the Officer": {
     "name": "Warden's Combat Shield of the Officer",
+    "slot": "Off-hand"
+  },
+  "Warden's Comfort": {
+    "name": "Warden's Comfort",
     "slot": "Off-hand"
   },
   "Warden's Dagger of Legends": {
@@ -194844,6 +197597,10 @@
   "Warg-fur Lined Boots": {
     "name": "Warg-fur Lined Boots",
     "slot": "Feet"
+  },
+  "Warg-hide Ward": {
+    "name": "Warg-hide Ward",
+    "slot": "Off-hand"
   },
   "Warg-rider's Bane": {
     "name": "Warg-rider's Bane",
@@ -195720,6 +198477,10 @@
     "name": "Weald-guard's Leggings of the Abyss",
     "slot": "Legs"
   },
+  "Weald-quiver of the Verses of Victory": {
+    "name": "Weald-quiver of the Verses of Victory",
+    "slot": "Back"
+  },
   "Weapon Master's Axe of Gundabad": {
     "name": "Weapon Master's Axe of Gundabad",
     "slot": "Off-hand",
@@ -196397,6 +199158,38 @@
   },
   "Wendingway's Shoulder Pads": {
     "name": "Wendingway's Shoulder Pads",
+    "slot": "Shoulders"
+  },
+  "Were-wolf Hunter's Armour": {
+    "name": "Were-wolf Hunter's Armour",
+    "slot": "Chest"
+  },
+  "Were-wolf Hunter's Boots": {
+    "name": "Were-wolf Hunter's Boots",
+    "slot": "Feet"
+  },
+  "Were-wolf Hunter's Cloak": {
+    "name": "Were-wolf Hunter's Cloak",
+    "slot": "Back"
+  },
+  "Were-wolf Hunter's Earring": {
+    "name": "Were-wolf Hunter's Earring",
+    "slot": "Ear"
+  },
+  "Were-wolf Hunter's Gauntlets": {
+    "name": "Were-wolf Hunter's Gauntlets",
+    "slot": "Hands"
+  },
+  "Were-wolf Hunter's Hat": {
+    "name": "Were-wolf Hunter's Hat",
+    "slot": "Head"
+  },
+  "Were-wolf Hunter's Hooded Cloak": {
+    "name": "Were-wolf Hunter's Hooded Cloak",
+    "slot": "Back"
+  },
+  "Were-wolf Hunter's Mantle": {
+    "name": "Were-wolf Hunter's Mantle",
     "slot": "Shoulders"
   },
   "Werthur": {
@@ -201154,6 +203947,10 @@
     "name": "Wolf-pelt Trousers",
     "slot": "Legs"
   },
+  "Wolf-skin Guise": {
+    "name": "Wolf-skin Guise",
+    "slot": "Off-hand"
+  },
   "Wolfpelt Coat": {
     "name": "Wolfpelt Coat",
     "slot": "Chest"
@@ -202311,9 +205108,29 @@
     "name": "Woven Wool Cloak of the Wyrm",
     "slot": "Back"
   },
+  "Wrap of Battle-song": {
+    "name": "Wrap of Battle-song",
+    "slot": "Shoulders"
+  },
+  "Wrap of Distant Shores": {
+    "name": "Wrap of Distant Shores",
+    "slot": "Shoulders"
+  },
   "Wrap of Endless Bones": {
     "name": "Wrap of Endless Bones",
     "slot": "Back"
+  },
+  "Wrap of Endless Darts": {
+    "name": "Wrap of Endless Darts",
+    "slot": "Shoulders"
+  },
+  "Wrap of the Bloodied Spear": {
+    "name": "Wrap of the Bloodied Spear",
+    "slot": "Shoulders"
+  },
+  "Wrap of the Dancing Blade": {
+    "name": "Wrap of the Dancing Blade",
+    "slot": "Shoulders"
   },
   "Wrap of the Dark Door": {
     "name": "Wrap of the Dark Door",
@@ -202323,9 +205140,33 @@
     "name": "Wrap of the Fleet-finder",
     "slot": "Back"
   },
+  "Wrap of the Fool": {
+    "name": "Wrap of the Fool",
+    "slot": "Shoulders"
+  },
+  "Wrap of the Hidden Blade": {
+    "name": "Wrap of the Hidden Blade",
+    "slot": "Shoulders"
+  },
+  "Wrap of the Raptor's Talon": {
+    "name": "Wrap of the Raptor's Talon",
+    "slot": "Shoulders"
+  },
+  "Wrap of the Sure Bet": {
+    "name": "Wrap of the Sure Bet",
+    "slot": "Shoulders"
+  },
+  "Wrap of the Tracker": {
+    "name": "Wrap of the Tracker",
+    "slot": "Shoulders"
+  },
   "Wrap of the Turning Leaves": {
     "name": "Wrap of the Turning Leaves",
     "slot": "Back"
+  },
+  "Wrap of the Unseen": {
+    "name": "Wrap of the Unseen",
+    "slot": "Shoulders"
   },
   "Wrap of the Yavannildi": {
     "name": "Wrap of the Yavannildi",
@@ -202442,6 +205283,10 @@
   "Wrought-iron Shagâni Buckle": {
     "name": "Wrought-iron Shagâni Buckle",
     "slot": "Ranged"
+  },
+  "Wynflad's Trousers": {
+    "name": "Wynflad's Trousers",
+    "slot": "Legs"
   },
   "Wynmar's End": {
     "name": "Wynmar's End",
@@ -202612,6 +205457,10 @@
     "name": "Yew Staff",
     "slot": "Main-hand"
   },
+  "Yokhut-oba's Gauntlets": {
+    "name": "Yokhut-oba's Gauntlets",
+    "slot": "Hands"
+  },
   "You-in-a-box": {
     "name": "You-in-a-box",
     "slot": "Back"
@@ -202718,6 +205567,10 @@
     "name": "Zanthrug's Foil",
     "slot": "Hands"
   },
+  "Zapharo's Trousers": {
+    "name": "Zapharo's Trousers",
+    "slot": "Legs"
+  },
   "Zarza's Ruin": {
     "name": "Zarza's Ruin",
     "slot": "Main-hand",
@@ -202727,6 +205580,11 @@
     "name": "Zaukîl's Doom",
     "slot": "Main-hand",
     "two_handed": true
+  },
+  "Zhandag's Cudgel": {
+    "name": "Zhandag's Cudgel",
+    "slot": "Off-hand",
+    "either_hand": true
   },
   "Zhélruka Guard Armour": {
     "name": "Zhélruka Guard Armour",
@@ -202803,6 +205661,10 @@
   "Águti's Hat": {
     "name": "Águti's Hat",
     "slot": "Head"
+  },
+  "Án's Lucky Rune-stone": {
+    "name": "Án's Lucky Rune-stone",
+    "slot": "Pocket"
   },
   "Ánfaldglofas": {
     "name": "Ánfaldglofas",
