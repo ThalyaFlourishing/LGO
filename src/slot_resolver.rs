@@ -23,11 +23,11 @@ use std::io::{BufRead, IsTerminal, Write};
 use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
-use toml_edit::{value, ArrayOfTables, Decor, DocumentMut, Item, Table};
+use toml_edit::{value, Array, ArrayOfTables, Decor, DocumentMut, Item, Table};
 use unicode_normalization::{is_nfc, UnicodeNormalization};
 
 use crate::base_stats::DerivationError;
-use crate::gear::{parse_slot_display, Slot};
+use crate::gear::{parse_slot_display, Slot, BUILDS_KEY};
 use crate::stat::{Stat, BASE_STATS, INNATE_BASE_STATS, TRACKED_STATS};
 use crate::virtues::{VIRTUE_INNATE_DEFAULT, VIRTUE_INNATE_FIELDS, VIRTUE_INNATE_TABLE_KEY};
 
@@ -348,6 +348,12 @@ pub enum ResolveError {
         key: String,
         found: String,
     },
+    /// An item's user-maintained Build Precedence `builds` entry is not an
+    /// array of non-blank quoted build names.
+    InvalidBuilds {
+        item: String,
+        found: String,
+    },
 }
 
 impl std::fmt::Display for ResolveError {
@@ -393,6 +399,13 @@ impl std::fmt::Display for ResolveError {
                     f,
                     "Invalid value for stat `{}` in {}: found {}; a stat value must be a single integer or a non-empty array of integers (e.g. [4917, 3222])",
                     key, item, found
+                )
+            }
+            ResolveError::InvalidBuilds { item, found } => {
+                write!(
+                    f,
+                    "Invalid `{}` in {}: found {}; it must be an array of quoted build names (e.g. {} = [\"Healer\"])",
+                    BUILDS_KEY, item, found, BUILDS_KEY
                 )
             }
         }
@@ -782,6 +795,7 @@ fn bucket_items(
             set_two_handed_flag(&mut table, db.lookup_two_handed(&name));
             set_either_hand_flag(&mut table, db.lookup_either_hand(&name));
         }
+        place_builds_list(&mut table);
 
         canonicalize_item_stats(&mut table, &outcome_comments)?;
         match db_slot {
@@ -840,6 +854,37 @@ fn set_either_hand_flag(table: &mut Table, either_hand: bool) {
     if either_hand {
         table.insert("either_hand", value(true));
     }
+}
+
+/// Place the user-maintained Build Precedence `builds` list after the item
+/// header (`name` and any hand flags), creating `builds = []` when missing.
+///
+/// Never generated from the export or the items database: an existing list is
+/// moved with its key and value intact, so the user's entries, internal
+/// formatting, and comments survive. Call *after* the hand-flag refresh and
+/// *before* stat canonicalization, which re-appends the stat block after it.
+fn place_builds_list(table: &mut Table) {
+    match table.remove_entry(BUILDS_KEY) {
+        Some((key, item)) => {
+            table.insert_formatted(&key, item);
+        }
+        None => {
+            table.insert(BUILDS_KEY, value(Array::new()));
+            normalize_assignment_decor(table, BUILDS_KEY);
+        }
+    }
+}
+
+/// An accepted `--force` overwrite replaces the item's exported data but not
+/// its user-maintained `builds` list: carry the previous block's entry (key
+/// decor and value verbatim) onto the incoming table. A previous block
+/// without a list leaves the incoming table to be filled with `builds = []`.
+fn carry_builds_list(prev: &Table, mut incoming: Table) -> Table {
+    incoming.remove(BUILDS_KEY);
+    if let Some((key, item)) = prev.get_key_value(BUILDS_KEY) {
+        incoming.insert_formatted(key, item.clone());
+    }
+    incoming
 }
 
 /// The canonical per-item stat key layout: the tracked stats in canonical
@@ -935,7 +980,7 @@ fn take_outcome_comments_from_item(table: &mut Table) -> String {
 
 fn take_outcome_comments_from_header_decor(table: &mut Table) -> String {
     let mut header_comments = String::new();
-    for key in ["slot", "name", "two_handed", "either_hand"] {
+    for key in ["slot", "name", "two_handed", "either_hand", BUILDS_KEY] {
         if let Some((mut key_mut, _)) = table.get_key_value_mut(key) {
             let prefix = key_mut
                 .leaf_decor()
@@ -1406,13 +1451,44 @@ fn validate_document_keys(doc: &DocumentMut) -> Result<(), ResolveError> {
             validate_keys(table, &item_error_label(&name), |key| {
                 matches!(
                     key,
-                    "name" | "slot" | "two_handed" | "either_hand" | "EssenceTotals"
+                    "name" | "slot" | "two_handed" | "either_hand" | BUILDS_KEY | "EssenceTotals"
                 ) || canonical_stat_entries().any(|(_, name)| *name == key)
             })?;
+            validate_item_builds(table, &item_error_label(&name))?;
             if let Some(essence) = table.get(ESSENCE_TOTALS_KEY).and_then(Item::as_table_like) {
                 validate_keys(essence, &essence_error_label(&name), |key| {
                     canonical_stat_entries().any(|(_, name)| *name == key)
                 })?;
+            }
+        }
+    }
+    Ok(())
+}
+
+/// Reject a `builds` entry that is not an array of non-blank quoted build
+/// names. A missing entry is fine (the resolver adds `builds = []`).
+fn validate_item_builds(table: &Table, item_label: &str) -> Result<(), ResolveError> {
+    let Some(item) = table.get(BUILDS_KEY) else {
+        return Ok(());
+    };
+    let invalid = |found: String| ResolveError::InvalidBuilds {
+        item: item_label.to_string(),
+        found,
+    };
+    let Some(array) = item.as_array() else {
+        return Err(invalid(format!("a value of type {}", item.type_name())));
+    };
+    for element in array.iter() {
+        match element.as_str() {
+            Some(name) if name.trim().is_empty() => {
+                return Err(invalid("a blank build name".to_string()));
+            }
+            Some(_) => {}
+            None => {
+                return Err(invalid(format!(
+                    "an element of type {}",
+                    element.type_name()
+                )));
             }
         }
     }
@@ -1805,11 +1881,11 @@ pub fn merge_into_canonical(
                             PromptAnswer::YesToAll => {
                                 yes_all_overwrite = true;
                                 outcome.overwritten.push(name);
-                                merged_tables.push(incoming);
+                                merged_tables.push(carry_builds_list(&prev, incoming));
                             }
                             PromptAnswer::Yes => {
                                 outcome.overwritten.push(name);
-                                merged_tables.push(incoming);
+                                merged_tables.push(carry_builds_list(&prev, incoming));
                             }
                             PromptAnswer::No => {
                                 outcome.preserved.push(name);
@@ -1874,8 +1950,10 @@ pub fn merge_into_canonical(
                 set_two_handed_flag(t, db.lookup_two_handed(&name));
                 set_either_hand_flag(t, db.lookup_either_hand(&name));
             }
+            place_builds_list(t);
             canonicalize_item_stats(t, &outcome_comments)?;
         } else {
+            place_builds_list(t);
             canonicalize_item_stats(t, "")?;
         }
         strip_family_dividers_from_prefix(t);
@@ -4578,6 +4656,242 @@ Armour = 100\n";
         assert!(outcome.overwritten.is_empty());
     }
 
+    // ── Build Precedence `builds` lists ───────────────────────────────────────
+
+    const EMPTY_BUILDS_LINE: &str = "builds             = []\n";
+
+    /// A user-entered multiline list with a leading comment, an inline
+    /// element comment, a trailing comma, and a trailing comment.
+    const USER_BUILDS_BLOCK: &str =
+        "# my tags\nbuilds = [\n  \"Healer\",   # main spec\n  \"Tank\",\n] # hand-tagged\n";
+
+    /// Replace the generated `builds = []` line right after `name = "<name>"`
+    /// with `replacement` (empty to delete the line).
+    fn edit_builds(src: &str, name: &str, replacement: &str) -> String {
+        let header = format!("name = \"{name}\"\n");
+        let generated = format!("{header}{EMPTY_BUILDS_LINE}");
+        assert_eq!(src.matches(&generated).count(), 1, "{name}:\n{src}");
+        src.replacen(&generated, &format!("{header}{replacement}"), 1)
+    }
+
+    fn item_builds(src: &str, name: &str) -> Vec<Vec<String>> {
+        let doc: DocumentMut = src.parse().expect("test TOML must parse");
+        doc.get("item")
+            .and_then(Item::as_array_of_tables)
+            .expect("test TOML has [[item]]")
+            .iter()
+            .filter(|t| table_name(t).as_deref() == Some(name))
+            .map(|t| {
+                t.get(BUILDS_KEY)
+                    .and_then(Item::as_array)
+                    .expect("every item must carry a builds list")
+                    .iter()
+                    .map(|v| v.as_str().expect("string tag").to_string())
+                    .collect()
+            })
+            .collect()
+    }
+
+    #[test]
+    fn resolve_emits_empty_builds_list_after_header_for_every_item() {
+        let db = fixture_db();
+        let input = make_doc(&[
+            ("Test Helm", "Unknown", &[("Armour", 100)]),
+            ("Mystery Relic", "Unknown", &[("Armour", 5)]),
+        ]);
+        let (out, _) = resolve_toml_str(&input, &db).expect("must resolve");
+        assert!(
+            out.contains(&format!(
+                "name = \"Test Helm\"\n{EMPTY_BUILDS_LINE}CriticalRating"
+            )),
+            "{out}"
+        );
+        assert_eq!(out.matches(EMPTY_BUILDS_LINE).count(), 2, "{out}");
+        assert_eq!(
+            item_builds(&out, "Mystery Relic"),
+            vec![Vec::<String>::new()]
+        );
+    }
+
+    #[test]
+    fn resolve_keeps_a_user_list_already_in_the_input() {
+        let db = fixture_db();
+        let input = make_doc(&[("Test Helm", "Unknown", &[("Armour", 100)])]).replace(
+            "name = \"Test Helm\"\n",
+            &format!("name = \"Test Helm\"\n{USER_BUILDS_BLOCK}"),
+        );
+        let (out, _) = resolve_toml_str(&input, &db).expect("must resolve");
+        assert!(
+            out.contains(&format!(
+                "name = \"Test Helm\"\n{USER_BUILDS_BLOCK}CriticalRating"
+            )),
+            "{out}"
+        );
+    }
+
+    #[test]
+    fn merge_fills_missing_lists_preserves_user_lists_and_is_idempotent() {
+        let db = fixture_db();
+        let items_in = make_doc(&[
+            ("Test Helm", "Unknown", &[("Armour", 100)]),
+            ("Test Bracelet", "Unknown", &[("Armour", 5)]),
+        ]);
+        let (resolved, _) = resolve_toml_str(&items_in, &db).expect("resolve");
+        let prev = edit_builds(&resolved, "Test Helm", USER_BUILDS_BLOCK);
+        let prev = edit_builds(&prev, "Test Bracelet", "");
+
+        let first = merge_ic(Some(&prev), &resolved, ForceMode::NoForce).expect("must merge");
+        let text = &first.merged_text;
+        assert!(
+            text.contains(&format!(
+                "name = \"Test Helm\"\n{USER_BUILDS_BLOCK}CriticalRating"
+            )),
+            "user list must survive verbatim:\n{text}"
+        );
+        assert!(
+            text.contains(&format!(
+                "name = \"Test Bracelet\"\n{EMPTY_BUILDS_LINE}CriticalRating"
+            )),
+            "missing list must be filled in:\n{text}"
+        );
+
+        let second = merge_ic(Some(text), &resolved, ForceMode::NoForce).expect("must merge again");
+        assert_eq!(
+            strip_generated_timestamp_comment(&second.merged_text),
+            strip_generated_timestamp_comment(text)
+        );
+    }
+
+    #[test]
+    fn merge_force_overwrites_keep_previous_builds_lists() {
+        let db = fixture_db();
+        let prev_in = make_doc(&[
+            ("Test Helm", "Unknown", &[("Armour", 999)]),
+            ("Test Bracelet", "Unknown", &[("Armour", 50)]),
+            ("Test Tome", "Unknown", &[("Armour", 7)]),
+        ]);
+        let (prev, _) = resolve_toml_str(&prev_in, &db).expect("resolve prev");
+        let prev = edit_builds(&prev, "Test Helm", USER_BUILDS_BLOCK);
+        let prev = edit_builds(&prev, "Test Bracelet", "builds = [\"Tank\"]\n");
+        let prev = edit_builds(&prev, "Test Tome", "");
+        let inc_in = make_doc(&[
+            ("Test Helm", "Unknown", &[("Armour", 100)]),
+            ("Test Bracelet", "Unknown", &[("Armour", 5)]),
+            ("Test Tome", "Unknown", &[("Armour", 8)]),
+        ]);
+        let (incoming, _) = resolve_toml_str(&inc_in, &db).expect("resolve incoming");
+
+        for answers in [
+            vec![
+                (PromptCategory::Overwrite, PromptAnswer::Yes),
+                (PromptCategory::Overwrite, PromptAnswer::Yes),
+                (PromptCategory::Overwrite, PromptAnswer::Yes),
+            ],
+            vec![(PromptCategory::Overwrite, PromptAnswer::YesToAll)],
+        ] {
+            let outcome =
+                merge_ic(Some(&prev), &incoming, force_with(answers)).expect("must merge");
+            let text = &outcome.merged_text;
+            assert_eq!(outcome.overwritten.len(), 3, "{text}");
+            assert!(has_assignment_line(text, "Armour", 100), "{text}");
+            assert!(!has_assignment_line(text, "Armour", 999), "{text}");
+            assert!(
+                text.contains(&format!(
+                    "name = \"Test Helm\"\n{USER_BUILDS_BLOCK}CriticalRating"
+                )),
+                "{text}"
+            );
+            assert_eq!(item_builds(text, "Test Bracelet"), vec![vec!["Tank"]]);
+            assert!(
+                text.contains(&format!(
+                    "name = \"Test Tome\"\n{EMPTY_BUILDS_LINE}CriticalRating"
+                )),
+                "{text}"
+            );
+        }
+    }
+
+    #[test]
+    fn merge_force_ignores_tag_only_differences_and_pairs_copies_by_stats() {
+        let db = fixture_db();
+        let items_in = make_doc(&[
+            ("Test Bracelet", "Unknown", &[("Armour", 10)]),
+            ("Test Bracelet", "Unknown", &[("Armour", 20)]),
+        ]);
+        let (resolved, _) = resolve_toml_str(&items_in, &db).expect("resolve");
+        let tagged_first = resolved.replacen(
+            &format!("name = \"Test Bracelet\"\n{EMPTY_BUILDS_LINE}"),
+            "name = \"Test Bracelet\"\nbuilds = [\"x\"]\n",
+            1,
+        );
+        let swapped_in = make_doc(&[
+            ("Test Bracelet", "Unknown", &[("Armour", 20)]),
+            ("Test Bracelet", "Unknown", &[("Armour", 10)]),
+        ]);
+        let (incoming, _) = resolve_toml_str(&swapped_in, &db).expect("resolve incoming");
+
+        // Empty answer queue: a tag-only difference must never prompt.
+        let outcome = merge_ic(Some(&tagged_first), &incoming, force_with(vec![]))
+            .expect("must merge without prompts");
+        assert!(outcome.overwritten.is_empty());
+        let doc: DocumentMut = outcome.merged_text.parse().expect("parse");
+        let tagged: Vec<i64> = doc["item"]
+            .as_array_of_tables()
+            .expect("items")
+            .iter()
+            .filter(|t| {
+                t.get(BUILDS_KEY)
+                    .and_then(Item::as_array)
+                    .is_some_and(|a| !a.is_empty())
+            })
+            .map(|t| t["Armour"].as_integer().expect("Armour"))
+            .collect();
+        assert_eq!(tagged, vec![10], "{}", outcome.merged_text);
+    }
+
+    #[test]
+    fn invalid_builds_lists_are_rejected_naming_the_item() {
+        let db = fixture_db();
+        for (value, expected) in [
+            ("\"Healer\"", "a value of type string"),
+            ("[\"Healer\", 3]", "an element of type integer"),
+            ("[\"  \"]", "a blank build name"),
+        ] {
+            let input = make_doc(&[("Test Helm", "Unknown", &[("Armour", 100)])]).replace(
+                "name = \"Test Helm\"\n",
+                &format!("name = \"Test Helm\"\nbuilds = {value}\n"),
+            );
+            let err = resolve_toml_str(&input, &db).expect_err("invalid builds must fail");
+            let message = err.to_string();
+            assert!(message.contains("item `Test Helm`"), "{message}");
+            assert!(message.contains("`builds`"), "{message}");
+            assert!(message.contains(expected), "{message}");
+
+            let (incoming, _) = resolve_toml_str(
+                &make_doc(&[("Test Helm", "Unknown", &[("Armour", 100)])]),
+                &db,
+            )
+            .expect("resolve incoming");
+            let prev = edit_builds(&incoming, "Test Helm", &format!("builds = {value}\n"));
+            let err = merge_ic(Some(&prev), &incoming, ForceMode::NoForce)
+                .expect_err("invalid builds in the canonical file must fail");
+            assert!(err.to_string().contains("item `Test Helm`"), "{err}");
+        }
+    }
+
+    #[test]
+    fn builds_under_essence_totals_is_an_unknown_key() {
+        let db = fixture_db();
+        let input = format!(
+            "{}[item.EssenceTotals]\nbuilds = [\"Healer\"]\n",
+            make_doc(&[("Test Helm", "Unknown", &[("Armour", 100)])])
+        );
+        let err = resolve_toml_str(&input, &db).expect_err("must reject");
+        let message = err.to_string();
+        assert!(message.contains("`builds`"), "{message}");
+        assert!(message.contains("EssenceTotals"), "{message}");
+    }
+
     #[test]
     fn merge_force_remove_yes_drops_item() {
         let db = fixture_db();
@@ -4988,8 +5302,10 @@ Armour = 100\n";
         let input = make_doc(&[("Test Greatsword", "Unknown", &[("Armour", 100)])]);
         let (out, _) = resolve_toml_str(&input, &db).expect("must resolve");
         assert!(
-            out.contains("name = \"Test Greatsword\"\ntwo_handed = true\nCriticalRating"),
-            "two_handed must sit after name and before the stat block:\n{}",
+            out.contains(
+                "name = \"Test Greatsword\"\ntwo_handed = true\nbuilds             = []\nCriticalRating"
+            ),
+            "two_handed must sit after name, then builds, then the stat block:\n{}",
             out
         );
     }
@@ -5162,8 +5478,10 @@ Armour = 555\n";
         let input = make_doc(&[("Test Rune-stone", "Unknown", &[("Armour", 100)])]);
         let (out, _) = resolve_toml_str(&input, &db).expect("must resolve");
         assert!(
-            out.contains("name = \"Test Rune-stone\"\neither_hand = true\nCriticalRating"),
-            "either_hand must sit after name and before the stat block:\n{}",
+            out.contains(
+                "name = \"Test Rune-stone\"\neither_hand = true\nbuilds             = []\nCriticalRating"
+            ),
+            "either_hand must sit after name, then builds, then the stat block:\n{}",
             out
         );
         // Resolves to the canonical Off-hand slot; the flag is what makes it

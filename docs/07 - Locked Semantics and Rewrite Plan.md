@@ -91,6 +91,41 @@ optimizer always returns its best build under the comparator, feasible or not.
 | A:100, B:100 (both unmet either way) | A:95/B:96 ? (0,0) | A:94/B:97 ? (0,0) | **X** | Stage 2: goal-1 clamped 0.95 > 0.94 |
 | CR:100k, TM:100k (both met) | CR250k/TM100k | CR100k/TM100k | **X** | Stages 1–2 tie (all clamped 1.0); Stage 3 raw CR: 250k > 100k |
 
+### 1.5 Build Precedence (applied before the comparator)
+A named run (`optimize --build X`, using the saved build's stored name, or
+`optimize --save-build X <goals...>`, using the name being saved) honours the
+user's per-item `builds` tags in `gearReady.toml`. The two flags are mutually
+exclusive. Tags are matched ASCII-case-insensitively; a repeated tag counts
+once. A run without a build name ignores all tags.
+
+**Precedence outranks every goal.** For each gear pool, every legal choice
+(single candidate, distinct-copy pair, or legal hand configuration) is scored
+by the number of *owned copies* in it whose `builds` list names the run's
+build; a two-handed weapon is one copy and empty placeholders are zero. Only
+the choices with the pool's highest count survive, and the §1.2 comparator
+then picks among them as usual. Consequently:
+
+- A tagged item wins even if an untagged item would have met a goal that the
+  tagged one misses. The build is reported with that goal missed (normal
+  infeasible report). The optimizer never falls back to an untagged item to
+  recover a goal.
+- When no choice in a pool contains a tagged copy (no tags, or only tags for
+  other builds), the pool is untouched — a tag for another build is not a
+  penalty.
+- Paired families: one tagged copy is paired with the best legal untagged
+  partner (never an empty slot while a usable copy exists); a pair of two
+  tagged copies beats every pair with one.
+- Hands: legal main/off configurations are ranked together. A tagged
+  two-hander and a tagged shield cannot be worn together, so those two
+  configurations tie at one tagged copy each and stats decide; a legal
+  configuration with two tagged copies (e.g. a tagged sword plus a tagged
+  shield, or two tagged Either-hand copies) beats both.
+- Virtues carry no tags.
+
+| Pool (TM goal) | `builds` tags | `--build x` | `--build y` | `--build z` / unnamed |
+|---|---|---|---|---|
+| Head: TM 100 / 2,000 / 3,000 / 4,000 | `["x"]` / `["y"]` / `[]` / missing | TM 100 | TM 2,000 | TM 4,000 |
+
 ---
 
 ## 2. Architecture decision (implemented)
@@ -134,6 +169,12 @@ Two implementations that must agree:
      totals + remaining per-slot maxima) cannot beat the best-so-far under the
      §1 comparator. This is where the old per-stat maxima are legitimately
      reused — as **admissible bounds**, not as a feasibility proxy.
+   - **Build Precedence pruning (§1.5)** runs first, inside gear-pool
+     construction, on each pool's complete list of legal choices (never on
+     the raw item list, so pairing and hand legality are settled first). The
+     surviving choices then go through the unchanged dominance filter and
+     branch-and-bound; the comparator, bounds, and Virtue pool are
+     untouched.
    - **Exactness:** no candidate silently dropped; dominance + B&B bound the
      *work* (there is no input cap any more — see §3).
    - **Virtue family (sixth kind of pool, appended last).** The optimizer
@@ -237,6 +278,14 @@ only up to cap ? 3, and is therefore **test-only**. Production must prune.
   is auto-formatted as a copy-pasteable fixture and promoted to a permanent
   regression test. Fast smoke run (~250 cases) in the normal suite; deep run
   (5,000+) under `#[ignore]`.
+- **Build Precedence in the fuzzer:** a separate seeded stream tags items
+  (`[]`, `["x"]`, `["X"]`, `["y"]`, repeats, mixed) and picks a build name
+  (none, `x`, `X`, `y`, `z`) without perturbing the original case stream. The
+  oracle enumerates the pools *without* precedence, counts tagged copies with
+  its own matcher over the items' `builds` lists, keeps only complete builds
+  whose per-pool counts equal the per-pool maxima, and runs the comparator
+  over those. Production and oracle must agree on feasibility, the clamped
+  score vector, and the per-family tagged-copy counts.
 
 ---
 

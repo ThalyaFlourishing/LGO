@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use crate::gear::{parse_slot_display, GearItem};
+use crate::gear::{parse_slot_display, GearItem, BUILDS_KEY};
 use crate::stat::{Stat, BASE_STATS, INNATE_BASE_STATS, TRACKED_STATS};
 use crate::virtues::{VIRTUE_INNATE_FIELDS, VIRTUE_INNATE_TABLE_KEY};
 
@@ -122,6 +122,8 @@ pub fn read_stats_file(path: &Path) -> Result<GearDoc, String> {
             })?,
         };
 
+        let builds = read_item_builds(entry_table, &name)?;
+
         if let Some(essence_table) = entry_table
             .get(ESSENCE_TOTALS_KEY)
             .and_then(|value| value.as_table())
@@ -178,6 +180,7 @@ pub fn read_stats_file(path: &Path) -> Result<GearDoc, String> {
                 slot,
                 two_handed,
                 either_hand,
+                builds,
                 stats,
             },
             base_stats,
@@ -358,6 +361,7 @@ fn validate_item_keys(table: &toml::value::Table, item_name: &str) -> Result<(),
             || key == "name"
             || key == "two_handed"
             || key == "either_hand"
+            || key == BUILDS_KEY
             || key == ESSENCE_TOTALS_KEY
             || is_allowed_stat_key(key)
         {
@@ -369,6 +373,43 @@ fn validate_item_keys(table: &toml::value::Table, item_name: &str) -> Result<(),
         ));
     }
     Ok(())
+}
+
+/// Read an item's user-maintained Build Precedence list. Missing and `[]`
+/// both mean "no preference". Anything other than an array of non-blank
+/// strings is a hard error naming the item, so a typo can never silently
+/// drop a preference.
+fn read_item_builds(table: &toml::value::Table, item_name: &str) -> Result<Vec<String>, String> {
+    let Some(value) = table.get(BUILDS_KEY) else {
+        return Ok(Vec::new());
+    };
+    let array = value.as_array().ok_or_else(|| {
+        format!(
+            "Key `{}` for item `{}` must be an array of quoted build names (e.g. `builds = [\"Healer\"]`), found a {}.",
+            BUILDS_KEY,
+            item_name,
+            value.type_str()
+        )
+    })?;
+    let mut builds = Vec::with_capacity(array.len());
+    for element in array {
+        let Some(build_name) = element.as_str() else {
+            return Err(format!(
+                "Key `{}` for item `{}` must contain only quoted build names, found a {}.",
+                BUILDS_KEY,
+                item_name,
+                element.type_str()
+            ));
+        };
+        if build_name.trim().is_empty() {
+            return Err(format!(
+                "Key `{}` for item `{}` contains a blank build name.",
+                BUILDS_KEY, item_name
+            ));
+        }
+        builds.push(build_name.to_string());
+    }
+    Ok(builds)
 }
 
 fn validate_essence_keys(table: &toml::value::Table, item_name: &str) -> Result<(), String> {
@@ -1202,6 +1243,80 @@ either_hand = true
         assert!(err.contains("either_hand"));
         assert!(err.contains("EssenceTotals"));
         std::fs::remove_dir_all(&dir).expect("cleanup");
+    }
+
+    // ── Build Precedence `builds` lists ───────────────────────────────────────
+
+    #[test]
+    fn read_stats_file_parses_builds_lists() {
+        let doc = read_toml_str(
+            r#"
+[[item]]
+slot = "Head"
+name = "Tagged Helm"
+builds = [
+  "Healer",   # main spec
+  "Tank Build",
+]
+TacticalMastery = 10
+
+[[item]]
+slot = "Chest"
+name = "Empty Chest"
+builds = []
+
+[[item]]
+slot = "Legs"
+name = "Untagged Legs"
+"#,
+        )
+        .expect("builds lists must parse");
+        assert_eq!(doc.items[0].item.builds, vec!["Healer", "Tank Build"]);
+        assert_eq!(
+            doc.items[0].item.stats.get(&Stat::TacticalMastery),
+            Some(&10)
+        );
+        assert!(doc.items[1].item.builds.is_empty());
+        assert!(doc.items[2].item.builds.is_empty());
+    }
+
+    #[test]
+    fn read_stats_file_rejects_invalid_builds_naming_the_item() {
+        for (value, expected) in [
+            (r#""Healer""#, "must be an array"),
+            ("true", "must be an array"),
+            (r#"["Healer", 3]"#, "only quoted build names"),
+            (r#"[["Healer"]]"#, "only quoted build names"),
+            (r#"["Healer", "  "]"#, "blank build name"),
+            (r#"[""]"#, "blank build name"),
+        ] {
+            let err = read_toml_str(&format!(
+                "[[item]]\nslot = \"Head\"\nname = \"Bad Helm\"\nbuilds = {value}\n"
+            ))
+            .expect_err("invalid builds must fail");
+            assert!(err.contains("builds"), "{value}: {err}");
+            assert!(err.contains("Bad Helm"), "{value}: {err}");
+            assert!(err.contains(expected), "{value}: {err}");
+        }
+    }
+
+    #[test]
+    fn read_stats_file_validates_builds_even_on_skipped_slots() {
+        let err = read_toml_str(
+            "[[item]]\nslot = \"Unknown\"\nname = \"Mystery Item\"\nbuilds = \"Healer\"\n",
+        )
+        .expect_err("invalid builds on a skipped item must still fail");
+        assert!(err.contains("Mystery Item"));
+    }
+
+    #[test]
+    fn read_stats_file_rejects_builds_under_essence_totals() {
+        let err = read_toml_str(
+            "[[item]]\nslot = \"Head\"\nname = \"Test Helm\"\n[item.EssenceTotals]\nbuilds = [\"Healer\"]\n",
+        )
+        .expect_err("builds under EssenceTotals must fail");
+        assert!(err.contains("builds"));
+        assert!(err.contains("EssenceTotals"));
     }
 
     // ── Multi-value stat entries (arrays sum on read) ─────────────────────────

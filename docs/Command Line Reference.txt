@@ -91,7 +91,11 @@ bash window, remember to change the back slashes to forward slashes.
     containing lgo.exe), resolve slot names via data\lgo_items.json, and merge the
     result into lgo_<character>_gearReady.toml in that same folder.
     gearReady.toml is the canonical file for persistent manual corrections,
-    including [VirtueInnateStats] plus each item's [item.EssenceTotals] block.
+    including [VirtueInnateStats] plus each item's [item.EssenceTotals] block
+    and each item's `builds = [...]` Build Precedence list (see 3.4).
+    resolve-slots writes `builds = []` for new items and adds it to existing
+    items that lack it; it never changes a list you wrote, including its
+    layout and comments, even when you accept a --force overwrite.
     resolve-slots keeps character, class, level, [InnateStats], and
     [VirtueInnateStats] in that order before items. There is no [Virtues]
     block: Virtues are chosen by optimize, and a file containing [Virtues] is
@@ -128,6 +132,8 @@ Each prompt looks like:
    Type y to allow the change, n to keep your existing data, or a to allow that kind of change for
 all remaining items without further prompting (overwrites and removals are tracked separately, so an
 a to one kind does not automatically apply to the other).
+   An accepted overwrite still keeps that item's `builds` list. A difference only in `builds` never
+triggers a prompt.
 
 3.4 optimize
   lgo optimize <stat:min> [<stat:min> ...]
@@ -219,10 +225,35 @@ without its extension (e.g. lgo_Thalya_gearReady).
   lgo optimize --build <name>
     Load the named build's saved goals from `lgo_<character>_builds.toml` and
     run optimization with them. No positional goals may be supplied when
-    `--build` is used, but it may be combined with `--save-build <newname>` to
-    save the loaded goals under a different name. Goal strings in the builds
-    file use the same existing `<stat:min>` parser as the CLI: full names and
-    two-letter abbreviations are both accepted.
+    `--build` is used. Goal strings in the builds file use the same existing
+    `<stat:min>` parser as the CLI: full names and two-letter abbreviations are
+    both accepted.
+
+    --build and --save-build cannot be used together; optimize stops with an
+    error before doing anything else. Use --build to run a saved build, or
+    --save-build with goals to save one.
+
+  Build Precedence (item `builds` tags)
+    Each [[item]] in gearReady.toml may list the builds that should always wear
+    it, for example:
+      builds             = ["Healer", "Tank"]
+    A missing list and `builds = []` both mean "no preference". Names are
+    matched ignoring upper/lower case.
+    When the run has a build name (the saved build's name for --build, or the
+    name being saved for --save-build, even on its first run), a tagged item
+    takes precedence over every stat goal: within its slot, LGO wears a tagged
+    item whenever one can legally be equipped, and only then uses your goals
+    to choose among the tagged items. This can make a goal fail that an
+    untagged item would have met; the report shows the missed goal as usual,
+    and LGO does not swap the tagged item back out to rescue the goal.
+    Fallback: a slot with no item tagged for this build is chosen purely by
+    your goals, and items tagged for other builds compete there like untagged
+    items. Runs without a build name ignore all tags.
+    Ring, bracelet, and earring slots: one tagged copy is paired with the best
+    untagged partner; two tagged copies beat one. Hands are judged together: a
+    tagged two-hander and a tagged shield cannot be worn together, so your goals
+    decide between them, while a tagged main-hand plus a tagged off-hand beat
+    either one alone.
 
 
 ./lgo optimize --build MaxBurn -f "Thalya_Gear/lgo_Thalya_gearReady - Red.toml" --to-file

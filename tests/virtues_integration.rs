@@ -90,7 +90,14 @@ fn optimize_statless_with_virtues(virtues_json: &str) -> lgo::gear::GearSet {
         .map(|(idx, item)| (optimizer_candidate_key(idx, &item), item))
         .collect();
     let keys: Vec<String> = resolved.keys().cloned().collect();
-    let result = optimize(&resolved, &keys, &tm_goal(), &doc.innate_stats, &virtues);
+    let result = optimize(
+        &resolved,
+        &keys,
+        &tm_goal(),
+        &doc.innate_stats,
+        &virtues,
+        None,
+    );
 
     std::fs::remove_dir_all(&dir).expect("cleanup");
     result.gear_set

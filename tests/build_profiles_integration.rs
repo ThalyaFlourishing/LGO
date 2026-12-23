@@ -245,8 +245,6 @@ TacticalMitigation = 20
             builds_arg,
             "--build",
             "healer",
-            "--save-build",
-            "copy",
         ],
         &dir,
     );
@@ -256,10 +254,217 @@ TacticalMitigation = 20
         String::from_utf8_lossy(&build_output.stdout),
         String::from_utf8_lossy(&build_output.stderr)
     );
+    assert!(String::from_utf8_lossy(&build_output.stdout).contains("Healing Hat"));
     let rebuilt_text =
         fs::read_to_string(&builds).expect("explicit builds file must remain readable");
     assert!(rebuilt_text.contains(r#"[builds.healer]"#));
-    assert!(rebuilt_text.contains(r#"[builds.copy]"#));
+
+    fs::remove_dir_all(&dir).expect("cleanup");
+}
+
+fn assert_success(output: &std::process::Output, label: &str) -> String {
+    assert!(
+        output.status.success(),
+        "{label} failed:\nstdout:\n{}\nstderr:\n{}",
+        String::from_utf8_lossy(&output.stdout),
+        String::from_utf8_lossy(&output.stderr)
+    );
+    String::from_utf8_lossy(&output.stdout).into_owned()
+}
+
+#[test]
+fn build_precedence_follows_the_run_build_name_through_both_flags() {
+    let dir = make_test_dir("precedence_example");
+    seed_install(&dir);
+    let gear = dir.join("lgo_Thalya_gearReady.toml");
+    fs::write(
+        &gear,
+        r#"
+character = "Thalya"
+class = "Lore-master"
+
+[[item]]
+slot = "Head"
+name = "Helm X"
+builds = ["x"]
+TacticalMastery = 100
+
+[[item]]
+slot = "Head"
+name = "Helm Y"
+builds = ["y"]
+TacticalMastery = 2000
+
+[[item]]
+slot = "Head"
+name = "Helm Empty"
+builds = []
+TacticalMastery = 3000
+
+[[item]]
+slot = "Head"
+name = "Helm Missing"
+TacticalMastery = 4000
+"#,
+    )
+    .expect("write gear file");
+    let gear_arg = gear.to_str().expect("utf-8 gear path");
+    let worn = |stdout: &str| -> Vec<&'static str> {
+        ["Helm X", "Helm Y", "Helm Empty", "Helm Missing"]
+            .into_iter()
+            .filter(|name| stdout.contains(name))
+            .collect()
+    };
+
+    // First run of `--save-build`: the name being saved drives precedence
+    // (matched case-insensitively) before the profile exists.
+    let stdout = assert_success(
+        &run_lgo(
+            &["optimize", "--file", gear_arg, "--save-build", "X", "tm:1"],
+            &dir,
+        ),
+        "save-build X",
+    );
+    assert_eq!(worn(&stdout), vec!["Helm X"], "{stdout}");
+
+    // `--build` uses the saved build's name, whatever case the flag value has.
+    let stdout = assert_success(
+        &run_lgo(&["optimize", "--file", gear_arg, "--build", "x"], &dir),
+        "build x",
+    );
+    assert_eq!(worn(&stdout), vec!["Helm X"], "{stdout}");
+
+    for (build, expected) in [("y", "Helm Y"), ("z", "Helm Missing")] {
+        let stdout = assert_success(
+            &run_lgo(
+                &[
+                    "optimize",
+                    "--file",
+                    gear_arg,
+                    "--save-build",
+                    build,
+                    "tm:1",
+                ],
+                &dir,
+            ),
+            build,
+        );
+        assert_eq!(worn(&stdout), vec![expected], "{build}: {stdout}");
+    }
+
+    let stdout = assert_success(
+        &run_lgo(&["optimize", "--file", gear_arg, "tm:1"], &dir),
+        "unnamed run",
+    );
+    assert_eq!(worn(&stdout), vec!["Helm Missing"], "{stdout}");
+
+    fs::remove_dir_all(&dir).expect("cleanup");
+}
+
+#[test]
+fn preferred_item_that_misses_a_goal_is_reported_normally() {
+    let dir = make_test_dir("precedence_missed_goal");
+    seed_install(&dir);
+    let gear = dir.join("lgo_Thalya_gearReady.toml");
+    fs::write(
+        &gear,
+        r#"
+character = "Thalya"
+class = "Lore-master"
+
+[[item]]
+slot = "Head"
+name = "Tagged Helm"
+builds = ["Healer"]
+TacticalMastery = 100
+
+[[item]]
+slot = "Head"
+name = "Strong Helm"
+TacticalMastery = 4000
+"#,
+    )
+    .expect("write gear file");
+    let gear_arg = gear.to_str().expect("utf-8 gear path");
+
+    let stdout = assert_success(
+        &run_lgo(
+            &[
+                "optimize",
+                "--file",
+                gear_arg,
+                "--save-build",
+                "healer",
+                "tm:3000",
+            ],
+            &dir,
+        ),
+        "save-build healer",
+    );
+    assert!(stdout.contains("Tagged Helm"), "{stdout}");
+    assert!(!stdout.contains("Strong Helm"), "{stdout}");
+    assert!(stdout.contains("INFEASIBLE"), "{stdout}");
+
+    let stdout = assert_success(
+        &run_lgo(&["optimize", "--file", gear_arg, "tm:3000"], &dir),
+        "unnamed run",
+    );
+    assert!(stdout.contains("Strong Helm"), "{stdout}");
+    assert!(!stdout.contains("INFEASIBLE"), "{stdout}");
+
+    fs::remove_dir_all(&dir).expect("cleanup");
+}
+
+#[test]
+fn combining_build_and_save_build_is_rejected_before_any_work() {
+    let dir = make_test_dir("combined_build_flags");
+    seed_install(&dir);
+    let gear = dir.join("lgo_Thalya_gearReady.toml");
+    fs::write(
+        &gear,
+        r#"
+character = "Thalya"
+class = "Lore-master"
+
+[[item]]
+slot = "Head"
+name = "Plain Hat"
+TacticalMastery = 100
+"#,
+    )
+    .expect("write gear file");
+    let gear_arg = gear.to_str().expect("utf-8 gear path");
+
+    for args in [
+        vec![
+            "optimize",
+            "--file",
+            gear_arg,
+            "--build",
+            "healer",
+            "--save-build",
+            "copy",
+        ],
+        vec![
+            "optimize",
+            "--file",
+            gear_arg,
+            "--save-build",
+            "copy",
+            "tm:1",
+            "--build",
+            "healer",
+        ],
+    ] {
+        let output = run_lgo(&args, &dir);
+        assert!(!output.status.success(), "{args:?} must fail");
+        let stderr = String::from_utf8_lossy(&output.stderr);
+        assert!(
+            stderr.contains("Cannot combine --build and --save-build"),
+            "{args:?}: {stderr}"
+        );
+    }
+    assert!(!dir.join("lgo_Thalya_builds.toml").exists());
 
     fs::remove_dir_all(&dir).expect("cleanup");
 }

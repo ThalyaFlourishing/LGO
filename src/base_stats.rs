@@ -712,6 +712,7 @@ mod tests {
                 slot: Slot::Head,
                 two_handed: false,
                 either_hand: false,
+                builds: Vec::new(),
                 stats: map(&[(Stat::TacticalMastery, tm), (Stat::OutgoingHealing, 5)]),
             },
             base_stats: HashMap::new(),
