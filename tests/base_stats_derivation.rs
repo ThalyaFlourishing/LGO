@@ -89,7 +89,14 @@ fn thalya_fixture_optimize_totals_include_derived_contributions() {
         })
         .collect();
     let raw_keys: Vec<String> = raw_resolved.keys().cloned().collect();
-    let underived = optimize(&raw_resolved, &raw_keys, &goals, &raw_doc.innate_stats, &[]);
+    let underived = optimize(
+        &raw_resolved,
+        &raw_keys,
+        &goals,
+        &raw_doc.innate_stats,
+        &[],
+        None,
+    );
     let tm_underived = underived.gear_set.total(&Stat::TacticalMastery);
 
     let innate_derived = derivations
@@ -136,7 +143,14 @@ fn thalya_fixture_optimize_totals_include_derived_contributions() {
         .map(|(idx, item)| (optimizer_candidate_key(idx, &item), item))
         .collect();
     let keys: Vec<String> = resolved.keys().cloned().collect();
-    let result = optimize(&resolved, &keys, &goals, &derived_doc.innate_stats, &[]);
+    let result = optimize(
+        &resolved,
+        &keys,
+        &goals,
+        &derived_doc.innate_stats,
+        &[],
+        None,
+    );
     let tm_derived = result.gear_set.total(&Stat::TacticalMastery);
 
     // Recompute the expected total independently from the raw fixture: each
@@ -209,7 +223,7 @@ name = "Statless Helm"
         .map(|(idx, item)| (optimizer_candidate_key(idx, &item), item))
         .collect();
     let keys: Vec<String> = resolved.keys().cloned().collect();
-    let result = optimize(&resolved, &keys, &tm_goal(), &doc.innate_stats, &[]);
+    let result = optimize(&resolved, &keys, &tm_goal(), &doc.innate_stats, &[], None);
 
     // The innate Will must derive a TacticalMastery contribution. Compute the
     // expectation from the same synthetic table this test supplies.
@@ -262,7 +276,7 @@ Armour = 1001
         .map(|(idx, item)| (optimizer_candidate_key(idx, &item), item))
         .collect();
     let keys: Vec<String> = resolved.keys().cloned().collect();
-    let result = optimize(&resolved, &keys, &tm_goal(), &doc.innate_stats, &[]);
+    let result = optimize(&resolved, &keys, &tm_goal(), &doc.innate_stats, &[], None);
 
     assert_eq!(result.gear_set.total(&Stat::PhysicalMitigation), 1001);
     assert_eq!(result.gear_set.total(&Stat::TacticalMitigation), 201);

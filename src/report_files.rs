@@ -695,6 +695,7 @@ mod tests {
                 slot: Slot::Head,
                 two_handed: false,
                 either_hand: false,
+                builds: Vec::new(),
                 stats: [(Stat::Finesse, 250), (Stat::CriticalRating, 300)]
                     .into_iter()
                     .collect(),

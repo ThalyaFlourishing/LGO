@@ -150,6 +150,9 @@ impl fmt::Display for Slot {
     }
 }
 
+/// `gearReady.toml` item key holding the user-maintained Build Precedence list.
+pub const BUILDS_KEY: &str = "builds";
+
 /// A single gear item with its stats resolved (from wiki lookup + cache).
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GearItem {
@@ -167,6 +170,11 @@ pub struct GearItem {
     /// in `data/items.xml`; false (and omitted from JSON) for everything else.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub either_hand: bool,
+    /// User-maintained Build Precedence tags from the item's `builds` list in
+    /// `gearReady.toml`. Empty means "no preference"; see
+    /// [`GearItem::matches_build`] for how a run's build name is matched.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub builds: Vec<String>,
     /// All stats on this item. Missing stats are treated as 0.
     pub stats: HashMap<Stat, i64>,
 }
@@ -224,6 +232,15 @@ impl GearItem {
     pub fn stat(&self, s: &Stat) -> i64 {
         self.stats.get(s).copied().unwrap_or(0)
     }
+
+    /// True when this item's `builds` list names `build_name`, compared
+    /// ASCII-case-insensitively exactly like saved build names. A name that
+    /// appears more than once still makes the item match only once.
+    pub fn matches_build(&self, build_name: &str) -> bool {
+        self.builds
+            .iter()
+            .any(|tag| tag.eq_ignore_ascii_case(build_name))
+    }
 }
 
 /// One Virtue slotted by the optimizer: its final tracked-stat contribution
@@ -251,6 +268,11 @@ pub struct GearSet {
     pub innate_stats: HashMap<Stat, i64>,
     pub items: HashMap<Slot, GearItem>,
     pub virtues: Vec<SlottedVirtue>,
+    /// Optimizer candidate key ([`optimizer_candidate_key`]) of the owned copy
+    /// selected for each slot. Empty-slot placeholders have no entry. Display
+    /// names and derived stats do not identify a copy uniquely, so consumers
+    /// that need the copy's own raw data must look it up by this key.
+    pub instance_keys: HashMap<Slot, String>,
 }
 
 impl GearSet {
@@ -259,6 +281,7 @@ impl GearSet {
             innate_stats,
             items: HashMap::new(),
             virtues: Vec::new(),
+            instance_keys: HashMap::new(),
         }
     }
 
@@ -354,6 +377,7 @@ mod tests {
                 slot: Slot::Head,
                 two_handed: false,
                 either_hand: false,
+                builds: Vec::new(),
                 stats: [(Stat::CriticalRating, 25)].into_iter().collect(),
             },
         );

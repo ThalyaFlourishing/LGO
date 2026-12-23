@@ -60,7 +60,12 @@ lgo_`<character>`_gearReady.toml, in the same `<CharacterName>_Gear\` folder (cr
   pick Virtues; the optimizer does.
 - User may optionally save named build-goal profiles in the sibling file
   `lgo_<character>_builds.toml` via `lgo optimize --save-build <name> ...`,
-  then re-run them later with `lgo optimize --build <name>`.
+  then re-run them later with `lgo optimize --build <name>`. The two flags are
+  mutually exclusive.
+- User may optionally tag items for a build by listing build names in the
+  item's `builds = [...]` array in `gearReady.toml` (Build Precedence; see §5).
+  A named run (`--build` / `--save-build`) wears a tagged item in preference to
+  any untagged one, even if that leaves a stat goal unmet.
 - User invokes 'lgo optimize' which reads the canonical file, derives the raw
 Base stats (Might/Agility/Vitality/Will/Fate/Armour) into tracked-stat contributions
 via the per-class coefficients in `data/base_stat_derivations.json`, builds
@@ -119,15 +124,19 @@ tool, Tool, hand-edited typos, etc.). See Bug 2 / Bug 10 in `BUG_HISTORY.md`.
 - `src/base_stats.rs` — Base-stat derivation loading/conversion (`BaseStatDerivations`,
 `derive_doc`) plus the tracked-stat link pass: `TRACKED_LINKS` (currently Tactical Mastery →
 Outgoing Healing ×1), `apply_tracked_links`, `link_doc`. Links run after `derive_doc`.
-- `src/optimizer.rs` — exact optimizer: clamped-satisfaction comparator, per-pool dominance
+- `src/optimizer.rs` — exact optimizer: Build Precedence pruning of each gear pool's legal choices
+(`retain_highest_precedence`), clamped-satisfaction comparator, per-pool dominance
 filtering, branch-and-bound search, paired-slot super-candidates for Wrist/Finger/Ear, and the
 Virtue family (`Choice::Virtues`: 5-combination super-candidates over the whole Virtue pool,
 appended as the last search pool). Verified against a brute-force oracle by a differential fuzzer
-that includes a synthetic Virtue table.
+that includes a synthetic Virtue table and random `builds` tags/build names; the oracle checks
+precedence with its own tag matcher. The chosen `GearSet` records each slot's owned-copy instance
+key (`GearSet::instance_keys`), which `main.rs` uses to project that exact copy's raw Base stats.
 - `src/stat.rs` — `Stat` enum, `TRACKED_STATS` (13, canonical order), `BASE_STATS` (6, Armour last),
 CLI abbrev parsing, `StatGoal`.
 - `src/gear.rs` — `Slot` enum (19 variants; `CraftItem`/`Bridle` excluded), the single canonical
-slot string table, `parse_slot_display`, `Display` impl, `GearItem`, `GearSet`.
+slot string table, `parse_slot_display`, `Display` impl, `GearItem` (including its `builds` tags and
+`matches_build`), `GearSet`.
 - `src/report.rs` — terminal + HTML optimize report formatter (header fields are passed as a
 `ReportHeader` struct; gear table, then a "Virtues" section listing only the names of the five
 chosen Virtues, then projected totals) and base-stats formatter (the base-stats report prints the
@@ -282,6 +291,7 @@ After that, the format per item is:
 [[item]]
 slot               = "Head"
 name               = "Forgotten Elvish Healer's Hood"
+builds             = []
 CriticalRating     = 12345
 # ...all 13 tracked stats, canonical order...
 TacticalMitigation = 0
@@ -414,6 +424,50 @@ either_hand = true
   copies may dual-wield. Real items are required for a hand position: the
   empty placeholder is offered only when that position has no eligible real
   item, and a real item wins any exact tie against the placeholder.
+
+### `builds` user-maintained Build Precedence tags
+
+Every `[[item]]` carries a `builds` array of quoted build names after `name`
+and any hand flags, before the stat block:
+
+```toml
+[[item]]
+slot               = "Finger"
+name               = "Example Ring"
+builds             = ["Healer", "Tank"]
+# ...stats and [item.EssenceTotals] as usual...
+```
+
+- **User data, never generated:** the bookmarklet and the items DB know
+  nothing about tags. `resolve-slots` writes `builds = []` for new items, fills
+  in a missing list on existing items, and otherwise preserves the user's list
+  verbatim (entries, internal formatting, comments) through ordinary merges
+  and accepted `--force` overwrites, including "yes to all". Tags never
+  influence duplicate-copy pairing or whether `--force` prompts.
+- **Parsing:** a missing `builds` and `builds = []` both mean "no preference".
+  Anything other than an array of non-blank strings is an error naming the
+  item; `builds` under `[item.EssenceTotals]` is an unknown key.
+- **Matching:** the run's build name is the saved build's stored name for
+  `--build`, or the name being saved for `--save-build` (also on its first
+  run). Matching is ASCII-case-insensitive; a repeated name counts once.
+  `--build` and `--save-build` cannot be combined. Runs without a build name
+  ignore every tag, and a tag for some *other* build is not a penalty.
+- **Precedence comes before every stat goal.** Within each gear pool, the
+  optimizer keeps only the legal choices holding the most tagged owned copies
+  and lets the ordinary stat search choose among them. A tagged item is worn
+  even if an untagged item would have met a goal it misses; the miss is
+  reported normally, and the optimizer never falls back to recover a goal.
+  When no candidate in a pool is tagged, the pool is untouched (all items
+  compete normally).
+- **Per pool:** single slots keep only the tagged items if any exist.
+  Wrist/Finger/Ear keep their two-distinct-copies rule: one tagged copy pairs
+  with the best legal untagged partner (the second slot is never left empty
+  when an item could fill it), and a legal pair of two tagged copies beats
+  pairs with one. The two hands are ranked together over legal configurations:
+  a two-handed weapon counts once, empty placeholders count zero, a tagged
+  two-hander and a tagged shield can never be worn together, ties in the tag
+  count go to stats, and a legal configuration with two tagged copies beats
+  either. Virtues are never tagged.
 
 If any slot's candidate pool is empty, the optimizer does not halt; the report
 shows a `NO ITEMS` placeholder for that slot (a safety net for bad input).
@@ -587,7 +641,7 @@ used by `tests/resolve_slots_integration.rs`. It intentionally contains a mix of
 `slot = "Unknown"` entries, and pre-Bug-2-fix wiki-vocabulary slots like `"Shoulder"` and `"Gloves"`
 so the resolver still exercises name-based slot canonicalisation against legacy input.
 - Canonical-gear fixture: `TestData/lgo_Thalya_gearReady.toml` — already-resolved gear file (input
-for `optimize`).
+for `optimize`). Every item carries an empty `builds = []` list (no Build Precedence tags).
 
 ---
 

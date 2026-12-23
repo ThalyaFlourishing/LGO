@@ -161,8 +161,8 @@ filename is lgo_<CharacterName>_gearReady.toml.
 `[InnateStats]`, and `[VirtueInnateStats]`. [InnateStats] contains only the five raw Base stats
 (Might, Agility, Vitality, Will, Fate). [VirtueInnateStats] contains your virtue-passive Physical
 and Tactical Mastery values. The item list begins
-    after that. Each item has normal stat lines for the base item plus an attached
-item.EssenceTotals] block. Put the sum of that item's socketed essence stats in
+    after that. Each item has a `builds = []` line (see "Build Precedence" in step 10), normal stat
+lines for the base item, plus an attached item.EssenceTotals] block. Put the sum of that item's socketed essence stats in
 [item.EssenceTotals]. Missing stat lines are treated as 0, but resolve-slots writes every tracked
 stat explicitly to reduce copy/paste mistakes. If you mistype a stat name,
     optimize will fail with an error rather than silently ignore it.
@@ -194,7 +194,8 @@ Each prompt looks like:
    
     Type y to allow the change, n to keep your existing data, or a to allow that kind of change for
 all remaining items without further prompting (overwrites and removals are tracked separately, so an
-a to one kind does not automatically apply to the other).
+a to one kind does not automatically apply to the other). Accepted overwrites still keep each item's
+`builds` list exactly as you wrote it.
     
     NOTE: That local item database may in the future need to be updated as content is added to
 LotRO. The way to do this is:
@@ -239,6 +240,23 @@ lgo_GearReport_### names.
     goals with:
   
        lgo optimize --build <name>
+  
+    --build and --save-build cannot be used together on one command line.
+  
+    Build Precedence: to make a build always wear a particular item, add the build's name to that
+item's `builds` list in your gearReady.toml, for example:
+  
+       builds             = ["Healer", "Tank"]
+  
+    resolve-slots never changes these lists once you have written them. When you run optimize with
+--build <name> or --save-build <name> (even the first time you save it), any item tagged with that
+name (upper/lower case does not matter) is worn in its slot ahead of all your stat goals. Your goals
+only choose between tagged items. This can leave a goal unmet that an untagged item would have met;
+the report shows the miss as usual, and LGO will not swap the tagged item out to fix it. Slots with
+no item tagged for this build fall back to normal goal-based choice, and items tagged only for other
+builds compete there like any other item. Runs without a build name ignore all tags. One tagged
+ring, bracelet, or earring is paired with the best untagged partner; two tagged copies beat one. A
+tagged two-hander and a tagged shield cannot both be worn, so your goals decide between them.
   
     To see just your character's raw innate Base stats, the tracked-stat
     contributions derived from them (already included in optimize totals),
@@ -286,6 +304,9 @@ Steps 1-9 do not need to be redone.
     
     - To save the goal list from a normal optimize run for later, add:
       `--save-build <name>`.
+    
+    - To make a build always wear certain items: add the build's name to those items' `builds`
+lists in gearReady.toml, then re-run that build.
     
     - To review items not used across your saved optimize reports: run:
       `lgo scrap-gear`.

@@ -559,7 +559,9 @@ fn run_optimize(cli: &OptimizeCli) {
         (cli.goals.clone(), None)
     };
 
-    // `--save-build` names the profile this run creates, so it wins over `--build`.
+    // The run's build name: the saved name for `--build`, or the name being
+    // saved for `--save-build` (the two flags are mutually exclusive). It
+    // labels the report and drives Build Precedence.
     let report_build_name = report_build_name(cli.save_build.as_deref(), selected_build_name);
 
     let reports_dir = cli.to_file.then(|| {
@@ -593,6 +595,7 @@ fn run_optimize(cli: &OptimizeCli) {
         &goals,
         &gear_doc.innate_stats,
         &virtue_candidates,
+        report_build_name.as_deref(),
     );
 
     let projected_base_stats = projected_base_stats(
@@ -677,33 +680,37 @@ fn gear_list_display_name(stats_file: &Path) -> String {
         .unwrap_or_else(|| stats_file.display().to_string())
 }
 
-/// The build name shown in reports and used for named report files. A
-/// `--save-build` name wins because it names the profile this run creates.
+/// The build name shown in reports, used for named report files, and matched
+/// against item `builds` lists for Build Precedence. Argument parsing rejects
+/// combining `--build` with `--save-build`, so at most one is present.
 fn report_build_name(save_build: Option<&str>, selected_build: Option<String>) -> Option<String> {
     save_build.map(String::from).or(selected_build)
 }
 
+/// Innate Base stats plus the raw Base stats of every selected owned copy and
+/// slotted Virtue. Each copy is found by the instance key the optimizer
+/// recorded, never by name or derived stats: same-named copies can share
+/// derived stats yet carry different raw Base values.
 fn projected_base_stats(
     innate_base_stats: &HashMap<stat::Stat, i64>,
     gear_set: &gear::GearSet,
     doc_items: &[gearstats::DocItem],
 ) -> HashMap<stat::Stat, i64> {
     let mut totals = innate_base_stats.clone();
-    let mut used = vec![false; doc_items.len()];
+    let doc_items_by_key: HashMap<String, &gearstats::DocItem> = doc_items
+        .iter()
+        .enumerate()
+        .map(|(idx, doc_item)| (gear::optimizer_candidate_key(idx, &doc_item.item), doc_item))
+        .collect();
 
     for slot in gear::Slot::all() {
-        let Some(selected_item) = gear_set.items.get(&slot) else {
+        let Some(doc_item) = gear_set
+            .instance_keys
+            .get(&slot)
+            .and_then(|key| doc_items_by_key.get(key))
+        else {
             continue;
         };
-        if selected_item.name.starts_with("[empty") {
-            continue;
-        }
-        let Some((idx, doc_item)) = doc_items.iter().enumerate().find(|(idx, doc_item)| {
-            !used[*idx] && doc_item_matches_selected(doc_item, selected_item, slot)
-        }) else {
-            continue;
-        };
-        used[idx] = true;
         merge_stat_totals(&doc_item.base_stats, &mut totals);
     }
 
@@ -713,29 +720,6 @@ fn projected_base_stats(
 
     totals.retain(|_, value| *value != 0);
     totals
-}
-
-fn doc_item_matches_selected(
-    doc_item: &gearstats::DocItem,
-    selected_item: &gear::GearItem,
-    chosen_slot: gear::Slot,
-) -> bool {
-    doc_item.item.name == selected_item.name
-        && doc_item.item.two_handed == selected_item.two_handed
-        && doc_item.item.either_hand == selected_item.either_hand
-        && doc_item.item.stats == selected_item.stats
-        && slots_match_for_report(doc_item.item.slot, chosen_slot, selected_item.either_hand)
-}
-
-fn slots_match_for_report(
-    original_slot: gear::Slot,
-    chosen_slot: gear::Slot,
-    either_hand: bool,
-) -> bool {
-    original_slot.display_name() == chosen_slot.display_name()
-        || (either_hand
-            && original_slot == gear::Slot::OffHand
-            && chosen_slot == gear::Slot::MainHand)
 }
 
 fn merge_stat_totals(src: &HashMap<stat::Stat, i64>, dst: &mut HashMap<stat::Stat, i64>) {
@@ -1031,10 +1015,16 @@ fn parse_optimize_args(args: &[String]) -> Result<OptimizeCli, String> {
         i += 1;
     }
 
+    if build.is_some() && save_build.is_some() {
+        return Err(
+            "Cannot combine --build and --save-build: use --build <name> to run a saved build, or --save-build <name> <goals...> to save one."
+                .to_string(),
+        );
+    }
     if build.is_some() && !goals.is_empty() {
         return Err("Cannot supply stat goals when using --build <name>.".to_string());
     }
-    if save_build.is_some() && goals.is_empty() && build.is_none() {
+    if save_build.is_some() && goals.is_empty() {
         return Err("--save-build requires at least one stat goal.".to_string());
     }
 
@@ -1242,6 +1232,13 @@ fn print_usage() {
     println!("  --to-file            Also write .txt and .html reports for this run");
     println!();
     println!("  `--build` may not be combined with positional goals.");
+    println!("  `--build` and `--save-build` may not be combined with each other.");
+    println!();
+    println!("  Build Precedence: with --build or --save-build, items whose");
+    println!("  gearReady.toml `builds = [...]` list names the build (any case) are");
+    println!("  worn ahead of every stat goal, even if a goal is then missed; goals only");
+    println!("  choose among them. Slots with no item tagged for the build, and runs");
+    println!("  without a build name, choose by goals alone.");
     println!();
     println!("  All paths resolve from the install directory (the folder containing lgo.exe).");
     println!("  Characters live in <install>\\<CharacterName>_Gear folders; when several");
@@ -1362,9 +1359,46 @@ mod tests {
     }
 
     #[test]
-    fn save_build_name_takes_precedence_over_selected_build() {
+    fn projected_base_stats_use_the_selected_copy_not_a_same_named_lookalike() {
+        let doc_item = |might: i64, builds: &[&str]| gearstats::DocItem {
+            item: gear::GearItem {
+                name: "Twin Helm".to_string(),
+                slot: gear::Slot::Head,
+                two_handed: false,
+                either_hand: false,
+                builds: builds.iter().map(|b| b.to_string()).collect(),
+                stats: HashMap::from([(stat::Stat::TacticalMastery, 1000)]),
+            },
+            base_stats: HashMap::from([(stat::Stat::Might, might)]),
+        };
+        let gear_doc = gearstats::GearDoc {
+            character: None,
+            class: None,
+            level: None,
+            innate_stats: HashMap::new(),
+            innate_base_stats: HashMap::new(),
+            items: vec![doc_item(10, &[]), doc_item(50, &["Tank"])],
+        };
+        let (resolved, keys) = build_resolved_candidates(&gear_doc);
+        let goals = vec![StatGoal {
+            stat: stat::Stat::TacticalMastery,
+            minimum: 1,
+        }];
+
+        let result =
+            optimizer::optimize(&resolved, &keys, &goals, &HashMap::new(), &[], Some("tank"));
+        let totals = projected_base_stats(
+            &gear_doc.innate_base_stats,
+            &result.gear_set,
+            &gear_doc.items,
+        );
+        assert_eq!(totals.get(&stat::Stat::Might), Some(&50));
+    }
+
+    #[test]
+    fn report_build_name_uses_whichever_build_flag_was_given() {
         assert_eq!(
-            report_build_name(Some("New"), Some("Stored".to_string())),
+            report_build_name(Some("New"), None),
             Some("New".to_string())
         );
         assert_eq!(
@@ -1838,18 +1872,12 @@ mod tests {
 
     #[test]
     fn optimize_accepts_build_flag_without_goals() {
-        let cmd = parse_command(&s(&[
-            "optimize",
-            "--build",
-            "Healer",
-            "--save-build",
-            "Copy",
-        ]))
-        .expect("optimize --build should parse");
+        let cmd = parse_command(&s(&["optimize", "--build", "Healer"]))
+            .expect("optimize --build should parse");
         match cmd {
             Command::Optimize(cli) => {
                 assert_eq!(cli.build.as_deref(), Some("Healer"));
-                assert_eq!(cli.save_build.as_deref(), Some("Copy"));
+                assert!(cli.save_build.is_none());
                 assert!(cli.goals.is_empty());
             }
             _ => panic!("expected optimize command"),
@@ -1864,18 +1892,39 @@ mod tests {
             "HeAlEr Build",
             "--BuIlDs-FiLe",
             "MiXeD/Builds.toml",
-            "--SaVe-BuIlD",
-            "CoPy Build",
         ]))
         .expect("optimize mixed-case build flags should parse");
         match cmd {
             Command::Optimize(cli) => {
                 assert_eq!(cli.build.as_deref(), Some("HeAlEr Build"));
                 assert_eq!(cli.builds_file, Some(PathBuf::from("MiXeD/Builds.toml")));
-                assert_eq!(cli.save_build.as_deref(), Some("CoPy Build"));
+                assert!(cli.save_build.is_none());
                 assert!(cli.goals.is_empty());
             }
             _ => panic!("expected optimize command"),
+        }
+    }
+
+    #[test]
+    fn optimize_rejects_combining_build_and_save_build() {
+        let expected = "Cannot combine --build and --save-build: use --build <name> to run a saved build, or --save-build <name> <goals...> to save one.";
+        for args in [
+            vec!["optimize", "--build", "Healer", "--save-build", "Copy"],
+            vec![
+                "optimize",
+                "--SaVe-BuIlD",
+                "Copy",
+                "tm:1",
+                "--BUILD",
+                "Healer",
+            ],
+            vec!["optimize", "--save-build", "Healer", "--build", "Healer"],
+        ] {
+            let err = parse_command(&s(&args)).expect_err("must reject combined build flags");
+            match err {
+                CliParseError::Message(msg) => assert_eq!(msg, expected, "args: {args:?}"),
+                _ => panic!("expected message parse error for {args:?}"),
+            }
         }
     }
 

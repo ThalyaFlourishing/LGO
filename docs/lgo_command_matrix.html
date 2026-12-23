@@ -147,13 +147,13 @@
       <td><code>--build</code></td>
       <td>—</td>
       <td>A saved-build name</td>
-      <td>Runs one of your saved builds by name. Cannot be combined with stat goals on the same line — the saved goals are used instead.</td>
+      <td>Runs one of your saved builds by name. Cannot be combined with stat goals on the same line — the saved goals are used instead. Cannot be combined with <code>--save-build</code>. Items whose <code>builds</code> list names this build take precedence (see <em>Build Precedence</em> below).</td>
     </tr>
     <tr>
       <td><code>--save-build</code></td>
       <td>—</td>
       <td>A saved-build name</td>
-      <td>After the run finishes, saves the stat goals under this name so you can re-run them later. If the name already exists, it is overwritten. Requires at least one stat goal (or <code>--build</code>).</td>
+      <td>After the run finishes, saves the stat goals under this name so you can re-run them later. If the name already exists, it is overwritten. Requires at least one stat goal. Cannot be combined with <code>--build</code>. Items whose <code>builds</code> list names this build take precedence, even on the first run (see <em>Build Precedence</em> below).</td>
     </tr>
     <tr>
       <td><code>--to-file</code></td>
@@ -169,6 +169,10 @@
     </tr>
   </tbody>
 </table>
+
+<h4>Build Precedence</h4>
+
+<p>Each <code>[[item]]</code> in your <code>gearReady.toml</code> has a <code>builds</code> list, e.g. <code>builds = ["Healer", "Tank"]</code>. An empty or missing list means "no preference"; names ignore upper/lower case. When a run uses <code>--build</code> or <code>--save-build</code>, an item tagged for that build is worn in its slot <strong>ahead of every stat goal</strong> — even if that makes a goal fail that an untagged item would have met. The report shows the missed goal as usual. Slots with no item tagged for the build (and runs with no build name) are chosen by your goals alone; items tagged for other builds are not penalised. Ring, bracelet, and earring slots pair one tagged copy with the best untagged partner; two tagged copies beat one. Hands are judged together: a tagged two-hander and a tagged shield can't be worn at once, so your goals decide between them.</p>
 
 <h3><code>lgo scrap-gear</code></h3>
 

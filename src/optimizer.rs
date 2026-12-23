@@ -53,6 +53,12 @@ struct Candidate {
     /// resolved with `original_slot == OffHand`; the flag adds main-hand
     /// eligibility inside `build_hand_choices`.
     either_hand: bool,
+    /// True when this owned copy's `builds` list names the run's build
+    /// (Build Precedence). Always false for unnamed runs and placeholders.
+    preferred: bool,
+    /// True for the structural empty-slot placeholders, which are not owned
+    /// copies and so carry no instance identity into the result.
+    placeholder: bool,
 }
 
 impl Candidate {
@@ -69,7 +75,16 @@ impl Candidate {
             original_slot: slot,
             two_handed: false,
             either_hand: false,
+            preferred: false,
+            placeholder: true,
         }
+    }
+
+    /// Owned copies tagged for the run's build that this candidate
+    /// contributes: one for a preferred item (a two-handed weapon included),
+    /// zero otherwise.
+    fn precedence_count(&self) -> usize {
+        usize::from(self.preferred)
     }
 }
 
@@ -224,12 +239,22 @@ impl Choice {
         self.instance_keys()
     }
 
+    /// Build Precedence rank of this choice: the number of distinct owned
+    /// copies in it that are tagged for the run's build. A pair or hand
+    /// configuration can hold at most two; placeholders count zero.
+    fn precedence_count(&self) -> usize {
+        match self {
+            Choice::Single { candidate, .. } => candidate.precedence_count(),
+            Choice::Pair { pair, .. } => pair.a.precedence_count() + pair.b.precedence_count(),
+            Choice::Hands { hands } => hands.main.precedence_count() + hands.off.precedence_count(),
+            Choice::Virtues { .. } => 0,
+        }
+    }
+
     fn insert_into(&self, gear_set: &mut GearSet) {
         match self {
             Choice::Single { slot, candidate } => {
-                gear_set
-                    .items
-                    .insert(*slot, candidate_to_gear_item(candidate, *slot));
+                insert_candidate(gear_set, candidate, *slot);
             }
             Choice::Pair { slot1, slot2, pair } => {
                 let (item_for_slot1, item_for_slot2) =
@@ -241,26 +266,16 @@ impl Choice {
                         (&pair.a, &pair.b)
                     };
 
-                gear_set
-                    .items
-                    .insert(*slot1, candidate_to_gear_item(item_for_slot1, *slot1));
-                gear_set
-                    .items
-                    .insert(*slot2, candidate_to_gear_item(item_for_slot2, *slot2));
+                insert_candidate(gear_set, item_for_slot1, *slot1);
+                insert_candidate(gear_set, item_for_slot2, *slot2);
             }
             Choice::Hands { hands } => {
                 // A two-handed main hand carries the `[empty Off-hand]` zero
                 // placeholder as its off component. The gear set stores that
                 // placeholder as usual; the report renders the off-hand line
                 // as `(2-handed item)` when the main hand is two-handed.
-                gear_set.items.insert(
-                    Slot::MainHand,
-                    candidate_to_gear_item(&hands.main, Slot::MainHand),
-                );
-                gear_set.items.insert(
-                    Slot::OffHand,
-                    candidate_to_gear_item(&hands.off, Slot::OffHand),
-                );
+                insert_candidate(gear_set, &hands.main, Slot::MainHand);
+                insert_candidate(gear_set, &hands.off, Slot::OffHand);
             }
             Choice::Virtues { set } => {
                 gear_set.virtues = set
@@ -299,14 +314,21 @@ struct SearchBuild {
 /// clear error before calling here, so the optimizer never substitutes a
 /// placeholder. An **empty** slice means "no Virtue family" and is used only
 /// by gear-only unit tests and the benchmark harness.
+///
+/// `build_precedence` is the run's build name (`--build` / `--save-build`),
+/// or `None` for an unnamed run. When set, items whose `builds` list names it
+/// take precedence over every stat goal inside their gear pool (see
+/// [`retain_highest_precedence`]); `None` ignores all tags.
 pub fn optimize(
     resolved: &HashMap<String, GearItem>,
     candidates: &[String],
     goals: &[StatGoal],
     innate_stats: &HashMap<Stat, i64>,
     virtues: &[VirtueCandidate],
+    build_precedence: Option<&str>,
 ) -> OptimizeResult {
-    let (mut pools, warnings) = build_search_pools(resolved, candidates, goals, true);
+    let (mut pools, warnings) =
+        build_search_pools(resolved, candidates, goals, true, build_precedence);
     if !virtues.is_empty() {
         // Appended last: the last pool is bounded per candidate in the
         // branch-and-bound (`DfsState::completion_can_beat`), which is what
@@ -396,6 +418,7 @@ fn build_search_pools(
     candidates: &[String],
     goals: &[StatGoal],
     apply_dominance: bool,
+    build_precedence: Option<&str>,
 ) -> (Vec<SearchPool>, Vec<String>) {
     let mut warnings: Vec<String> = Vec::new();
     let mut pools: HashMap<Slot, Vec<Candidate>> = HashMap::new();
@@ -416,6 +439,8 @@ fn build_search_pools(
             original_slot: cached.slot,
             two_handed: cached.two_handed,
             either_hand: cached.either_hand,
+            preferred: build_precedence.is_some_and(|build| cached.matches_build(build)),
+            placeholder: false,
         };
         pools.entry(canonical).or_default().push(cand);
     }
@@ -497,6 +522,14 @@ fn build_search_pools(
                 .collect()
         };
 
+        // Build Precedence acts on the complete set of legal choices for this
+        // pool — single candidates, distinct-copy pairs, and legal hand
+        // configurations — before any stat-based pruning. Unnamed runs skip it
+        // entirely, which also keeps the oracle's legal-choice enumeration
+        // (built with no build name) independent of this step.
+        if build_precedence.is_some() {
+            choices = retain_highest_precedence(choices);
+        }
         choices.sort_by_key(Choice::sort_key);
         if apply_dominance {
             choices = dominance_filter(choices, goals);
@@ -505,6 +538,30 @@ fn build_search_pools(
     }
 
     (search_pools, warnings)
+}
+
+/// Build Precedence for one gear pool: keep every legal choice holding the
+/// pool's highest number of owned copies tagged for the run's build, and drop
+/// the rest. The unchanged stat optimizer then chooses among the survivors,
+/// so precedence outranks every stat goal: a preferred item is kept even if
+/// an ordinary item would have met a goal it misses.
+///
+/// When no choice holds a tagged copy (an unnamed run, or no item names the
+/// build) every choice survives and the pool is untouched. Pruning operates on
+/// already-legal choices, never on items, so a lone preferred ring still pairs
+/// with its best ordinary partner and a preferred two-handed weapon competes
+/// with one-handed configurations under the normal hand rules.
+fn retain_highest_precedence(choices: Vec<Choice>) -> Vec<Choice> {
+    let Some(best) = choices.iter().map(Choice::precedence_count).max() else {
+        return choices;
+    };
+    if best == 0 {
+        return choices;
+    }
+    choices
+        .into_iter()
+        .filter(|choice| choice.precedence_count() == best)
+        .collect()
 }
 
 fn dominance_filter(choices: Vec<Choice>, goals: &[StatGoal]) -> Vec<Choice> {
@@ -1045,7 +1102,19 @@ fn candidate_to_gear_item(c: &Candidate, slot: Slot) -> GearItem {
         slot,
         two_handed: c.two_handed,
         either_hand: c.either_hand,
+        builds: Vec::new(),
         stats: c.stats.clone(),
+    }
+}
+
+/// Place `c` in `slot`, recording the owned copy's instance key so consumers
+/// can recover that exact copy's raw data (placeholders have none).
+fn insert_candidate(gear_set: &mut GearSet, c: &Candidate, slot: Slot) {
+    gear_set.items.insert(slot, candidate_to_gear_item(c, slot));
+    if c.placeholder {
+        gear_set.instance_keys.remove(&slot);
+    } else {
+        gear_set.instance_keys.insert(slot, c.key.clone());
     }
 }
 
@@ -1235,6 +1304,7 @@ mod tests {
             slot,
             two_handed: false,
             either_hand: false,
+            builds: Vec::new(),
             stats: stats.iter().copied().collect(),
         }
     }
@@ -1245,6 +1315,7 @@ mod tests {
             slot: Slot::MainHand,
             two_handed: true,
             either_hand: false,
+            builds: Vec::new(),
             stats: stats.iter().copied().collect(),
         }
     }
@@ -1257,6 +1328,7 @@ mod tests {
             slot: Slot::OffHand,
             two_handed: false,
             either_hand: true,
+            builds: Vec::new(),
             stats: stats.iter().copied().collect(),
         }
     }
@@ -1269,6 +1341,7 @@ mod tests {
                 slot,
                 two_handed: false,
                 either_hand: false,
+                builds: Vec::new(),
                 stats: HashMap::new(),
             },
         )
@@ -1283,7 +1356,7 @@ mod tests {
         candidates: &[String],
         goals: &[StatGoal],
     ) -> OptimizeResult {
-        optimize(resolved, candidates, goals, &HashMap::new(), &[])
+        optimize(resolved, candidates, goals, &HashMap::new(), &[], None)
     }
 
     fn optimize_with_virtues(
@@ -1292,7 +1365,7 @@ mod tests {
         goals: &[StatGoal],
         virtues: &[VirtueCandidate],
     ) -> OptimizeResult {
-        optimize(resolved, candidates, goals, &HashMap::new(), virtues)
+        optimize(resolved, candidates, goals, &HashMap::new(), virtues, None)
     }
 
     /// A synthetic Virtue candidate with already-final tracked stats and no
@@ -1337,19 +1410,48 @@ mod tests {
             .collect()
     }
 
-    /// Brute-force oracle: every gear combination × every 5-subset of
-    /// `virtues` (no pre-filter, no dominance filtering anywhere).
+    /// Brute-force oracle for unnamed runs (no Build Precedence).
     fn oracle_optimize(
         resolved: &HashMap<String, GearItem>,
         candidates: &[String],
         goals: &[StatGoal],
         virtues: &[VirtueCandidate],
     ) -> OptimizeResult {
-        let (mut pools, warnings) = build_search_pools(resolved, candidates, goals, false);
+        oracle_optimize_for_build(resolved, candidates, goals, virtues, None)
+    }
+
+    /// Brute-force oracle: every gear combination × every 5-subset of
+    /// `virtues` (no pre-filter, no dominance filtering anywhere).
+    ///
+    /// Build Precedence is checked without `retain_highest_precedence` or
+    /// `Candidate::preferred`: the pools are enumerated with *no* build name,
+    /// so every legal choice is present; each choice's tagged-copy count comes
+    /// from the `resolved` items' own `builds` lists via
+    /// [`oracle_tagged_copies`]; and only complete builds whose per-pool
+    /// counts equal the per-pool maxima over *all complete builds* compete on
+    /// stats.
+    fn oracle_optimize_for_build(
+        resolved: &HashMap<String, GearItem>,
+        candidates: &[String],
+        goals: &[StatGoal],
+        virtues: &[VirtueCandidate],
+        build: Option<&str>,
+    ) -> OptimizeResult {
+        let (mut pools, warnings) = build_search_pools(resolved, candidates, goals, false, None);
         if !virtues.is_empty() {
             pools.push(build_virtue_pool(virtues, goals, false));
         }
-        let best = oracle_best_build(&pools, goals).expect("oracle pools should not be empty");
+        let choice_counts: Vec<Vec<usize>> = pools
+            .iter()
+            .map(|pool| {
+                pool.choices
+                    .iter()
+                    .map(|choice| oracle_tagged_copies(resolved, &choice.instance_keys(), build))
+                    .collect()
+            })
+            .collect();
+        let best = oracle_best_build(&pools, goals, &choice_counts)
+            .expect("oracle pools should not be empty");
         let mut gear_set = GearSet::new(HashMap::new());
         for choice in &best.choices {
             choice.insert_into(&mut gear_set);
@@ -1363,72 +1465,125 @@ mod tests {
         }
     }
 
-    fn oracle_best_build(pools: &[SearchPool], goals: &[StatGoal]) -> Option<SearchBuild> {
-        fn rec(
-            pool_idx: usize,
+    /// Independent tag matcher for the oracle: how many of `keys` name owned
+    /// items whose `builds` list contains `build` (ASCII case folded).
+    /// Placeholder and Virtue keys are not in `resolved` and count zero.
+    fn oracle_tagged_copies(
+        resolved: &HashMap<String, GearItem>,
+        keys: &[String],
+        build: Option<&str>,
+    ) -> usize {
+        let Some(build) = build else {
+            return 0;
+        };
+        let wanted = build.to_ascii_lowercase();
+        keys.iter()
+            .filter(|key| {
+                resolved.get(*key).is_some_and(|item| {
+                    item.builds
+                        .iter()
+                        .any(|tag| tag.to_ascii_lowercase() == wanted)
+                })
+            })
+            .count()
+    }
+
+    /// Tagged-copy count of a result's selection per gear family (the two
+    /// hands form one family, as do each Wrist/Finger/Ear pair), in
+    /// `Slot::all()` order.
+    fn tagged_copies_by_family(
+        result: &OptimizeResult,
+        resolved: &HashMap<String, GearItem>,
+        build: Option<&str>,
+    ) -> Vec<usize> {
+        let mut families: Vec<(Slot, usize)> = Vec::new();
+        for slot in Slot::all() {
+            let family = match canonical_slot(slot) {
+                Slot::OffHand => Slot::MainHand,
+                other => other,
+            };
+            let tagged = result
+                .gear_set
+                .instance_keys
+                .get(&slot)
+                .map(|key| oracle_tagged_copies(resolved, std::slice::from_ref(key), build))
+                .unwrap_or(0);
+            match families.iter_mut().find(|(seen, _)| *seen == family) {
+                Some((_, count)) => *count += tagged,
+                None => families.push((family, tagged)),
+            }
+        }
+        families.into_iter().map(|(_, count)| count).collect()
+    }
+
+    fn oracle_best_build(
+        pools: &[SearchPool],
+        goals: &[StatGoal],
+        choice_counts: &[Vec<usize>],
+    ) -> Option<SearchBuild> {
+        fn for_each_build(
             pools: &[SearchPool],
-            goals: &[StatGoal],
-            running_totals: &mut [i64],
-            current_choices: &mut Vec<Choice>,
-            current_keys: &mut Vec<String>,
-            best: &mut Option<SearchBuild>,
+            picked: &mut Vec<usize>,
+            visit: &mut dyn FnMut(&[usize]),
         ) {
-            if pool_idx == pools.len() {
-                let mut tiebreak_key = current_keys.clone();
-                tiebreak_key.sort();
-                let candidate = SearchBuild {
-                    totals: running_totals.to_vec(),
-                    tiebreak_key,
-                    choices: current_choices.clone(),
-                };
-                if should_replace_best(&candidate, best.as_ref(), goals) {
-                    *best = Some(candidate);
-                }
+            if picked.len() == pools.len() {
+                visit(picked);
                 return;
             }
-
-            for choice in &pools[pool_idx].choices {
-                let choice_totals = choice.goal_totals(goals);
-                let choice_keys = choice.instance_keys();
-                for (running, add) in running_totals.iter_mut().zip(&choice_totals) {
-                    *running += add;
-                }
-                current_keys.extend(choice_keys.iter().cloned());
-                current_choices.push(choice.clone());
-
-                rec(
-                    pool_idx + 1,
-                    pools,
-                    goals,
-                    running_totals,
-                    current_choices,
-                    current_keys,
-                    best,
-                );
-
-                current_choices.pop();
-                for _ in 0..choice_keys.len() {
-                    current_keys.pop();
-                }
-                for (running, add) in running_totals.iter_mut().zip(&choice_totals) {
-                    *running -= add;
-                }
+            for choice_idx in 0..pools[picked.len()].choices.len() {
+                picked.push(choice_idx);
+                for_each_build(pools, picked, visit);
+                picked.pop();
             }
         }
 
         if pools.iter().any(|pool| pool.choices.is_empty()) {
             return None;
         }
-        let mut best = None;
-        rec(
-            0,
-            pools,
-            goals,
-            &mut vec![0; goals.len()],
-            &mut Vec::new(),
-            &mut Vec::new(),
-            &mut best,
-        );
+
+        // Pass 1: the most tagged copies any complete build reaches per pool.
+        let mut max_counts = vec![0usize; pools.len()];
+        for_each_build(pools, &mut Vec::new(), &mut |picked| {
+            for (pool_idx, &choice_idx) in picked.iter().enumerate() {
+                let count = choice_counts[pool_idx][choice_idx];
+                max_counts[pool_idx] = max_counts[pool_idx].max(count);
+            }
+        });
+
+        // Pass 2: only builds reaching that maximum in every pool compete,
+        // under the production comparator and final tiebreak.
+        let mut best: Option<SearchBuild> = None;
+        for_each_build(pools, &mut Vec::new(), &mut |picked| {
+            let admissible = picked.iter().enumerate().all(|(pool_idx, &choice_idx)| {
+                choice_counts[pool_idx][choice_idx] == max_counts[pool_idx]
+            });
+            if !admissible {
+                return;
+            }
+            let mut totals = vec![0; goals.len()];
+            let mut tiebreak_key = Vec::new();
+            for (pool_idx, &choice_idx) in picked.iter().enumerate() {
+                let choice = &pools[pool_idx].choices[choice_idx];
+                for (total, add) in totals.iter_mut().zip(choice.goal_totals(goals)) {
+                    *total += add;
+                }
+                tiebreak_key.extend(choice.instance_keys());
+            }
+            tiebreak_key.sort();
+            let mut candidate = SearchBuild {
+                totals,
+                tiebreak_key,
+                choices: Vec::new(),
+            };
+            if should_replace_best(&candidate, best.as_ref(), goals) {
+                candidate.choices = picked
+                    .iter()
+                    .enumerate()
+                    .map(|(pool_idx, &choice_idx)| pools[pool_idx].choices[choice_idx].clone())
+                    .collect();
+                best = Some(candidate);
+            }
+        });
         best
     }
 
@@ -1627,6 +1782,7 @@ mod tests {
             &goals,
             &innate_stats,
             &[],
+            None,
         );
 
         assert_eq!(
@@ -2000,6 +2156,7 @@ mod tests {
             &[goal(Stat::CriticalRating, 0)],
             &HashMap::new(),
             &[],
+            None,
         );
         assert_eq!(
             result.gear_set.items[&Slot::Head].name,
@@ -2031,6 +2188,7 @@ mod tests {
             &[goal(Stat::CriticalRating, 0)],
             &HashMap::new(),
             &[],
+            None,
         );
         assert_eq!(
             result.gear_set.total(&Stat::CriticalRating),
@@ -2057,6 +2215,7 @@ mod tests {
             &[goal(Stat::CriticalRating, 0)],
             &HashMap::new(),
             &[],
+            None,
         );
         assert_eq!(result.gear_set.items[&Slot::Head].name, "Head8");
     }
@@ -2084,6 +2243,7 @@ mod tests {
             &[goal(Stat::CriticalRating, 0)],
             &HashMap::new(),
             &[],
+            None,
         );
         assert_eq!(result.gear_set.total(&Stat::CriticalRating), 150);
     }
@@ -2389,6 +2549,7 @@ mod tests {
             &[goal(Stat::CriticalRating, 0)],
             &HashMap::new(),
             &[],
+            None,
         );
         // Best: Main6 (60, two-handed) beats Main5 (50, 1H) + Off6 (6) = 56.
         assert_eq!(result.gear_set.total(&Stat::CriticalRating), 60);
@@ -2420,6 +2581,7 @@ mod tests {
             &[goal(Stat::CriticalRating, 0)],
             &HashMap::new(),
             &[],
+            None,
         );
         assert_eq!(result.gear_set.total(&Stat::CriticalRating), 13);
     }
@@ -2545,6 +2707,287 @@ mod tests {
             "Versatile Mace"
         );
         assert_eq!(two_result.gear_set.total(&Stat::CriticalRating), 200);
+    }
+
+    // ── Build Precedence ────────────────────────────────────────────────────
+
+    fn with_builds(mut item: GearItem, builds: &[&str]) -> GearItem {
+        item.builds = builds.iter().map(|b| b.to_string()).collect();
+        item
+    }
+
+    /// Key every item by its position (as `main.rs` does for owned copies),
+    /// so same-named copies stay distinct.
+    fn keyed(items: Vec<GearItem>) -> (HashMap<String, GearItem>, Vec<String>) {
+        let mut resolved = HashMap::new();
+        let mut keys = Vec::new();
+        for (idx, item) in items.into_iter().enumerate() {
+            let key = crate::gear::optimizer_candidate_key(idx, &item);
+            keys.push(key.clone());
+            resolved.insert(key, item);
+        }
+        (resolved, keys)
+    }
+
+    fn optimize_for_build(
+        resolved: &HashMap<String, GearItem>,
+        keys: &[String],
+        goals: &[StatGoal],
+        build: Option<&str>,
+    ) -> OptimizeResult {
+        optimize(resolved, keys, goals, &HashMap::new(), &[], build)
+    }
+
+    fn worn(result: &OptimizeResult, slot: Slot) -> String {
+        result.gear_set.items[&slot].name.clone()
+    }
+
+    fn worn_pair(result: &OptimizeResult, slot1: Slot, slot2: Slot) -> Vec<String> {
+        let mut names = vec![worn(result, slot1), worn(result, slot2)];
+        names.sort();
+        names
+    }
+
+    #[test]
+    fn build_precedence_spec_example_picks_the_tagged_item_per_build() {
+        let tm = |value| [(Stat::TacticalMastery, value)];
+        let (resolved, keys) = keyed(vec![
+            with_builds(make_cached("Helm X", Slot::Head, &tm(100)), &["x"]),
+            with_builds(make_cached("Helm Y", Slot::Head, &tm(2000)), &["y"]),
+            with_builds(make_cached("Helm Empty", Slot::Head, &tm(3000)), &[]),
+            make_cached("Helm Missing", Slot::Head, &tm(4000)),
+        ]);
+        let goals = vec![goal(Stat::TacticalMastery, 1)];
+
+        for (build, expected) in [
+            (Some("x"), "Helm X"),
+            (Some("X"), "Helm X"),
+            (Some("y"), "Helm Y"),
+            (Some("Y"), "Helm Y"),
+            (Some("z"), "Helm Missing"),
+            (None, "Helm Missing"),
+        ] {
+            let result = optimize_for_build(&resolved, &keys, &goals, build);
+            assert_eq!(worn(&result, Slot::Head), expected, "build {build:?}");
+            assert!(result.feasible, "build {build:?}");
+        }
+    }
+
+    #[test]
+    fn preferred_item_wins_even_when_it_misses_a_goal() {
+        // The ordinary helm alone meets the goal; precedence still takes the
+        // tagged one and the miss is reported normally.
+        let (resolved, keys) = keyed(vec![
+            with_builds(
+                make_cached("Tagged Helm", Slot::Head, &[(Stat::TacticalMastery, 100)]),
+                &["Healer"],
+            ),
+            make_cached("Strong Helm", Slot::Head, &[(Stat::TacticalMastery, 4000)]),
+        ]);
+        let goals = vec![goal(Stat::TacticalMastery, 3000)];
+
+        let named = optimize_for_build(&resolved, &keys, &goals, Some("healer"));
+        assert_eq!(worn(&named, Slot::Head), "Tagged Helm");
+        assert!(!named.feasible);
+        assert_eq!(
+            named.failed_minima,
+            vec![(Stat::TacticalMastery, 3000, 100)]
+        );
+
+        let unnamed = optimize_for_build(&resolved, &keys, &goals, None);
+        assert_eq!(worn(&unnamed, Slot::Head), "Strong Helm");
+        assert!(unnamed.feasible);
+    }
+
+    #[test]
+    fn multiple_preferred_candidates_are_resolved_by_stats() {
+        let (resolved, keys) = keyed(vec![
+            with_builds(
+                make_cached("Tagged Low", Slot::Head, &[(Stat::TacticalMastery, 500)]),
+                &["x"],
+            ),
+            with_builds(
+                make_cached("Tagged High", Slot::Head, &[(Stat::TacticalMastery, 700)]),
+                &["y", "X"],
+            ),
+            make_cached("Ordinary", Slot::Head, &[(Stat::TacticalMastery, 4000)]),
+        ]);
+        let goals = vec![goal(Stat::TacticalMastery, 1000)];
+        let result = optimize_for_build(&resolved, &keys, &goals, Some("x"));
+        assert_eq!(worn(&result, Slot::Head), "Tagged High");
+        assert!(!result.feasible);
+    }
+
+    #[test]
+    fn preferred_copy_is_identified_among_same_named_lookalikes() {
+        let (resolved, keys) = keyed(vec![
+            make_cached("Twin Helm", Slot::Head, &[(Stat::TacticalMastery, 100)]),
+            with_builds(
+                make_cached("Twin Helm", Slot::Head, &[(Stat::TacticalMastery, 100)]),
+                &["x"],
+            ),
+        ]);
+        let goals = vec![goal(Stat::TacticalMastery, 1)];
+
+        let named = optimize_for_build(&resolved, &keys, &goals, Some("x"));
+        assert_eq!(named.gear_set.instance_keys[&Slot::Head], keys[1]);
+        let unnamed = optimize_for_build(&resolved, &keys, &goals, None);
+        assert_eq!(unnamed.gear_set.instance_keys[&Slot::Head], keys[0]);
+    }
+
+    #[test]
+    fn one_preferred_ring_pairs_with_the_best_ordinary_partner() {
+        let ring =
+            |name: &str, value| make_cached(name, Slot::Finger1, &[(Stat::TacticalMastery, value)]);
+        let (resolved, keys) = keyed(vec![
+            with_builds(ring("Tagged Ring", 10), &["x"]),
+            ring("Ring A", 1000),
+            ring("Ring B", 500),
+            ring("Ring C", 2000),
+        ]);
+        let goals = vec![goal(Stat::TacticalMastery, 3000)];
+
+        let named = optimize_for_build(&resolved, &keys, &goals, Some("x"));
+        assert_eq!(
+            worn_pair(&named, Slot::Finger1, Slot::Finger2),
+            vec!["Ring C", "Tagged Ring"]
+        );
+        assert!(!named.feasible);
+
+        let unnamed = optimize_for_build(&resolved, &keys, &goals, None);
+        assert_eq!(
+            worn_pair(&unnamed, Slot::Finger1, Slot::Finger2),
+            vec!["Ring A", "Ring C"]
+        );
+        assert!(unnamed.feasible);
+    }
+
+    #[test]
+    fn two_preferred_copies_beat_pairs_with_one_and_ties_go_to_stats() {
+        let ear =
+            |name: &str, value| make_cached(name, Slot::Ear1, &[(Stat::TacticalMastery, value)]);
+        let goals = vec![goal(Stat::TacticalMastery, 1)];
+
+        let (resolved, keys) = keyed(vec![
+            with_builds(ear("Tagged A", 10), &["x"]),
+            with_builds(ear("Tagged B", 20), &["x"]),
+            ear("Ordinary", 5000),
+        ]);
+        let result = optimize_for_build(&resolved, &keys, &goals, Some("x"));
+        assert_eq!(
+            worn_pair(&result, Slot::Ear1, Slot::Ear2),
+            vec!["Tagged A", "Tagged B"]
+        );
+
+        // Three tagged copies: every two-tagged pair ties on precedence, so
+        // stats pick the best two. A repeated tag still counts once, so the
+        // doubly listed earring gets no extra weight.
+        let (resolved, keys) = keyed(vec![
+            with_builds(ear("Tagged Twice", 100), &["x", "X"]),
+            with_builds(ear("Tagged High", 1000), &["x"]),
+            with_builds(ear("Tagged Mid", 900), &["x"]),
+            ear("Ordinary", 5000),
+        ]);
+        let result = optimize_for_build(&resolved, &keys, &goals, Some("x"));
+        assert_eq!(
+            worn_pair(&result, Slot::Ear1, Slot::Ear2),
+            vec!["Tagged High", "Tagged Mid"]
+        );
+    }
+
+    #[test]
+    fn preferred_two_hander_and_preferred_shield_compete_on_stats() {
+        // The greatsword and the shield are both tagged but can never be worn
+        // together, so each best legal configuration holds one tagged copy and
+        // stats decide between them; the stronger untagged axe holds none.
+        let goals = vec![goal(Stat::TacticalMastery, 1)];
+        for (greatsword_tm, expected_main, expected_off) in [
+            (1000, "Greatsword", "[empty Off-hand]"),
+            (700, "Sword", "Shield"),
+        ] {
+            let (resolved, keys) = keyed(vec![
+                with_builds(
+                    make_cached_2h("Greatsword", &[(Stat::TacticalMastery, greatsword_tm)]),
+                    &["x"],
+                ),
+                make_cached("Sword", Slot::MainHand, &[(Stat::TacticalMastery, 300)]),
+                with_builds(
+                    make_cached("Shield", Slot::OffHand, &[(Stat::TacticalMastery, 500)]),
+                    &["x"],
+                ),
+                make_cached_2h("Ordinary Axe", &[(Stat::TacticalMastery, 9000)]),
+            ]);
+            let result = optimize_for_build(&resolved, &keys, &goals, Some("x"));
+            assert_eq!(worn(&result, Slot::MainHand), expected_main);
+            assert_eq!(worn(&result, Slot::OffHand), expected_off);
+        }
+    }
+
+    #[test]
+    fn two_preferred_one_handed_items_beat_a_preferred_two_hander() {
+        let (resolved, keys) = keyed(vec![
+            with_builds(
+                make_cached_2h("Greatsword", &[(Stat::TacticalMastery, 5000)]),
+                &["x", "x"],
+            ),
+            with_builds(
+                make_cached("Sword", Slot::MainHand, &[(Stat::TacticalMastery, 10)]),
+                &["x"],
+            ),
+            with_builds(
+                make_cached("Shield", Slot::OffHand, &[(Stat::TacticalMastery, 10)]),
+                &["x"],
+            ),
+        ]);
+        let goals = vec![goal(Stat::TacticalMastery, 1000)];
+        let result = optimize_for_build(&resolved, &keys, &goals, Some("x"));
+        assert_eq!(worn(&result, Slot::MainHand), "Sword");
+        assert_eq!(worn(&result, Slot::OffHand), "Shield");
+        assert!(!result.feasible);
+    }
+
+    #[test]
+    fn one_preferred_either_hand_copy_counts_once_but_two_copies_dual_wield() {
+        let goals = vec![goal(Stat::TacticalMastery, 1)];
+        let ordinary = || {
+            vec![
+                make_cached("Sword", Slot::MainHand, &[(Stat::TacticalMastery, 1000)]),
+                make_cached("Shield", Slot::OffHand, &[(Stat::TacticalMastery, 2000)]),
+            ]
+        };
+
+        // One copy cannot fill both hands, so it takes the main hand next to
+        // the best ordinary off-hand.
+        let mut items = vec![with_builds(
+            make_cached_either("Dagger", &[(Stat::TacticalMastery, 100)]),
+            &["x"],
+        )];
+        items.extend(ordinary());
+        let (resolved, keys) = keyed(items);
+        let result = optimize_for_build(&resolved, &keys, &goals, Some("x"));
+        assert_eq!(worn(&result, Slot::MainHand), "Dagger");
+        assert_eq!(worn(&result, Slot::OffHand), "Shield");
+
+        // Two tagged copies dual-wield over the stronger ordinary items.
+        let mut items = vec![
+            with_builds(
+                make_cached_either("Dagger", &[(Stat::TacticalMastery, 100)]),
+                &["x"],
+            ),
+            with_builds(
+                make_cached_either("Dagger", &[(Stat::TacticalMastery, 100)]),
+                &["X"],
+            ),
+        ];
+        items.extend(ordinary());
+        let (resolved, keys) = keyed(items);
+        let result = optimize_for_build(&resolved, &keys, &goals, Some("x"));
+        assert_eq!(worn(&result, Slot::MainHand), "Dagger");
+        assert_eq!(worn(&result, Slot::OffHand), "Dagger");
+        assert_ne!(
+            result.gear_set.instance_keys[&Slot::MainHand],
+            result.gear_set.instance_keys[&Slot::OffHand]
+        );
     }
 
     #[test]
@@ -2877,7 +3320,7 @@ mod tests {
         resolved.insert("Helm".into(), make_cached("Helm", Slot::Head, &[]));
         let names = vec!["Helm".to_string()];
         let goals = vec![goal(Stat::CriticalRating, 0)];
-        let (mut pools, _) = build_search_pools(&resolved, &names, &goals, true);
+        let (mut pools, _) = build_search_pools(&resolved, &names, &goals, true, None);
         let gear_pool_count = pools.len();
         let virtues: Vec<VirtueCandidate> = (0..5)
             .map(|idx| virtue(&format!("V{idx}"), &[(Stat::CriticalRating, idx)]))
@@ -2907,6 +3350,8 @@ mod tests {
                 original_slot: slot,
                 two_handed: false,
                 either_hand: false,
+                preferred: false,
+                placeholder: false,
             },
         }
     }
@@ -2947,7 +3392,9 @@ mod tests {
         assert_eq!(best.tiebreak_key, vec!["H0".to_string(), "L0".to_string()]);
         assert_eq!(nodes, 5, "H1 must be pruned by the per-candidate bound");
 
-        let oracle = oracle_best_build(&pools, &goals).expect("oracle must find a build");
+        let untagged = vec![vec![0; 2]; pools.len()];
+        let oracle =
+            oracle_best_build(&pools, &goals, &untagged).expect("oracle must find a build");
         assert_eq!(oracle.totals, best.totals);
         assert_eq!(oracle.tiebreak_key, best.tiebreak_key);
     }
@@ -3031,6 +3478,8 @@ mod tests {
             original_slot,
             two_handed,
             either_hand,
+            preferred: false,
+            placeholder: false,
         }
     }
 
@@ -3301,6 +3750,9 @@ mod tests {
                     .collect()
             };
 
+            // Mirrors production's precedence step; a no-op here because
+            // benchmark candidates carry no build tags.
+            let pre_choices = retain_highest_precedence(pre_choices);
             let post_choices = dominance_filter(pre_choices, &goals);
             post_pool_sizes.push((benchmark_pool_label(canonical), post_choices.len()));
             search_pools.push(SearchPool {
@@ -3504,8 +3956,23 @@ mod tests {
             Slot::OffHand,
         ];
         let mut rng = Lcg::new(seed);
+        // Build Precedence tags and the run's build name come from a separate
+        // stream so the original stat/slot case stream stays unchanged.
+        let mut tag_rng = Lcg::new(seed ^ 0x6275_696c_6473_7461);
+        let tag_options: [&[&str]; 8] = [
+            &[],
+            &[],
+            &[],
+            &["x"],
+            &["X"],
+            &["y"],
+            &["x", "x"],
+            &["y", "X"],
+        ];
+        let build_options = [None, Some("x"), Some("X"), Some("y"), Some("z")];
 
         for case_idx in 0..case_count {
+            let build = build_options[tag_rng.range_usize(0, build_options.len() - 1)];
             let mut resolved: HashMap<String, GearItem> = HashMap::new();
             let mut names = Vec::new();
             let family_count = rng.range_usize(2, 4);
@@ -3538,13 +4005,17 @@ mod tests {
                     // half of the off-hand candidates are Either-hand so the
                     // fuzzer exercises every legal hand combination against
                     // the oracle.
-                    let cached = if family == Slot::MainHand && rng.chance(1, 2) {
+                    let mut cached = if family == Slot::MainHand && rng.chance(1, 2) {
                         make_cached_2h(&name, &item_stats)
                     } else if slot == Slot::OffHand && rng.chance(1, 2) {
                         make_cached_either(&name, &item_stats)
                     } else {
                         make_cached(&name, slot, &item_stats)
                     };
+                    cached.builds = tag_options[tag_rng.range_usize(0, tag_options.len() - 1)]
+                        .iter()
+                        .map(|tag| tag.to_string())
+                        .collect();
                     resolved.insert(key.clone(), cached);
                     names.push(key);
                 }
@@ -3588,8 +4059,8 @@ mod tests {
                 goals.push(goal(stat, minimum));
             }
 
-            let production = optimize_with_virtues(&resolved, &names, &goals, &virtues);
-            let oracle = oracle_optimize(&resolved, &names, &goals, &virtues);
+            let production = optimize(&resolved, &names, &goals, &HashMap::new(), &virtues, build);
+            let oracle = oracle_optimize_for_build(&resolved, &names, &goals, &virtues, build);
             assert_eq!(
                 production.gear_set.virtues.len(),
                 VIRTUE_SLOT_COUNT,
@@ -3610,19 +4081,25 @@ mod tests {
             );
             let production_totals = result_goal_totals(&production, &goals);
             let oracle_totals = result_goal_totals(&oracle, &goals);
+            let production_tagged = tagged_copies_by_family(&production, &resolved, build);
+            let oracle_tagged = tagged_copies_by_family(&oracle, &resolved, build);
             if production.feasible != oracle.feasible
                 || compare_builds(&production_totals, &oracle_totals, &goals) != Ordering::Equal
+                || production_tagged != oracle_tagged
             {
                 panic!(
-                    "fuzzer mismatch case {case_idx}\ngoals: {:?}\nnames: {:?}\nresolved: {:#?}\nvirtues: {:#?}\nproduction feasible/totals: {:?} {:?}\noracle feasible/totals: {:?} {:?}",
+                    "fuzzer mismatch case {case_idx}\nbuild: {:?}\ngoals: {:?}\nnames: {:?}\nresolved: {:#?}\nvirtues: {:#?}\nproduction feasible/totals/tagged: {:?} {:?} {:?}\noracle feasible/totals/tagged: {:?} {:?} {:?}",
+                    build,
                     goals,
                     names,
                     resolved,
                     virtues,
                     production.feasible,
                     production_totals,
+                    production_tagged,
                     oracle.feasible,
                     oracle_totals,
+                    oracle_tagged,
                 );
             }
         }
