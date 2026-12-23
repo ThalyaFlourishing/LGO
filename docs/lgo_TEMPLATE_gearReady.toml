@@ -34,11 +34,12 @@ TacticalMastery    = 9275
 [[item]]
 slot = "Head"
 name               = "<YOUR ITEM NAME HERE>"
-# Optional Build Precedence tags: the saved build names that should always
-# wear this item when it can legally be equipped, e.g.
+# Optional Build Precedence tags: 'builds'. Items with names in the 'builds'
+# field will take precedence over others if a build is specified when the
+# optimizer is run. This is to allow for keeping a gear set together. e.g.
 # builds             = ["Healer", "Tank"]
 # Names ignore upper/lower case. A tagged item is worn even if that leaves a
-# stat goal short; leave the list empty for no preference.
+# stat goal short. The list can be empty. (And for most items, will be)
 builds             = []
 CriticalRating     = 0 # Item's stats go in this section
 Finesse            = 0
