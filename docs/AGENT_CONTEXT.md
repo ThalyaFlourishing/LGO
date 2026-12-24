@@ -271,7 +271,8 @@ class = "Lore-master"
 level = 160
 
 [InnateStats]
-# Extracted by in-game plugin; do not edit.
+# Extracted by in-game plugin; probably inaccurate. Strip your gear, let all buffs expire, and
+# write the correct values here.
 Might              = 5300
 Agility            = 2650
 Vitality           = 10200
@@ -596,6 +597,13 @@ key is first or last in a `.plugindata` file; parse structurally.
 (see `src/stat.rs`); `src/virtues.rs::parse_canonical_stat_key` matches JSON keys exactly with no
 aliasing, and a dedicated test (`virtues::tests::default_virtue_data_stat_keys_are_all_canonical`)
 enforces this against the real file.
+- **Tests must not snapshot user-maintained data or user-facing text.** `data/*.json` values are
+corrected by hand whenever in-game numbers change, and comment/note wording is edited freely, so a
+test that copies either breaks on routine edits while nothing is wrong. Assert structure instead
+(keys present, counts, values `> 0`), and reference the production constant rather than a copied
+string — e.g. `slot_resolver::INNATE_STATS_NOTE` / `VIRTUE_INNATE_NOTE` (both `pub` so integration
+tests can import them) and `virtues::VIRTUE_INNATE_DEFAULT`. Literal values chosen by the test
+itself (fixture inputs, hand-edit values) are fine.
 - **After any edit to `bookmarklet/lgo_bookmarklet.html`, the user must reload the harness page and
 re-drag the link to the bookmarks bar.** The bookmarks-bar copy is a snapshot of the generated URL;
 editing the file does nothing to already-installed bookmarks. When debugging "my edit had no

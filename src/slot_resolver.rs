@@ -3324,8 +3324,10 @@ name = \"Test Helm\"\n";
         // Hand-edit: set PhysicalMastery to a custom value and delete
         // TacticalMastery entirely (to be restored to the default).
         let hand_edited = first.replace(
-            "[VirtueInnateStats]\n# Virtue-passive masteries. This assumes you have all of them maxed. If you don't, you can go look at what your actual mastery passives are and correct the number here.\nPhysicalMastery    = 9275\nTacticalMastery    = 9275\n",
-            "[VirtueInnateStats]\n# Virtue-passive masteries. This assumes you have all of them maxed. If you don't, you can go look at what your actual mastery passives are and correct the number here.\nPhysicalMastery    = 5000\n",
+            &format!(
+                "[VirtueInnateStats]\n{VIRTUE_INNATE_NOTE}\nPhysicalMastery    = {VIRTUE_INNATE_DEFAULT}\nTacticalMastery    = {VIRTUE_INNATE_DEFAULT}\n"
+            ),
+            &format!("[VirtueInnateStats]\n{VIRTUE_INNATE_NOTE}\nPhysicalMastery    = 5000\n"),
         );
         assert_ne!(hand_edited, first, "hand-edit must apply");
 
