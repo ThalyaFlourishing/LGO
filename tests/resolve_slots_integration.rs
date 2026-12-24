@@ -1558,7 +1558,7 @@ fn file_level_innate_stats_holds_raw_base_stats_across_reruns() {
         assert_header_note_immediately_after(
             &out,
             "[InnateStats]",
-            "# Extracted by in-game plugin; do not edit.",
+            "# Extracted by in-game plugin; probably inaccurate. Strip your gear, let all buffs expire, and write the correct values here.",
         );
         assert_header_note_immediately_after(
             &out,
@@ -1647,7 +1647,7 @@ fn file_level_zero_base_stat_export_still_writes_innate_stats_and_virtue_innate(
     assert_header_note_immediately_after(
         &out,
         "[InnateStats]",
-        "# Extracted by in-game plugin; do not edit.",
+        "# Extracted by in-game plugin; probably inaccurate. Strip your gear, let all buffs expire, and write the correct values here.",
     );
     assert_header_note_immediately_after(
         &out,
@@ -1714,7 +1714,7 @@ fn file_level_virtue_innate_block_stays_between_innate_stats_and_first_divider_a
         assert_header_note_immediately_after(
             &out,
             "[InnateStats]",
-            "# Extracted by in-game plugin; do not edit.",
+            "# Extracted by in-game plugin; probably inaccurate. Strip your gear, let all buffs expire, and write the correct values here.",
         );
         assert_header_note_immediately_after(
             &out,
