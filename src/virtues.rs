@@ -356,36 +356,60 @@ mod tests {
 
     #[test]
     fn default_virtue_data_loads() {
+        // Values are user-maintained game data; assert structure only.
         let db = VirtuesDb::load_default().expect("default virtue data should load");
+        assert!(
+            db.by_name.len() >= VIRTUE_SLOT_COUNT,
+            "default virtue data should contain at least {} Virtues, found {}",
+            VIRTUE_SLOT_COUNT,
+            db.by_name.len()
+        );
+        for (name, virtue) in &db.by_name {
+            assert!(
+                !virtue.tracked_stats.is_empty() || !virtue.base_stats.is_empty(),
+                "Virtue '{}' has no stats",
+                name
+            );
+            for (stat, value) in virtue.tracked_stats.iter().chain(virtue.base_stats.iter()) {
+                assert!(
+                    *value > 0,
+                    "Virtue '{}' stat {:?} must be > 0, got {}",
+                    name,
+                    stat,
+                    value
+                );
+            }
+        }
+
         let zeal = db
             .by_name
             .get("Zeal")
             .expect("default virtue data should contain Zeal");
-        assert_eq!(zeal.base_stats.get(&Stat::Might), Some(&3088));
-        assert_eq!(zeal.tracked_stats.get(&Stat::CriticalRating), Some(&5024));
-        assert_eq!(zeal.tracked_stats.get(&Stat::PhysicalMastery), Some(&8265));
+        assert!(zeal.base_stats.contains_key(&Stat::Might));
+        assert!(zeal.tracked_stats.contains_key(&Stat::CriticalRating));
+        assert!(zeal.tracked_stats.contains_key(&Stat::PhysicalMastery));
         let wisdom = db
             .by_name
             .get("Wisdom")
             .expect("default virtue data should contain Wisdom");
-        assert_eq!(wisdom.base_stats.get(&Stat::Will), Some(&3088));
-        assert_eq!(wisdom.tracked_stats.get(&Stat::Finesse), Some(&6651));
-        assert_eq!(
-            wisdom.tracked_stats.get(&Stat::TacticalMastery),
-            Some(&6940)
-        );
+        assert!(wisdom.base_stats.contains_key(&Stat::Will));
+        assert!(wisdom.tracked_stats.contains_key(&Stat::Finesse));
+        assert!(wisdom.tracked_stats.contains_key(&Stat::TacticalMastery));
         let justice = db
             .by_name
             .get("Justice")
             .expect("default virtue data should contain Justice");
-        assert_eq!(
-            justice.tracked_stats.get(&Stat::TacticalMitigation),
-            Some(&4007)
-        );
+        assert!(justice
+            .tracked_stats
+            .contains_key(&Stat::TacticalMitigation));
         assert_eq!(
             justice.tracked_stats.len(),
             1,
             "Justice must contain only its maintained TacticalMitigation value"
+        );
+        assert!(
+            justice.base_stats.is_empty(),
+            "Justice must not carry Base stats"
         );
     }
 

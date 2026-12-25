@@ -1,5 +1,6 @@
 use lgo::slot_resolver::{
-    ResolutionOutcome, AUTO_PICKED_COMMENT_PREFIX, UNRESOLVED_COMMENT_PREFIX,
+    ResolutionOutcome, AUTO_PICKED_COMMENT_PREFIX, INNATE_STATS_NOTE, UNRESOLVED_COMMENT_PREFIX,
+    VIRTUE_INNATE_NOTE,
 };
 use lgo::stat::{BASE_STATS, TRACKED_STATS};
 use lgo::virtues::VIRTUE_INNATE_FIELDS;
@@ -1555,16 +1556,8 @@ fn file_level_innate_stats_holds_raw_base_stats_across_reruns() {
             run,
             out
         );
-        assert_header_note_immediately_after(
-            &out,
-            "[InnateStats]",
-            "# Extracted by in-game plugin; do not edit.",
-        );
-        assert_header_note_immediately_after(
-            &out,
-            "[VirtueInnateStats]",
-            "# Virtue-passive masteries. This assumes you have all of them maxed. If you don't, you can go look at what your actual mastery passives are and correct the number here.",
-        );
+        assert_header_note_immediately_after(&out, "[InnateStats]", INNATE_STATS_NOTE);
+        assert_header_note_immediately_after(&out, "[VirtueInnateStats]", VIRTUE_INNATE_NOTE);
     }
 
     let _ = std::fs::remove_dir_all(&dir);
@@ -1644,16 +1637,8 @@ fn file_level_zero_base_stat_export_still_writes_innate_stats_and_virtue_innate(
         out
     );
     assert!(!out.contains("[Virtues]"), "no [Virtues] block:\n{out}");
-    assert_header_note_immediately_after(
-        &out,
-        "[InnateStats]",
-        "# Extracted by in-game plugin; do not edit.",
-    );
-    assert_header_note_immediately_after(
-        &out,
-        "[VirtueInnateStats]",
-        "# Virtue-passive masteries. This assumes you have all of them maxed. If you don't, you can go look at what your actual mastery passives are and correct the number here.",
-    );
+    assert_header_note_immediately_after(&out, "[InnateStats]", INNATE_STATS_NOTE);
+    assert_header_note_immediately_after(&out, "[VirtueInnateStats]", VIRTUE_INNATE_NOTE);
 
     let _ = std::fs::remove_dir_all(&dir);
 }
@@ -1711,16 +1696,8 @@ fn file_level_virtue_innate_block_stays_between_innate_stats_and_first_divider_a
             run,
             out
         );
-        assert_header_note_immediately_after(
-            &out,
-            "[InnateStats]",
-            "# Extracted by in-game plugin; do not edit.",
-        );
-        assert_header_note_immediately_after(
-            &out,
-            "[VirtueInnateStats]",
-            "# Virtue-passive masteries. This assumes you have all of them maxed. If you don't, you can go look at what your actual mastery passives are and correct the number here.",
-        );
+        assert_header_note_immediately_after(&out, "[InnateStats]", INNATE_STATS_NOTE);
+        assert_header_note_immediately_after(&out, "[VirtueInnateStats]", VIRTUE_INNATE_NOTE);
         for (_, key) in VIRTUE_INNATE_FIELDS {
             assert!(
                 has_assignment_line_for_key(&out, key),

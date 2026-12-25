@@ -39,8 +39,8 @@ const STAT_EQUALS_COLUMN: usize = 20;
 const STAT_KEY_PAD_WIDTH: usize = STAT_EQUALS_COLUMN - 1;
 pub const UNRESOLVED_COMMENT_PREFIX: &str = "# UNRESOLVED:";
 pub const AUTO_PICKED_COMMENT_PREFIX: &str = "# AUTO-PICKED ";
-const INNATE_STATS_NOTE: &str = "# Extracted by in-game plugin; probably inaccurate. Strip your gear, let all buffs expire, and write the correct values here.";
-const VIRTUE_INNATE_NOTE: &str =
+pub const INNATE_STATS_NOTE: &str = "# Extracted by in-game plugin; probably inaccurate. Strip your gear, let all buffs expire, and write the correct values here.";
+pub const VIRTUE_INNATE_NOTE: &str =
     "# Virtue-passive masteries. This assumes you have all of them maxed. If you don't, you can go look at what your actual mastery passives are and correct the number here.";
 const LEVEL_KEY: &str = "level";
 
@@ -3324,8 +3324,10 @@ name = \"Test Helm\"\n";
         // Hand-edit: set PhysicalMastery to a custom value and delete
         // TacticalMastery entirely (to be restored to the default).
         let hand_edited = first.replace(
-            "[VirtueInnateStats]\n# Virtue-passive masteries. This assumes you have all of them maxed. If you don't, you can go look at what your actual mastery passives are and correct the number here.\nPhysicalMastery    = 9275\nTacticalMastery    = 9275\n",
-            "[VirtueInnateStats]\n# Virtue-passive masteries. This assumes you have all of them maxed. If you don't, you can go look at what your actual mastery passives are and correct the number here.\nPhysicalMastery    = 5000\n",
+            &format!(
+                "[VirtueInnateStats]\n{VIRTUE_INNATE_NOTE}\nPhysicalMastery    = {VIRTUE_INNATE_DEFAULT}\nTacticalMastery    = {VIRTUE_INNATE_DEFAULT}\n"
+            ),
+            &format!("[VirtueInnateStats]\n{VIRTUE_INNATE_NOTE}\nPhysicalMastery    = 5000\n"),
         );
         assert_ne!(hand_edited, first, "hand-edit must apply");
 
